@@ -2,4 +2,5 @@ pandas>=2.0
 pyyaml>=6.0
 numpy>=1.24
 pdfplumber>=0.10  # scripts/fetch_factsheets.py
-xlrd>=2.0  # scripts/import_ocbc_list.py
+xlrd>=2.0  # .xls (import_ocbc_list.py, import_nav.py)
+openpyxl>=3.1  # .xlsx (import_nav.py)

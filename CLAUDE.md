@@ -24,6 +24,7 @@ scripts/
   build_universe.py   # snapshot Pasardana + ocbc_candidates.csv -> config/funds.csv
   fetch_factsheets.py # unduh PDF fact sheet MI (allowlist) + ekstrak AUM, NAB/unit, unit, fee, alokasi,
                       #   top-10, return produk & tolok ukur -> data/raw/YYYY-MM/factsheet.csv
+  import_nav.py       # file ekspor NAB (akun Pasardana OCBC, CSV/XLS/XLSX) -> data/raw/YYYY-MM/nav/
   collect.py          # snapshot publik Pasardana (opsional) + template & validasi input -> data/raw/YYYY-MM/
   clean.py            # normalisasi + prioritas sumber -> data/YYYY-MM/clean/*.csv
   score.py            # hitung metrik, percentile, quartile, skor, bintang -> data/YYYY-MM/scores.csv
@@ -123,6 +124,13 @@ Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
    - Gap panel: peer group tanpa produk OCBC di Q1.
    - Data gaps dan usulan metodologi.
    - Disclaimer: *Internal use only, bukan rekomendasi investasi kepada nasabah.*
+
+## NAB historis
+- Sumber: ekspor manual dari akun Pasardana OCBC (atau sumber berlisensi lain), lalu
+  `python scripts/import_nav.py --period <P> --file <file...> [--fund-id PDxxx]`.
+- Format satu produk / lebar / panjang dikenali otomatis; nama dicocokkan ke snapshot Pasardana.
+  Yang tidak cocok dicatat di `nav/import_unmatched.csv` (tidak ditebak).
+- Endpoint data internal Pasardana tidak diakses langsung oleh script (diblokir & berlisensi).
 
 ## Fact sheet
 - `config/factsheet_sources.csv`: satu URL PDF resmi per produk (domain wajib di allowlist).
