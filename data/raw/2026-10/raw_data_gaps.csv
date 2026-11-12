@@ -1,5 +1,4 @@
 fund_id,field,reason,sources_tried
-*,nav_history,Belum ada NAB historis di data/raw/<period>/nav/ — metrik return/risiko/risk-adjusted/konsistensi NA,nav/*.csv
 *,RF_IDR,Seri tidak tersedia di market.csv,market.csv
 *,RF_USD,Seri tidak tersedia di market.csv,market.csv
 *,IHSG,Seri tidak tersedia di market.csv,market.csv

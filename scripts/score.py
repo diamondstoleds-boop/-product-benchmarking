@@ -399,6 +399,12 @@ def main():
             for mname, s in metrics.items():
                 if s["direction"] == "info" or mname not in g:
                     continue
+                peer_cov = g.loc[ipool, mname].notna().mean() if ipool.any() else 0.0
+                if peer_cov < na_cfg.get("min_peer_metric_coverage", 0):
+                    if peer_cov > 0:
+                        ledger.gap("*", mname, f"{pg}: hanya {peer_cov:.0%} peer pool punya data (< "
+                                   f"{na_cfg['min_peer_metric_coverage']:.0%}); percentile tidak dihitung")
+                    continue
                 pct = pct_rank(g[mname].astype(float), ipool, s["direction"] == "higher")
                 df.loc[idx, f"{mname}_pct"] = pct.round(1)
                 df.loc[idx, f"{mname}_q"] = pct.map(quartile)
@@ -474,8 +480,9 @@ def main():
     srcs = pd.concat([x for x in [cs, pd.DataFrame(ledger.sources)] if x is not None and len(x)])
     srcs.drop_duplicates(["fund_id", "field"], keep="last").to_csv(od / "sources.csv", index=False)
     gaps = [read_csv_if(raw_dir(args.period) / "raw_data_gaps.csv"),
+            read_csv_if(raw_dir(args.period) / "fetch_data_gaps.csv"),
             read_csv_if(clean_dir(args.period) / "clean_data_gaps.csv"), pd.DataFrame(ledger.gaps)]
-    g = pd.concat([x.assign(stage=s) for x, s in zip(gaps, ["collect", "clean", "score"])
+    g = pd.concat([x.assign(stage=s) for x, s in zip(gaps, ["collect", "fetch_mi_nav", "clean", "score"])
                    if x is not None and len(x)])
     g.to_csv(od / "data_gaps.csv", index=False)
     print(f"scores.csv: {len(out)} baris | dirating: {(out['rating_status'].str.startswith('Dirating')).sum()} "

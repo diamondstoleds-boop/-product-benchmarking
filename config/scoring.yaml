@@ -48,6 +48,10 @@ sources:
 na_policy:
   pillar_min_weight_coverage: 0.50
   total_min_weight_coverage: 0.70
+  # Percentile metrik hanya dihitung bila >= 50% peer pool di peer group punya datanya.
+  # Mencegah ranking yang hanya membandingkan produk dari segelintir MI yang NAB-nya tersedia
+  # (ditambahkan 2026-11-12 bersama fetch_mi_nav.py; menunggu persetujuan tim WMA).
+  min_peer_metric_coverage: 0.50
 
 # ---------------------------------------------------------------------------
 # Ranking

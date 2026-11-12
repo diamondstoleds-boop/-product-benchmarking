@@ -22,11 +22,12 @@ scripts/
   import_ocbc_list.py # xls Karakteristik Reksadana -> config/ocbc_products.csv + ocbc_candidates.csv
   build_universe.py   # snapshot Pasardana + ocbc_candidates.csv -> config/funds.csv
   collect.py          # snapshot publik Pasardana (opsional) + template & validasi input -> data/raw/YYYY-MM/
+  fetch_mi_nav.py     # NAB historis dari website MI (adapter per MI, diverifikasi vs snapshot) -> nav/mi_<mi>.csv
   clean.py            # normalisasi + prioritas sumber -> data/YYYY-MM/clean/*.csv
   score.py            # hitung metrik, percentile, quartile, skor, bintang -> data/YYYY-MM/scores.csv
   report.py           # susun reports/YYYY-MM.md (+ bandingkan dengan bulan lalu)
   dashboard.py        # reports/YYYY-MM.html: dashboard interaktif (template: dashboard_template.html)
-  run_pipeline.sh     # build_universe -> collect -> clean -> score -> report -> dashboard
+  run_pipeline.sh     # collect -> build_universe -> fetch_mi_nav -> collect -> clean -> score -> report -> dashboard
 tests/
   test_pipeline.py    # uji end-to-end dengan data sintetis (folder sementara)
 data/
