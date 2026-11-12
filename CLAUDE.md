@@ -19,9 +19,13 @@ config/
   ocbc_products.csv   # DAFTAR RESMI produk OCBC + karakteristik (dari xls "Karakteristik Reksadana")
   ocbc_candidates.csv # input build_universe (dihasilkan dari ocbc_products.csv; status Y/KANDIDAT)
   ocbc_pasardana_urls.csv # link snapshot & portofolio Pasardana per produk OCBC (referensi manual dari tim WMA; tidak di-scrape)
+  factsheet_sources.csv # URL PDF fact sheet resmi per produk OCBC (diisi tim; Batavia sudah terisi)
 scripts/
   import_ocbc_list.py # xls Karakteristik Reksadana -> config/ocbc_products.csv + ocbc_candidates.csv
   build_universe.py   # snapshot Pasardana + ocbc_candidates.csv -> config/funds.csv
+  fetch_factsheets.py # unduh PDF fact sheet MI (allowlist) + ekstrak AUM, NAB/unit, unit, fee, alokasi,
+                      #   top-10, return produk & tolok ukur -> data/raw/YYYY-MM/factsheet.csv
+  import_nav.py       # file ekspor NAB (akun Pasardana OCBC, CSV/XLS/XLSX) -> data/raw/YYYY-MM/nav/
   collect.py          # snapshot publik Pasardana (opsional) + template & validasi input -> data/raw/YYYY-MM/
   fetch_mi_nav.py     # NAB historis dari website MI (adapter per MI, diverifikasi vs snapshot) -> nav/mi_<mi>.csv
   fetch_market.py     # RF_USD (US T-bill 3 bln) dari CSV resmi US Treasury -> data/raw/YYYY-MM/market/rf_usd.csv
@@ -30,10 +34,16 @@ scripts/
   report.py           # susun reports/YYYY-MM.md (+ bandingkan dengan bulan lalu)
   dashboard.py        # reports/YYYY-MM.html: dashboard interaktif (template: dashboard_template.html)
   factsheet_server.py # server lokal dashboard + uploader fact sheet (OCR LLM, key di .env) -> factsheet.csv
-  run_pipeline.sh     # collect -> build_universe -> fetch_mi_nav -> fetch_market -> collect -> clean -> score -> report -> dashboard
+  run_pipeline.sh     # [--fetch] snapshot -> build_universe -> fetch_mi_nav -> fetch_market -> fact sheet -> collect
+                      #   -> clean -> score -> report -> dashboard
+.github/workflows/
+  tests.yml           # unit test di setiap push/PR
+  monthly-data.yml    # tgl 1–10 tiap bulan: ambil data bulan lalu, jalankan pipeline, buka PR auto/benchmark-YYYY-MM
 tests/
   test_pipeline.py    # uji end-to-end dengan data sintetis (folder sementara)
   test_factsheet_server.py # uji uploader: simpan, validasi, gateway LLM palsu (tanpa panggilan API)
+  test_factsheet_parser.py # uji pola ekstraksi fetch_factsheets.py
+  test_import_nav.py  # uji import_nav.py
 data/
   raw/YYYY-MM/        # file mentah apa adanya + manifest.csv (url, waktu unduh, hash)
     nav/*.csv         # INPUT: NAB historis (fund_id,date,nav,source_url) dari sumber berlisensi/MI
@@ -53,7 +63,8 @@ Uploader fact sheet: `python scripts/factsheet_server.py --period 2026-10` lalu 
 Hasil OCR hanya usulan — baru masuk `factsheet.csv` setelah dicek & disimpan. File asli disimpan dengan nama aslinya
 (+ keluaran LLM `<nama file>.ocr.json`) di `data/raw/YYYY-MM/factsheet_uploads/`; baris yang disimpan memakai
 `source_url = upload:<nama file>` (lihat Aturan data no. 2 & 5).
-Pipeline dijalankan per periode: `bash scripts/run_pipeline.sh 2026-10`
+Pipeline dijalankan per periode: `bash scripts/run_pipeline.sh 2026-10 --fetch` (dengan unduh data)
+atau `bash scripts/run_pipeline.sh 2026-10` (pakai data yang sudah ada)
 (atau per tahap: `python scripts/<step>.py --period 2026-10`). Uji: `python -m unittest discover -s tests`.
 Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
 
@@ -133,6 +144,27 @@ Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
    - Gap panel: peer group tanpa produk OCBC di Q1.
    - Data gaps dan usulan metodologi.
    - Disclaimer: *Internal use only, bukan rekomendasi investasi kepada nasabah.*
+
+## NAB historis
+- Sumber: ekspor manual dari akun Pasardana OCBC (atau sumber berlisensi lain), lalu
+  `python scripts/import_nav.py --period <P> --file <file...> [--fund-id PDxxx]`.
+- Format satu produk / lebar / panjang dikenali otomatis; nama dicocokkan ke snapshot Pasardana.
+  Yang tidak cocok dicatat di `nav/import_unmatched.csv` (tidak ditebak).
+- Endpoint data internal Pasardana tidak diakses langsung oleh script (diblokir & berlisensi).
+
+## Fact sheet
+- `config/factsheet_sources.csv`: satu URL PDF resmi per produk (domain wajib di allowlist).
+  PDF yang diterima dari MI via email bisa ditaruh manual di `data/raw/<period>/factsheets/<fund_id>.pdf`
+  + baris di `index.csv` (fund_id,file,source_url).
+- Fact sheet yang posisinya bukan bulan periode tidak dipakai. Setiap nilai punya potongan teks asli di
+  `factsheets/extraction_log.csv` — periksa sebelum laporan dipakai.
+- Fee di fact sheet sering berupa batas maksimum ("Maks."); "N/A" pada biaya beli/jual = 0 (tidak dikenakan).
+- `fs_ret_*` hanya untuk rekonsiliasi (selisih > 2 pp vs hitungan NAB → data gap);
+  `benchmark_ret_3y_cum` dipakai untuk excess return bila seri benchmark tidak ada.
+- NAB/unit akhir bulan dari snapshot & fact sheet diarsip tiap bulan dan ikut membentuk riwayat NAB.
+- Fund fact sheet / data historis Pasardana di balik login/berlangganan **tidak** diakses.
+- Jalur kedua: unggah gambar/PDF lewat dashboard (`factsheet_server.py`, OCR LLM + cek manual) —
+  untuk fact sheet yang tidak punya URL unduhan; baris memakai `source_url = upload:<nama file>`.
 
 ## Daftar produk OCBC
 - Sumber resmi: file internal WMA "Karakteristik Reksadana - Update <BULAN>.xls" (xls tidak di-commit).

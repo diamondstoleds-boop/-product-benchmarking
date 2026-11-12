@@ -58,9 +58,14 @@ MAX_BODY = 25 * 1024 * 1024
 MEDIA = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif", "application/pdf": "pdf"}
 PERIOD_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 UPLOAD_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._()+ -]{0,150}\.(png|jpg|webp|gif|pdf)$")   # nama file tersimpan
-# field yang diekstrak LLM; benchmark_series & event_* perlu pemetaan/penilaian manusia -> isi manual
-OCR_FIELDS = [k for k in FACTSHEET_FIELDS if k != "benchmark_series" and not k.startswith("event_")]
-TEXT_FIELDS = {"avg_credit_rating", "benchmark_series", "event_mi_change", "event_fee_change", "event_policy_change"}
+# field yang diekstrak LLM (daftar eksplisit). Return/NAB (fs_ret_*, benchmark_ret_*, nav_last) TIDAK diambil lewat OCR;
+# benchmark_series & event_* perlu pemetaan/penilaian manusia -> bisa ditambah manual di dashboard.
+OCR_FIELDS = [k for k in ("mgmt_fee", "subscription_fee", "redemption_fee", "total_expense", "aum", "units",
+                          "portfolio_ytm", "modified_duration", "avg_credit_rating", "govt_share", "corp_share",
+                          "equity_alloc", "bond_alloc", "mm_alloc", "top5_placement_conc", "top10_concentration")
+              if k in FACTSHEET_FIELDS]
+TEXT_FIELDS = {"avg_credit_rating", "benchmark_series", "benchmark_name", "event_mi_change", "event_fee_change",
+               "event_policy_change"}
 STEPS = ["collect.py", "clean.py", "score.py", "report.py", "dashboard.py"]
 _rebuild_lock = threading.Lock()
 
@@ -146,7 +151,7 @@ Rules:
 - `aum`: total net assets of the fund in the fund's currency as a full number ("Rp 1,23 Triliun" -> "1230000000000"; "USD 12,5 juta" -> "12500000"). If the sheet shows AUM for a specific share class only, mention that in `evidence`.
 - `units`: outstanding units as a full number.
 - `modified_duration`: years. `avg_credit_rating`: the rating text as printed, e.g. "idAA+".
-- `equity_alloc` / `bond_alloc` / `govt_share` / `corp_share`: from the asset allocation table or chart labels.
+- `equity_alloc` / `bond_alloc` / `mm_alloc` (money market / cash) / `govt_share` / `corp_share`: from the asset allocation table or chart labels.
 - `top5_placement_conc` / `top10_concentration`: only if the sheet prints the total share of the top 5 / top 10 holdings, or lists all of their individual weights so the total can be read off the table; put the individual weights in `evidence`.
 - Do not report returns, NAV, volatility, Sharpe or any performance number - those are computed elsewhere.
 - `as_of_date`: the position date of the data (e.g. "Per 31 Oktober 2026" -> "2026-10-31"). If only a month is printed ("Oktober 2026"), give the last calendar day of that month and say so in `notes`.

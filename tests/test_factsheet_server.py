@@ -19,7 +19,13 @@ REPO = Path(__file__).resolve().parents[1]
 TMP = Path(tempfile.mkdtemp())
 os.environ["BENCH_ROOT"] = str(TMP)
 sys.path.insert(0, str(REPO / "scripts"))
+import common  # noqa: E402
 import factsheet_server as fs  # noqa: E402
+
+# Tes lain bisa sudah mengimpor `common` dengan ROOT repo asli (BENCH_ROOT dibaca saat impor pertama);
+# paksa semua modul memakai folder sementara agar tes ini TIDAK PERNAH menulis ke data/ asli.
+_REAL_ROOT = common.ROOT
+common.ROOT = fs.ROOT = TMP
 
 PERIOD = "2030-12"
 PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=")
@@ -50,6 +56,7 @@ def setUpModule():
 
 
 def tearDownModule():
+    common.ROOT = fs.ROOT = _REAL_ROOT
     shutil.rmtree(TMP, ignore_errors=True)
 
 

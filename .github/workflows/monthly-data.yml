@@ -1,0 +1,72 @@
+# Ambil data bulanan (snapshot publik Pasardana + fact sheet MI), jalankan pipeline,
+# lalu buka PR "auto/benchmark-YYYY-MM" untuk direview tim WMA (tidak pernah merge otomatis).
+name: monthly-data
+
+on:
+  schedule:
+    - cron: "17 2 1-10 * *"   # tiap hari tgl 1–10, 02:17 UTC, sampai data bulan lalu tersedia
+  workflow_dispatch:
+    inputs:
+      period:
+        description: "Periode YYYY-MM (kosong = bulan lalu)"
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  fetch-and-score:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - name: Tentukan periode
+        id: p
+        run: |
+          P="${{ github.event.inputs.period }}"
+          [ -z "$P" ] && P=$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m)
+          echo "period=$P" >> "$GITHUB_OUTPUT"
+          echo "Periode: $P"
+
+      - name: Snapshot Pasardana
+        id: snap
+        run: |
+          P=${{ steps.p.outputs.period }}
+          python scripts/collect.py --period "$P" --fetch-snapshot
+          if [ -f "data/raw/$P/pasardana_fundsearch_getall.json" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Snapshot periode $P belum tersedia (posisi AUM belum akhir bulan). Coba lagi besok."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Pipeline (fact sheet + skor + laporan)
+        if: steps.snap.outputs.ok == 'true'
+        run: bash scripts/run_pipeline.sh "${{ steps.p.outputs.period }}" --fetch
+
+      - name: Tes
+        if: steps.snap.outputs.ok == 'true'
+        run: python -m unittest discover -s tests
+
+      - name: Commit & buka PR
+        if: steps.snap.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          P=${{ steps.p.outputs.period }}
+          B="auto/benchmark-$P"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$B"
+          git add -A config data reports
+          if git diff --cached --quiet; then echo "Tidak ada perubahan."; exit 0; fi
+          git commit -m "Data & laporan benchmarking $P (otomatis)"
+          git push -f origin "$B"
+          gh pr view "$B" >/dev/null 2>&1 || gh pr create --head "$B" --base main \
+            --title "Benchmarking reksa dana $P (otomatis)" \
+            --body "Data bulanan $P: snapshot publik Pasardana + fact sheet MI dari config/factsheet_sources.csv. Cek data/$P/data_gaps.csv dan reports/$P.md. **Internal use only.** Jangan merge sebelum direview tim WMA."

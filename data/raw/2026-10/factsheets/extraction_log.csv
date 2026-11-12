@@ -1,0 +1,136 @@
+fund_id,field,value,snippet,as_of_date
+PD370,aum,24806212.36,"Total Nilai Aktiva Bersih …  Deskripsi Produk USD 24,806,212.36 Kumpulan d",2026-10-30
+PD370,mi_total_aum_fs,55190000000000.0,"total dana kelolaan …  Rp55,19 triliun (Oktober ",2026-10-30
+PD370,nav_last,1.2377,NAB/Unit …  modal. 1.2377 Tujuan In,2026-10-30
+PD370,units,20041353.24,"Jumlah Oustanding Unit … njang melalui penempatan dana 20,041,353.24 pada efek",2026-10-30
+PD370,mgmt_fee,2.0,"Biaya Manajemen … ahun 5 Tahun Sejak Peluncuran Maks. 2,00% per tahun",2026-10-30
+PD370,subscription_fee,2.0,"Biaya Pembelian …  Min. 0,50% & Maks. 2,00% dari nila",2026-10-30
+PD370,redemption_fee,2.0,"Biaya Penjualan Kembali … T 02/11/2029 (OBLIGASI) 6.01% Maks. 2,00% dari nila",2026-10-30
+PD370,equity_alloc,1.49,Saham 1.49 %,2026-10-30
+PD370,mm_alloc,33.86,Pasar Uang 33.86 %,2026-10-30
+PD370,govt_share,64.65,Obligasi Pemerintah 64.65 %,2026-10-30
+PD370,bond_alloc,64.65,Obligasi Pemerintah 64.65 %,2026-10-30
+PD370,top10_concentration,68.17,"Kepemilikan Terbesar: 1. INDONESIA GOVT SUKUK 4 1/2 12/ 2.69%; 2. INDONESIA GOVT SUKUK 5.2 07/23 3.81%; 3. PERUSAHAAN PENERBIT SBSN INDOI 4.43%; 4. PERUSAHAAN PENERBIT SBSN INDOI 23.32%; 5. PERUSAHAAN PENERBIT SBSN INDOI 9.96%; 6. PERUSAHAAN PENERBIT SBSN INDOI 3.86%; 7. PT. BANK HSBC INDONESIA, TBK",2026-10-30
+PD370,top5_placement_conc,51.02,Kepemilikan Terbesar: 5 terbesar dari 10 efek yang dipublikasikan,2026-10-30
+PD370,fs_ret_1y,-2.67,Batavia USD Balanced Asia -2.34 % 0.03 % -0.52 % -1.43 % -2.67 % 3.37 % -5.05 % 23.77 % Bank Kustodian,2026-10-30
+PD370,fs_ret_3y_cum,3.37,Batavia USD Balanced Asia -2.34 % 0.03 % -0.52 % -1.43 % -2.67 % 3.37 % -5.05 % 23.77 % Bank Kustodian,2026-10-30
+PD370,fs_ret_5y_cum,-5.05,Batavia USD Balanced Asia -2.34 % 0.03 % -0.52 % -1.43 % -2.67 % 3.37 % -5.05 % 23.77 % Bank Kustodian,2026-10-30
+PD370,benchmark_ret_1y,1.55,Tolok ukur* 1.29 % 0.13 % 0.40 % 0.79 % 1.55 % 4.79 % 6.58 % 26.08 % PT BANK HSBC INDONESIA,2026-10-30
+PD370,benchmark_ret_3y_cum,4.79,Tolok ukur* 1.29 % 0.13 % 0.40 % 0.79 % 1.55 % 4.79 % 6.58 % 26.08 % PT BANK HSBC INDONESIA,2026-10-30
+PD241,aum,14125242700194.3,"Total Nilai Aktiva Bersih …  Tujuan Investasi Rp 14,125,242,700,194.30 Batavia Da",2026-10-30
+PD241,mi_total_aum_fs,55190000000000.0,"total dana kelolaan …  Rp55,19 triliun (Oktober ",2026-10-30
+PD241,nav_last,1934.26,NAB/Unit … uh tempo tidak lebih dari satu 1934.26 tahun. Ko,2026-10-30
+PD241,units,7302674432.1,"Jumlah Oustanding Unit …  7,302,674,432.10 Dalam Neg",2026-10-30
+PD241,mgmt_fee,2.0,"Biaya Manajemen …  Maks. 2,00% per tahun",2026-10-30
+PD241,subscription_fee,0.0,"Biaya Pembelian … ANK JAKARTA (PASAR UANG) 6.90% N/A [N/A → 0, tidak dikenakan]",2026-10-30
+PD241,redemption_fee,0.0,"Biaya Penjualan Kembali …  N/A [N/A → 0, tidak dikenakan]",2026-10-30
+PD241,mm_alloc,55.04,Pasar Uang 55.04 %,2026-10-30
+PD241,govt_share,3.32,Obligasi Pemerintah 3.32 %,2026-10-30
+PD241,corp_share,41.64,Obligasi Korporasi 41.64 %,2026-10-30
+PD241,bond_alloc,44.96,Obligasi Pemerintah 3.32 % + Obligasi Korporasi 41.64 %,2026-10-30
+PD241,top10_concentration,32.9,Kepemilikan Terbesar: 1. OBLIGASI BERKELANJUTAN VI INDO 5.69%; 2. OBLIGASI BERKELANJUTAN VI PEGA 3.37%; 3. PT BANK JAKARTA (PASAR UANG) 6.9%; 6. PT BPD RIAU KEPRI SYARIAH (PAS 3.19%; 7. PT BPD SUMATERA UTARA (PASAR U 5.2%; 8. PT. BANK RAKYAT INDONESIA (PER 2.83%; 9. PT. BPD SULAWESI TENGAH (PASAR 2.,2026-10-30
+PD241,top5_placement_conc,24.35,Kepemilikan Terbesar: 5 terbesar dari 8 efek yang dipublikasikan,2026-10-30
+PD241,fs_ret_1y,3.76,Batavia Dana Kas Maxima 3.05 % 0.41 % 1.18 % 1.92 % 3.76 % 13.55 % 20.33 % 187.99 % Biaya Manajemen,2026-10-30
+PD241,fs_ret_3y_cum,13.55,Batavia Dana Kas Maxima 3.05 % 0.41 % 1.18 % 1.92 % 3.76 % 13.55 % 20.33 % 187.99 % Biaya Manajemen,2026-10-30
+PD241,fs_ret_5y_cum,20.33,Batavia Dana Kas Maxima 3.05 % 0.41 % 1.18 % 1.92 % 3.76 % 13.55 % 20.33 % 187.99 % Biaya Manajemen,2026-10-30
+PD241,benchmark_ret_1y,3.07,Tolok ukur* 2.58 % 0.27 % 0.83 % 1.61 % 3.07 % 9.89 % 16.07 % 143.01 %,2026-10-30
+PD241,benchmark_ret_3y_cum,9.89,Tolok ukur* 2.58 % 0.27 % 0.83 % 1.61 % 3.07 % 9.89 % 16.07 % 143.01 %,2026-10-30
+PD244,aum,196311942495.0,"Total Nilai Aktiva Bersih …  Deskripsi Produk Rp 196,311,942,495.00 Kumpulan d",2026-10-30
+PD244,mi_total_aum_fs,55190000000000.0,"total dana kelolaan …  Rp55,19 triliun (Oktober ",2026-10-30
+PD244,nav_last,1426.76,NAB/Unit …  modal. 1426.76 Tujuan In,2026-10-30
+PD244,units,137592312.72,"Jumlah Oustanding Unit … pertahankan nilai modal dalam 137,592,312.72 jangka pe",2026-10-30
+PD244,mgmt_fee,2.0,"Biaya Manajemen … ahun 5 Tahun Sejak Peluncuran Maks. 2,00% per tahun",2026-10-30
+PD244,subscription_fee,0.0,"Biaya Pembelian … EGA SYARIAH (PASAR UANG) 9.68% N/A [N/A → 0, tidak dikenakan]",2026-10-30
+PD244,redemption_fee,0.0,"Biaya Penjualan Kembali … IA (PERSERO), TBK (PASAR 5.09% N/A [N/A → 0, tidak dikenakan]",2026-10-30
+PD244,mm_alloc,100.0,Pasar Uang 100.00 %,2026-10-30
+PD244,top10_concentration,85.07,"Kepemilikan Terbesar: 1. PT ALLO BANK INDONESIA (PASAR  9.68%; 2. PT BANK ALADIN SYARIAH (PASAR  9.68%; 3. PT BANK JAKARTA (PASAR UANG) 5.09%; 4. PT BANK RAYA INDONESIA TBK (PA 9.68%; 5. PT BANK SMBC INDONESIA, TBK. ( 9.68%; 6. PT. BANK BCA SYARIAH KCU JATIN 9.68%; 7. PT. BANK MEGA SYARIAH (PASAR U ",2026-10-30
+PD244,top5_placement_conc,48.4,Kepemilikan Terbesar: 5 terbesar dari 10 efek yang dipublikasikan,2026-10-30
+PD244,fs_ret_1y,3.01,Batavia Dana Likuid 2.64 % 0.31 % 0.97 % 1.84 % 3.01 % 10.43 % 14.59 % 49.77 % Bank Kustodian,2026-10-30
+PD244,fs_ret_3y_cum,10.43,Batavia Dana Likuid 2.64 % 0.31 % 0.97 % 1.84 % 3.01 % 10.43 % 14.59 % 49.77 % Bank Kustodian,2026-10-30
+PD244,fs_ret_5y_cum,14.59,Batavia Dana Likuid 2.64 % 0.31 % 0.97 % 1.84 % 3.01 % 10.43 % 14.59 % 49.77 % Bank Kustodian,2026-10-30
+PD244,benchmark_ret_1y,3.07,Tolok ukur* 2.58 % 0.27 % 0.83 % 1.61 % 3.07 % 9.89 % 16.07 % 68.40 % PT BANK HSBC INDONESIA,2026-10-30
+PD244,benchmark_ret_3y_cum,9.89,Tolok ukur* 2.58 % 0.27 % 0.83 % 1.61 % 3.07 % 9.89 % 16.07 % 68.40 % PT BANK HSBC INDONESIA,2026-10-30
+PD252,aum,516013285543.43,"Total Nilai Aktiva Bersih …  Tujuan Investasi Rp 516,013,285,543.43 Batavia Da",2026-10-30
+PD252,mi_total_aum_fs,55190000000000.0,"total dana kelolaan …  Rp55,19 triliun (Oktober ",2026-10-30
+PD252,nav_last,2850.95,NAB/Unit …  Indonesia dan atau Korporasi. 2850.95 Komposisi,2026-10-30
+PD252,units,180997248.04,"Jumlah Oustanding Unit … Uang 0%-20% Pasar Uang 9.39 % 180,997,248.04 Luar Nege",2026-10-30
+PD252,mgmt_fee,2.0,"Biaya Manajemen …  (OBLIGASI) Maks. 2,00% per tahun",2026-10-30
+PD252,subscription_fee,1.0,"Biaya Pembelian …  Maks. 1,00% dari nila",2026-10-30
+PD252,redemption_fee,1.0,"Biaya Penjualan Kembali … K INDONESIA SERI FR0109 4.49% Maks. 1,00% dari nila",2026-10-30
+PD252,mm_alloc,9.39,Pasar Uang 9.39 %,2026-10-30
+PD252,govt_share,59.51,Obligasi Pemerintah 59.51 %,2026-10-30
+PD252,corp_share,31.1,Obligasi Korporasi 31.10 %,2026-10-30
+PD252,bond_alloc,90.61,Obligasi Pemerintah 59.51 % + Obligasi Korporasi 31.10 %,2026-10-30
+PD252,top10_concentration,52.85,Kepemilikan Terbesar: 1. OBLIGASI BERKELANJUTAN V SUMMA 3.68%; 2. OBLIGASI BERKELANJUTAN VII FED 9.8%; 3. OBLIGASI BERKELANJUTAN VII SAR 3.86%; 4. OBLIGASI BERKELANJUTAN VII TOW 3.88%; 5. OBLIGASI NEGARA REPUBLIK INDON 3.63%; 6. OBLIGASI NEGARA REPUBLIK INDON 3.68%; 7. OBLIGASI NEGARA REPUBLIK INDON,2026-10-30
+PD252,top5_placement_conc,34.12,Kepemilikan Terbesar: 5 terbesar dari 10 efek yang dipublikasikan,2026-10-30
+PD252,fs_ret_1y,-1.28,Batavia Dana Obligasi Ultima -1.63 % -0.93 % 0.40 % -0.33 % -1.28 % 11.65 % 14.99 % 245.91 %,2026-10-30
+PD252,fs_ret_3y_cum,11.65,Batavia Dana Obligasi Ultima -1.63 % -0.93 % 0.40 % -0.33 % -1.28 % 11.65 % 14.99 % 245.91 %,2026-10-30
+PD252,fs_ret_5y_cum,14.99,Batavia Dana Obligasi Ultima -1.63 % -0.93 % 0.40 % -0.33 % -1.28 % 11.65 % 14.99 % 245.91 %,2026-10-30
+PD252,benchmark_ret_1y,3.24,Tolok ukur* 2.72 % 0.29 % 0.88 % 1.70 % 3.24 % 10.33 % 16.86 % 147.90 %,2026-10-30
+PD252,benchmark_ret_3y_cum,10.33,Tolok ukur* 2.72 % 0.29 % 0.88 % 1.70 % 3.24 % 10.33 % 16.86 % 147.90 %,2026-10-30
+PD253,aum,966714447793.31,"Total Nilai Aktiva Bersih …  Rp 966,714,447,793.31 Kumpulan d",2026-10-30
+PD253,mi_total_aum_fs,55190000000000.0,"total dana kelolaan …  Rp55,19 triliun (Oktober ",2026-10-30
+PD253,nav_last,42625.04,NAB/Unit …  Tujuan Investasi 42625.04 Batavia D,2026-10-30
+PD253,units,22679499.16,"Jumlah Oustanding Unit … ftar di Bursa Efek Indonesia. 22,679,499.16 Komposisi",2026-10-30
+PD253,mgmt_fee,3.0,"Biaya Manajemen …  % -25.11 % -23.28 % 710.93 % Maks. 3,00% per tahun",2026-10-30
+PD253,subscription_fee,2.0,"Biaya Pembelian … NK JAKARTA (PASAR UANG) 8.36% Maks. 2,00% dari nila",2026-10-30
+PD253,redemption_fee,2.0,"Biaya Penjualan Kembali …  Maks. 2,00% dari nila",2026-10-30
+PD253,equity_alloc,80.29,Saham 80.29 %,2026-10-30
+PD253,mm_alloc,19.71,Pasar Uang 19.71 %,2026-10-30
+PD253,top10_concentration,49.11,"Kepemilikan Terbesar: 1. ADARO ANDALAN INDONESIA TBK (S 3.2%; 2. AMMAN MINERAL INTERNASIONAL TB 3.97%; 3. ASTRA INTERNATIONAL TBK (SAHAM 3.79%; 4. BANK CENTRAL ASIA TBK (SAHAM) 4.33%; 5. BANK RAKYAT INDONESIA (PERSERO 8.15%; 6. DEUTSCHE BANK, A.G. (PASAR UAN 6.1%; 7. MERDEKA COPPER GOLD TBK (SAHAM 3",2026-10-30
+PD253,top5_placement_conc,31.17,Kepemilikan Terbesar: 5 terbesar dari 10 efek yang dipublikasikan,2026-10-30
+PD253,fs_ret_1y,-24.35,"Batavia Dana Saham -23.96 % -12.47 % -14.41 % -17.14 % -24.35 % -29.96 % -28.10 % 4,162.50 %",2026-10-30
+PD253,fs_ret_3y_cum,-29.96,"Batavia Dana Saham -23.96 % -12.47 % -14.41 % -17.14 % -24.35 % -29.96 % -28.10 % 4,162.50 %",2026-10-30
+PD253,fs_ret_5y_cum,-28.1,"Batavia Dana Saham -23.96 % -12.47 % -14.41 % -17.14 % -24.35 % -29.96 % -28.10 % 4,162.50 %",2026-10-30
+PD253,benchmark_ret_1y,-38.06,"Tolok ukur* -41.52 % -16.70 % -18.91 % -27.31 % -38.06 % -25.11 % -23.28 % 710.93 % Maks. 3,00% per tahun",2026-10-30
+PD253,benchmark_ret_3y_cum,-25.11,"Tolok ukur* -41.52 % -16.70 % -18.91 % -27.31 % -38.06 % -25.11 % -23.28 % 710.93 % Maks. 3,00% per tahun",2026-10-30
+PD253,benchmark_name,Kinerja IHSG BEI,* Kinerja IHSG BEI Risiko,2026-10-30
+PD255,aum,144883450810.29,"Total Nilai Aktiva Bersih …  Rp 144,883,450,810.29 Kumpulan d",2026-10-30
+PD255,mi_total_aum_fs,55190000000000.0,"total dana kelolaan …  Rp55,19 triliun (Oktober ",2026-10-30
+PD255,nav_last,2360.95,NAB/Unit …  Tujuan Investasi 2360.95 Batavia D,2026-10-30
+PD255,units,61366555.27,"Jumlah Oustanding Unit … ftar di Bursa Efek Indonesia. 61,366,555.27 Komposisi",2026-10-30
+PD255,mgmt_fee,3.0,"Biaya Manajemen …  % -25.11 % -23.28 % 222.39 % Maks. 3,00% per tahun",2026-10-30
+PD255,subscription_fee,2.0,"Biaya Pembelian … NK JAKARTA (PASAR UANG) 4.14% Maks. 2,00% dari nila",2026-10-30
+PD255,redemption_fee,2.0,"Biaya Penjualan Kembali …  Maks. 2,00% dari nila",2026-10-30
+PD255,equity_alloc,88.01,Saham 88.01 %,2026-10-30
+PD255,mm_alloc,11.99,Pasar Uang 11.99 %,2026-10-30
+PD255,top10_concentration,38.23,Kepemilikan Terbesar: 1. AMMAN MINERAL INTERNASIONAL TB 3.42%; 2. ASTRA INTERNATIONAL TBK (SAHAM 2.86%; 3. ASTRA OTOPARTS TBK (SAHAM) 3.64%; 4. BANK CENTRAL ASIA TBK (SAHAM) 4.19%; 5. BANK NEGARA INDONESIA TBK (SAH 3.01%; 6. BANK RAKYAT INDONESIA (PERSERO 5.53%; 7. KALBE FARMA TBK (SAHAM) 4.01%; 8. ,2026-10-30
+PD255,top5_placement_conc,22.01,Kepemilikan Terbesar: 5 terbesar dari 10 efek yang dipublikasikan,2026-10-30
+PD255,fs_ret_1y,-24.15,Batavia Dana Saham Optimal -21.60 % -11.11 % -13.07 % -14.95 % -24.15 % -23.83 % -21.21 % 136.10 %,2026-10-30
+PD255,fs_ret_3y_cum,-23.83,Batavia Dana Saham Optimal -21.60 % -11.11 % -13.07 % -14.95 % -24.15 % -23.83 % -21.21 % 136.10 %,2026-10-30
+PD255,fs_ret_5y_cum,-21.21,Batavia Dana Saham Optimal -21.60 % -11.11 % -13.07 % -14.95 % -24.15 % -23.83 % -21.21 % 136.10 %,2026-10-30
+PD255,benchmark_ret_1y,-38.06,"Tolok ukur* -41.52 % -16.70 % -18.91 % -27.31 % -38.06 % -25.11 % -23.28 % 222.39 % Maks. 3,00% per tahun",2026-10-30
+PD255,benchmark_ret_3y_cum,-25.11,"Tolok ukur* -41.52 % -16.70 % -18.91 % -27.31 % -38.06 % -25.11 % -23.28 % 222.39 % Maks. 3,00% per tahun",2026-10-30
+PD255,benchmark_name,Kinerja IHSG BEI,* Kinerja IHSG BEI Risiko,2026-10-30
+PD4748,aum,12750873.73,"Total Nilai Aktiva Bersih …  Deskripsi Produk USD 12,750,873.73 Kumpulan d",2026-10-30
+PD4748,mi_total_aum_fs,55190000000000.0,"total dana kelolaan …  Rp55,19 triliun (Oktober ",2026-10-30
+PD4748,nav_last,1.3982,NAB/Unit …  modal. 1.3982 Tujuan In,2026-10-30
+PD4748,units,9119763.49,"Jumlah Oustanding Unit … t dengan hasil investasi dari 9,119,763.49 instrumen",2026-10-30
+PD4748,mgmt_fee,3.0,"Biaya Manajemen … .04 % 36.72 % 29.21 % 39.82 % Maks. 3,00% per tahun",2026-10-30
+PD4748,subscription_fee,2.5,"Biaya Pembelian … (SAHAM) 14.17% Min. 1,00%** - Maks. 2,50% dari nila",2026-10-30
+PD4748,redemption_fee,1.0,"Biaya Penjualan Kembali … OTALENERGIES SE (SAHAM) 1.71% Maks. 1,00% dari nila",2026-10-30
+PD4748,equity_alloc,96.07,Saham 96.07 %,2026-10-30
+PD4748,mm_alloc,3.93,Pasar Uang 3.93 %,2026-10-30
+PD4748,top10_concentration,37.45,Kepemilikan Terbesar: 1. ADVANCED MICRO DEVICES (SAHAM) 3.14%; 2. ASML HLDG (SAHAM) 2.61%; 3. CISCO SYSTEMS INC (SAHAM) 1.88%; 4. JOHNSON & JOHNSON (SAHAM) 1.74%; 5. MICRON TECHNOLOGY INC (SAHAM) 3.73%; 6. MICROSOFT CORP (SAHAM) 14.17%; 7. PROCTER & GAMBLE (SAHAM) 2.32%; 8. SHELL PLC (SAHAM) 2.12%; ,2026-10-30
+PD4748,top5_placement_conc,27.68,Kepemilikan Terbesar: 5 terbesar dari 10 efek yang dipublikasikan,2026-10-30
+PD4748,fs_ret_1y,9.04,"Batavia Global ESG Sharia Equity USD 8.95 % -2.68 % 0.49 % 3.88 % 9.04 % 36.72 % 29.21 % 39.82 % Maks. 3,00% per tahun",2026-10-30
+PD4748,fs_ret_3y_cum,36.72,"Batavia Global ESG Sharia Equity USD 8.95 % -2.68 % 0.49 % 3.88 % 9.04 % 36.72 % 29.21 % 39.82 % Maks. 3,00% per tahun",2026-10-30
+PD4748,fs_ret_5y_cum,29.21,"Batavia Global ESG Sharia Equity USD 8.95 % -2.68 % 0.49 % 3.88 % 9.04 % 36.72 % 29.21 % 39.82 % Maks. 3,00% per tahun",2026-10-30
+PD4748,benchmark_ret_1y,16.79,Tolok ukur* 15.63 % -2.65 % 2.89 % 7.22 % 16.79 % 56.05 % 54.71 % 75.26 % Bank Kustodian,2026-10-30
+PD4748,benchmark_ret_3y_cum,56.05,Tolok ukur* 15.63 % -2.65 % 2.89 % 7.22 % 16.79 % 56.05 % 54.71 % 75.26 % Bank Kustodian,2026-10-30
+PD4988,aum,209651062.86,"Total Nilai Aktiva Bersih …  Deskripsi Produk USD 209,651,062.86 Kumpulan d",2026-10-30
+PD4988,mi_total_aum_fs,55190000000000.0,"total dana kelolaan …  Rp55,19 triliun (Oktober ",2026-10-30
+PD4988,nav_last,1.414,NAB/Unit …  modal. 1.414 Tujuan In,2026-10-30
+PD4988,units,148263629.31,"Jumlah Oustanding Unit … t dengan hasil investasi dari 148,263,629.31 instrumen",2026-10-30
+PD4988,mgmt_fee,3.0,"Biaya Manajemen … 87 % 5.19 % 66.53 % - 41.40 % Maks. 3,00% per tahun",2026-10-30
+PD4988,subscription_fee,2.5,"Biaya Pembelian …  (SAHAM) 5.23% Min. 1,00%** - Maks. 2,50% dari nila",2026-10-30
+PD4988,redemption_fee,1.0,"Biaya Penjualan Kembali … ONDUCTOR-SP ADR (SAHAM) 6.67% Maks. 1,00% dari nila",2026-10-30
+PD4988,equity_alloc,99.25,Saham 99.25 %,2026-10-30
+PD4988,mm_alloc,0.75,Pasar Uang 0.75 %,2026-10-30
+PD4988,top10_concentration,58.46,Kepemilikan Terbesar: 1. ADVANCED MICRO DEVICES (SAHAM) 3.57%; 2. ALPHABET INC-CL A (SAHAM) 7.52%; 3. APPLE INC (SAHAM) 5.0%; 4. ASML HLDG (SAHAM) 2.95%; 5. BROADCOM INC (SAHAM) 5.44%; 6. META PLATFORMS INC-CLASS A (SA 5.23%; 7. MICRON TECHNOLOGY INC (SAHAM) 2.91%; 8. MICROSOFT CORP (SAHAM) 9.56%; 9,2026-10-30
+PD4988,top5_placement_conc,38.8,Kepemilikan Terbesar: 5 terbesar dari 10 efek yang dipublikasikan,2026-10-30
+PD4988,fs_ret_1y,5.19,"Batavia Technology Sharia Equity USD 8.22 % -9.63 % -2.19 % -0.87 % 5.19 % 66.53 % - 41.40 % Maks. 3,00% per tahun",2026-10-30
+PD4988,fs_ret_3y_cum,66.53,"Batavia Technology Sharia Equity USD 8.22 % -9.63 % -2.19 % -0.87 % 5.19 % 66.53 % - 41.40 % Maks. 3,00% per tahun",2026-10-30
+PD4988,fs_ret_5y_cum,41.4,"Batavia Technology Sharia Equity USD 8.22 % -9.63 % -2.19 % -0.87 % 5.19 % 66.53 % - 41.40 % Maks. 3,00% per tahun",2026-10-30
+PD4988,benchmark_ret_1y,16.49,Tolok ukur* 19.59 % -7.92 % 0.34 % 8.97 % 16.49 % 111.61 % - 114.31 % Bank Kustodian,2026-10-30
+PD4988,benchmark_ret_3y_cum,111.61,Tolok ukur* 19.59 % -7.92 % 0.34 % 8.97 % 16.49 % 111.61 % - 114.31 % Bank Kustodian,2026-10-30
