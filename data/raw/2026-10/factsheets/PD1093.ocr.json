@@ -1,0 +1,66 @@
+{
+ "sha256": "8f8f21c0c0739185a5f5d96aadcb0d0dc012bee8aa6522e228738f104371506e",
+ "source_url": "https://www.mandiri-investasi.co.id/ftp/ffs/id/MIDU-A.pdf",
+ "ocr_at": "2026-11-12T07:37:39+00:00",
+ "ocr": {
+  "fund_name": "Mandiri Investa Dana Utama (Kelas A)",
+  "fund_manager": "PT Danareksa Investment Management Indonesia",
+  "currency": "IDR",
+  "as_of_date": "2026-09-30",
+  "notes": "AUM menggunakan Total AUM MIDU; AUM khusus kelas A tercetak terpisah sebesar Rp. 1,08 Triliun. Alokasi deposito tidak termasuk kas dan setara kas. Konsentrasi 10 kepemilikan merupakan penjumlahan bobot individual yang tercetak; totalnya tidak dicetak tersendiri. Jumlah Unit yang Ditawarkan bukan unit beredar sehingga tidak dilaporkan.",
+  "fields": [
+   {
+    "field": "mgmt_fee",
+    "value": "2.5",
+    "confidence": "high",
+    "evidence": "Imbal Jasa Manajer Investasi\nMaks. 2,5% p.a"
+   },
+   {
+    "field": "subscription_fee",
+    "value": "2",
+    "confidence": "high",
+    "evidence": "Biaya Pembelian\nMaks. 2%"
+   },
+   {
+    "field": "redemption_fee",
+    "value": "1",
+    "confidence": "high",
+    "evidence": "Biaya Penjualan Kembali\nMaks. 1%"
+   },
+   {
+    "field": "aum",
+    "value": "1090000000000",
+    "confidence": "high",
+    "evidence": "Total AUM MIDU\nRp. 1,09 Triliun"
+   },
+   {
+    "field": "bond_alloc",
+    "value": "90.90",
+    "confidence": "high",
+    "evidence": "Komposisi Portfolio*\nObligasi : 90,90%"
+   },
+   {
+    "field": "mm_alloc",
+    "value": "8.06",
+    "confidence": "high",
+    "evidence": "Komposisi Portfolio*\nDeposito : 8,06%\n* tidak termasuk kas dan setara kas"
+   },
+   {
+    "field": "equity_alloc",
+    "value": "0.00",
+    "confidence": "high",
+    "evidence": "Komposisi Portfolio*\nSaham : 0,00%"
+   },
+   {
+    "field": "top10_concentration",
+    "value": "45.08",
+    "confidence": "high",
+    "evidence": "Kepemilikan Terbesar (Berdasarkan Abjad)\nBank Mandiri (Persero) Tbk. Obligasi 3,09%\nBank Syariah Indonesia Deposito 6,45%\nBank Tabungan Negara (Persero) Tbk. Obligasi 6,79%\nEnergi Mega Persada Tbk. Obligasi 2,68%\nFR0047 Obligasi 2,50%\nFR0102 Obligasi 2,70%\nFR0107 Obligasi 4,56%\nIndah Kiat Pulp & Paper Tbk. Obligasi 8,84%\nMayora Indah Tbk. Obligasi 4,01%\nPindo Deli Pulp And Paper Mills Obligasi 3,46%"
+   }
+  ],
+  "_model": "gpt-6.1-sol",
+  "_request_id": null,
+  "_api": "anthropic",
+  "_input": "PDF dikirim sebagai 2 gambar halaman"
+ }
+}

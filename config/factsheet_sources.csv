@@ -8,7 +8,7 @@ PD2488,ASHMORE DANA PASAR UANG NUSANTARA,"Ashmore Asset Management Indonesia, PT
 PD241,Batavia Dana Kas Maxima,"Batavia Prosperindo Aset Manajemen, PT",Pasar Uang-IDR,https://www.bpam.co.id/userfiles/uploads/files/FFS-SDKM-ID.pdf,https://www.bpam.co.id/product/pasar_uang/batavia_dana_kas_maxima,URL tetap; file diperbarui MI tiap bulan
 PD244,BATAVIA DANA LIKUID,"Batavia Prosperindo Aset Manajemen, PT",Pasar Uang-IDR,https://www.bpam.co.id/userfiles/uploads/files/FFS-BDL-ID.pdf,https://www.bpam.co.id/product/pasar_uang/batavia_dana_likuid,URL tetap; file diperbarui MI tiap bulan
 PD512,BNP PARIBAS RUPIAH PLUS,"BNP Paribas Asset Management, PT",Pasar Uang-IDR,,,Isi URL PDF fact sheet resmi dari situs MI
-PD1106,Mandiri Investa Pasar Uang Kelas A,"Danareksa Investment Management Indonesia, PT",Pasar Uang-IDR,,,Isi URL PDF fact sheet resmi dari situs MI
+PD1106,Mandiri Investa Pasar Uang Kelas A,"Danareksa Investment Management Indonesia, PT",Pasar Uang-IDR,https://www.mandiri-investasi.co.id/ftp/ffs/id/MIPU-A.pdf,,"URL tetap (situs resmi, kini Danareksa Investment Management); PDF hasil scan -> butuh --ocr + cek manual di dashboard"
 PD1234,Manulife Dana Kas II Kelas A,"Manulife Aset Manajemen Indonesia, PT",Pasar Uang-IDR,,,Isi URL PDF fact sheet resmi dari situs MI
 PD1934,Schroder dana Likuid,"Schroder Investment Management Indonesia, PT",Pasar Uang-IDR,https://api.schroders.com/document-store/PTISIMI-Reksa-Dana-Schroder-Dana-Likuid-Acc-FMR-IDEN.pdf,,URL tetap (document-store resmi Schroders); file diperbarui MI tiap bulan; ditemukan via pencarian web 2026-11-12
 PD2058,Sucorinvest Money Market Fund,"Sucorinvest Asset Management, PT",Pasar Uang-IDR,,,Isi URL PDF fact sheet resmi dari situs MI
@@ -16,7 +16,7 @@ PD75,Ashmore Dana Obligasi Nusantara Kelas A,"Ashmore Asset Management Indonesia
 PD3432,Ashmore Dana Obligasi Unggulan Nusantara Kelas A,"Ashmore Asset Management Indonesia, PT",Pendapatan Tetap-IDR,,,Isi URL PDF fact sheet resmi dari situs MI
 PD252,Batavia Dana Obligasi Ultima,"Batavia Prosperindo Aset Manajemen, PT",Pendapatan Tetap-IDR,https://www.bpam.co.id/userfiles/uploads/files/FFS-SDOU-ID.pdf,https://www.bpam.co.id/product/pendapatan_tetap/batavia_dana_obligasi_ultima,URL tetap; file diperbarui MI tiap bulan
 PD507,BNP Paribas Prima II Kelas RK1,"BNP Paribas Asset Management, PT",Pendapatan Tetap-IDR,,,Isi URL PDF fact sheet resmi dari situs MI
-PD1093,Mandiri Investa Dana Utama Kelas A,"Danareksa Investment Management Indonesia, PT",Pendapatan Tetap-IDR,,,Isi URL PDF fact sheet resmi dari situs MI
+PD1093,Mandiri Investa Dana Utama Kelas A,"Danareksa Investment Management Indonesia, PT",Pendapatan Tetap-IDR,https://www.mandiri-investasi.co.id/ftp/ffs/id/MIDU-A.pdf,,"URL tetap (situs resmi, kini Danareksa Investment Management); PDF hasil scan -> butuh --ocr + cek manual di dashboard"
 PD1251,Manulife Obligasi Negara Indonesia II Kelas A,"Manulife Aset Manajemen Indonesia, PT",Pendapatan Tetap-IDR,,,Isi URL PDF fact sheet resmi dari situs MI
 PD1255,Manulife Pendapatan Bulanan II Kelas A,"Manulife Aset Manajemen Indonesia, PT",Pendapatan Tetap-IDR,,,Isi URL PDF fact sheet resmi dari situs MI
 PD1930,SCHRODER DANA ANDALAN II,"Schroder Investment Management Indonesia, PT",Pendapatan Tetap-IDR,https://api.schroders.com/document-store/PTISIMI-Reksa-Dana-Schroder-Dana-Andalan-II-Dis-FMR-IDEN.pdf,,URL tetap (document-store resmi Schroders); file diperbarui MI tiap bulan; ditemukan via pencarian web 2026-11-12
@@ -24,7 +24,7 @@ PD1936,SCHRODER DANA MANTAP PLUS II,"Schroder Investment Management Indonesia, P
 PD4751,Ashmore Dana USD Fixed Income Kelas A,"Ashmore Asset Management Indonesia, PT",Pendapatan Tetap-USD,,,Isi URL PDF fact sheet resmi dari situs MI
 PD80,Ashmore Dana USD Nusantara Kelas A,"Ashmore Asset Management Indonesia, PT",Pendapatan Tetap-USD,,,Isi URL PDF fact sheet resmi dari situs MI
 PD508,BNP Paribas Prima USD Kelas RK1,"BNP Paribas Asset Management, PT",Pendapatan Tetap-USD,,,Isi URL PDF fact sheet resmi dari situs MI
-PD934,Investa Dana Dollar Mandiri Kelas A,"Danareksa Investment Management Indonesia, PT",Pendapatan Tetap-USD,,,Isi URL PDF fact sheet resmi dari situs MI
+PD934,Investa Dana Dollar Mandiri Kelas A,"Danareksa Investment Management Indonesia, PT",Pendapatan Tetap-USD,https://www.mandiri-investasi.co.id/ftp/ffs/id/IDAMAN-A.pdf,,"URL tetap (situs resmi, kini Danareksa Investment Management); PDF hasil scan -> butuh --ocr + cek manual di dashboard"
 PD1261,Manulife USD Fixed Income Kelas A,"Manulife Aset Manajemen Indonesia, PT",Pendapatan Tetap-USD,,,Isi URL PDF fact sheet resmi dari situs MI
 PD1977,Schroder USD Bond Fund Class A,"Schroder Investment Management Indonesia, PT",Pendapatan Tetap-USD,https://api.schroders.com/document-store/PTISIMI-Reksa-Dana-Schroder-USD-Bond-Fund-Acc-FMR-IDEN.pdf,,URL tetap (document-store resmi Schroders); file diperbarui MI tiap bulan; ditemukan via pencarian web 2026-11-12
 PD74,Ashmore Dana Ekuitas Nusantara,"Ashmore Asset Management Indonesia, PT",Saham-IDR,,,Isi URL PDF fact sheet resmi dari situs MI
@@ -54,7 +54,7 @@ PD4988,Batavia Technology Sharia Equity USD,"Batavia Prosperindo Aset Manajemen,
 PD2231,BNP Paribas Cakra Syariah USD Kelas RK1,"BNP Paribas Asset Management, PT",Saham-USD,,,Isi URL PDF fact sheet resmi dari situs MI
 PD4875,BNP Paribas DJIM Global Technology Titans 50 Syariah USD,"BNP Paribas Asset Management, PT",Saham-USD,,,Isi URL PDF fact sheet resmi dari situs MI
 PD4446,BNP Paribas Greater China Equity Syariah USD Kelas RK1,"BNP Paribas Asset Management, PT",Saham-USD,,,Isi URL PDF fact sheet resmi dari situs MI
-PD2351,Mandiri Global Sharia Equity Dollar Kelas A,"Danareksa Investment Management Indonesia, PT",Saham-USD,,,Isi URL PDF fact sheet resmi dari situs MI
+PD2351,Mandiri Global Sharia Equity Dollar Kelas A,"Danareksa Investment Management Indonesia, PT",Saham-USD,https://www.mandiri-investasi.co.id/ftp/ffs/id/MGSED-A.pdf,,"URL tetap (situs resmi, kini Danareksa Investment Management); PDF hasil scan -> butuh --ocr + cek manual di dashboard"
 PD1245,MANULIFE GREATER INDONESIA FUND,"Manulife Aset Manajemen Indonesia, PT",Saham-USD,,,Isi URL PDF fact sheet resmi dari situs MI
 PD2269,Manulife Saham Syariah Asia Pasifik Dollar AS,"Manulife Aset Manajemen Indonesia, PT",Saham-USD,,,Isi URL PDF fact sheet resmi dari situs MI
 PD2233,Schroder Global Sharia Equity Fund USD,"Schroder Investment Management Indonesia, PT",Saham-USD,https://api.schroders.com/document-store/PTISIMI-Reksa-Dana-Schroder-Global-Sharia-Equity-Fund-USD-Acc-FMR-IDEN.pdf,,URL tetap (document-store resmi Schroders); file diperbarui MI tiap bulan; ditemukan via pencarian web 2026-11-12

@@ -1,0 +1,54 @@
+{
+ "sha256": "3a5a8a13c9765498abfc1c5015de06c6f87c2ff9c817b477fb7bc534a57c5969",
+ "source_url": "https://www.mandiri-investasi.co.id/ftp/ffs/id/IDAMAN-A.pdf",
+ "ocr_at": "2026-11-12T07:37:54+00:00",
+ "ocr": {
+  "fund_name": "Investa Dana Dollar Mandiri (Kelas A)",
+  "fund_manager": "PT Danareksa Investment Management Indonesia",
+  "currency": "USD",
+  "as_of_date": "2026-09-30",
+  "notes": "AUM menggunakan Total AUM IDAMAN, bukan AUM IDAMAN-A yang tercetak USD 9,77 Juta. Alokasi pasar uang hanya mencakup deposito; kas dan setara kas dikecualikan dalam tabel. Jumlah unit yang ditawarkan bukan unit beredar. Total konsentrasi 10 kepemilikan terbesar tidak dicantumkan karena tidak tercetak dan memerlukan penjumlahan bobot individual.",
+  "fields": [
+   {
+    "field": "mgmt_fee",
+    "value": "2.5",
+    "confidence": "high",
+    "evidence": "Imbal Jasa Manajer Investasi\nMaks. 2,5%"
+   },
+   {
+    "field": "subscription_fee",
+    "value": "2",
+    "confidence": "high",
+    "evidence": "Biaya Pembelian\nMaks. 2%"
+   },
+   {
+    "field": "redemption_fee",
+    "value": "1",
+    "confidence": "high",
+    "evidence": "Biaya Penjualan Kembali\nMaks. 1%"
+   },
+   {
+    "field": "aum",
+    "value": "10370000",
+    "confidence": "high",
+    "evidence": "Total AUM IDAMAN\nUSD 10,37 Juta"
+   },
+   {
+    "field": "bond_alloc",
+    "value": "97.41",
+    "confidence": "high",
+    "evidence": "Komposisi Portofolio*\nObligasi : 97,41%"
+   },
+   {
+    "field": "mm_alloc",
+    "value": "0.00",
+    "confidence": "high",
+    "evidence": "Komposisi Portofolio*\nDeposito : 0,00%\n*tidak termasuk kas dan setara kas"
+   }
+  ],
+  "_model": "gpt-6.1-sol",
+  "_request_id": null,
+  "_api": "anthropic",
+  "_input": "PDF dikirim sebagai 2 gambar halaman"
+ }
+}

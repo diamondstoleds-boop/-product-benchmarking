@@ -301,6 +301,10 @@ pre.code { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(-
 .up-add { margin-top: 10px; }
 .up-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 .up-done { margin-top: 12px; font-size: 13px; color: var(--ink-2); }
+.up-pending { margin-bottom: 14px; }
+.up-pending .it { cursor: pointer; }
+.up-pending .it:hover .t { color: var(--accent); }
+#up-fund[readonly] { background: var(--surface-2); }
 .up-done pre { max-height: 220px; overflow: auto; font-size: 11.5px; white-space: pre-wrap; }
 
 footer { padding-block: 36px 48px; color: var(--ink-3); font-size: 12px; }
@@ -418,6 +422,11 @@ footer .disc { font-weight: 600; color: var(--ink-2); }
       <p class="cap" style="margin:10px 0 0">Lalu buka <code>http://127.0.0.1:8765/</code>. Isi <code>LLM_BASE_URL</code>, <code>LLM_API_KEY</code>, dan <code>LLM_MODEL</code> di <code>.env</code> di root repo (contoh: <code>.env.example</code>).</p>
     </div>
     <div id="up-app" hidden>
+      <div class="card up-pending" id="up-pending" hidden>
+        <h3>Menunggu cek <span class="pill" id="up-pend-n"></span></h3>
+        <p class="cap">Fact sheet resmi berupa PDF hasil scan, dibaca LLM oleh <code>fetch_factsheets.py --ocr</code>. Klik untuk mengecek angka sebelum disimpan (sumber = URL resmi MI).</p>
+        <div class="list" id="up-pend-list"></div>
+      </div>
       <label class="drop" id="drop" tabindex="0">
         <input type="file" id="up-file" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf" hidden>
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
@@ -1009,7 +1018,31 @@ async function initUploader() {
   $("#up-status").textContent = up.cfg.llm_ready ? `LLM: ${up.cfg.model} @ ${up.cfg.endpoint.replace(/^https?:\/\//, "")}` : "LLM belum dikonfigurasi (.env)";
   $("#up-status").style.color = up.cfg.llm_ready ? "" : "var(--crit)";
   $("#up-funds").innerHTML = [...D.funds].sort((a, b) => b.ocbc - a.ocbc || a.name.localeCompare(b.name)).map((f) => `<option value="${esc(fundLabel(f))}">`).join("");
+  loadPending();
   if (!up.cfg.llm_ready) upMsg("Isi <code>LLM_API_KEY</code> di <code>.env</code> di root repo, lalu jalankan ulang server. File tetap bisa dipilih, tetapi ekstraksi akan gagal.", "err");
+}
+async function loadPending() {
+  let items = [];
+  try { items = (await api("/api/pending")).items || []; } catch (e) { items = []; }
+  up.pendingItems = items;
+  $("#up-pending").hidden = !items.length;
+  $("#up-pend-n").textContent = items.length;
+  $("#up-pend-list").innerHTML = items.map((p, i) => `<div class="it" data-pi="${i}" tabindex="0" role="button"><span class="st"><i style="background:var(--warn)"></i></span><div class="grow"><div class="t">${esc(p.fund_name)}</div><div class="d">${esc(p.fund_id)} · per ${esc(p.as_of_date)} · ${p.fields.length} nilai · ${esc(p.source_url.replace(/^https?:\/\//, ""))}</div></div></div>`).join("");
+  $("#up-pend-list").querySelectorAll("[data-pi]").forEach((el) => {
+    const open = () => openPending(up.pendingItems[+el.dataset.pi]);
+    el.addEventListener("click", open);
+    el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  });
+}
+function openPending(p) {
+  resetReview(); upMsg("");
+  up.pending = p; up.model = p.model;
+  up.file = { name: p.file + " (OCR dari URL resmi)", type: "application/pdf" };
+  up.url = `/raw/${D.period}/factsheets/${encodeURIComponent(p.file)}`;
+  showReview({ fund_name: p.fund_name, fund_manager: "", currency: "", as_of_date: p.as_of_date, notes: "", fields: p.fields }, [{ fund_id: p.fund_id }]);
+  $("#up-fund").readOnly = true;
+  $("#up-suggest").textContent = "Produk mengikuti config/factsheet_sources.csv.";
+  $("#up-review").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
 }
 function upOffline() { $("#up-offline").hidden = false; $("#up-status").textContent = "Mode file (offline)"; }
 
@@ -1046,7 +1079,7 @@ async function handleFile(file) {
 function showReview(o, suggest) {
   $("#up-review").hidden = false;
   $("#up-fname").textContent = up.file.name;
-  $("#up-src").value = "upload:" + up.uploadId;
+  $("#up-src").value = up.pending ? up.pending.source_url : "upload:" + up.uploadId;
   $("#up-prev").innerHTML = up.file.type === "application/pdf" ? `<iframe src="${up.url}" title="Pratinjau PDF"></iframe>` : `<img src="${up.url}" alt="Pratinjau fact sheet">`;
   const bits = [o.fund_name && `Terbaca: <b>${esc(o.fund_name)}</b>`, o.fund_manager && esc(o.fund_manager), o.currency].filter(Boolean);
   $("#up-meta").innerHTML = bits.join(" · ") + (o.notes ? `<br><span style="color:var(--warn)">Catatan LLM: ${esc(o.notes)}</span>` : "");
@@ -1082,8 +1115,9 @@ $("#up-addsel").addEventListener("change", (e) => {
 });
 
 function resetReview() {
-  if (up.url) URL.revokeObjectURL(up.url);
-  Object.assign(up, { file: null, url: null, uploadId: null, model: null, rows: [] });
+  if (up.url && up.url.startsWith("blob:")) URL.revokeObjectURL(up.url);
+  Object.assign(up, { file: null, url: null, uploadId: null, model: null, rows: [], pending: null });
+  $("#up-fund").readOnly = false;
   $("#up-review").hidden = true; $("#up-done").hidden = true; $("#up-done").innerHTML = "";
   $("#up-fund").value = ""; $("#up-src").value = ""; $("#up-asof").value = ""; $("#up-save").disabled = false;
 }
@@ -1100,7 +1134,10 @@ $("#up-save").addEventListener("click", async () => {
   if (errs.length) return upMsg("Belum bisa disimpan: " + errs.join("; ") + ".", "err");
   $("#up-save").disabled = true;
   try {
-    const j = await api("/api/factsheet/save", { period: D.period, upload_id: up.uploadId, fund_id: fid, as_of_date: $("#up-asof").value, rows, model: up.model });
+    const j = up.pending
+      ? await api("/api/pending/save", { period: D.period, fund_id: fid, as_of_date: $("#up-asof").value, rows })
+      : await api("/api/factsheet/save", { period: D.period, upload_id: up.uploadId, fund_id: fid, as_of_date: $("#up-asof").value, rows, model: up.model });
+    if (up.pending) loadPending();
     upMsg(`Tersimpan: <b>${j.saved}</b> angka untuk <b>${esc(byId[fid].name)}</b> di <code>${esc(j.file)}</code> (sumber <code>${esc(j.source)}</code>)${j.replaced ? ` (${j.replaced} baris lama diganti)` : ""}.`, "ok");
     $("#up-done").hidden = false;
     $("#up-done").innerHTML = `Skor dan dashboard belum memakai angka baru. <button class="btn" id="up-rebuild">Hitung ulang skor &amp; dashboard</button> atau unggah fact sheet berikutnya.`;

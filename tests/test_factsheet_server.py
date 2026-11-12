@@ -300,5 +300,89 @@ class GatewayTest(unittest.TestCase):
         self.assertEqual([f["field"] for f in out["fields"]], ["aum"])
 
 
+class OcrPendingTest(unittest.TestCase):
+    """fetch_factsheets.py --ocr: PDF scan -> usulan (ocr_pending.csv) -> dicek di dashboard -> factsheet.csv."""
+    URL = "https://www.manulifeim.co.id/content/dam/ffs/F1.pdf"
+
+    def setUp(self):
+        import hashlib
+        import fetch_factsheets as ff
+        self.ff = ff
+        ff.ROOT = TMP
+        self.d = TMP / "data/raw" / PERIOD / "factsheets"
+        shutil.rmtree(self.d, ignore_errors=True)
+        self.d.mkdir(parents=True)
+        pdf = blank_pdf(1)                                   # tanpa teks = "hasil scan"
+        (self.d / "F1.pdf").write_bytes(pdf)
+        (self.d / "index.csv").write_text("fund_id,file,source_url,retrieved_at_utc,sha256\n"
+                                          f"F1,F1.pdf,{self.URL},2030-12-31,{hashlib.sha256(pdf).hexdigest()}\n")
+        (TMP / "data/raw" / PERIOD / "factsheet.csv").write_text(
+            "fund_id,field,value,source_url,as_of_date\nF2,mgmt_fee,1,upload:x.png,2030-12-31\n")
+        self.ocr = dict(FAKE_OCR, fields=[
+            {"field": "mgmt_fee", "value": "2,00", "confidence": "high", "evidence": "Maks. 2,00%"},
+            {"field": "aum", "value": "1.234,5", "confidence": "medium", "evidence": "Rp 1.234,5"}])
+
+    def run_extract(self, ocr_out, ocr=True):
+        gaps = []
+        with mock.patch.object(fs, "llm_ready", return_value=True), \
+                mock.patch.object(fs, "load_env", return_value={}), \
+                mock.patch.object(fs, "run_ocr", return_value=ocr_out) as m:
+            self.ff.extract(PERIOD, common.load_cfg(), gaps, ocr=ocr)
+        return m, gaps
+
+    def fs_rows(self):
+        return (TMP / "data/raw" / PERIOD / "factsheet.csv").read_text().strip().splitlines()
+
+    def test_without_ocr_flag_only_gap(self):
+        m, gaps = self.run_extract(self.ocr, ocr=False)
+        m.assert_not_called()
+        self.assertTrue(any("--ocr" in g[2] for g in gaps))
+        self.assertFalse((self.d / "ocr_pending.csv").exists())
+
+    def test_pending_then_review_saves_with_official_url(self):
+        m, gaps = self.run_extract(self.ocr)
+        m.assert_called_once()
+        self.assertEqual(len(self.fs_rows()), 2)             # factsheet.csv TIDAK diisi langsung
+        items = fs.load_pending(PERIOD)
+        self.assertEqual([(i["fund_id"], i["as_of_date"], len(i["fields"])) for i in items], [("F1", "2030-12-31", 2)])
+        self.assertEqual(items[0]["fields"][1]["value"], "1234.5")
+
+        m2, _ = self.run_extract(self.ocr)                   # file sama (sha256) -> hasil OCR lama dipakai
+        m2.assert_not_called()
+
+        r = fs.save_pending(PERIOD, "F1", "2030-12-31", [{"field": "mgmt_fee", "value": "2"}])
+        self.assertEqual((r["saved"], r["source"]), (1, self.URL))
+        self.assertIn(f"F1,mgmt_fee,2,{self.URL},2030-12-31", self.fs_rows())
+        self.assertEqual(fs.load_pending(PERIOD), [])
+        with self.assertRaisesRegex(fs.InputError, "tidak ada usulan"):
+            fs.save_pending(PERIOD, "F1", "2030-12-31", [{"field": "mgmt_fee", "value": "2"}])
+
+        self.run_extract(self.ocr)                           # run berikutnya tidak menghapus baris yang sudah dicek
+        self.assertIn(f"F1,mgmt_fee,2,{self.URL},2030-12-31", self.fs_rows())
+
+    def test_wrong_month_rejected(self):
+        _, gaps = self.run_extract(dict(self.ocr, as_of_date="2030-11-30"))
+        self.assertEqual(fs.load_pending(PERIOD), [])
+        self.assertTrue(any("bukan 2030-12" in g[2] for g in gaps))
+
+    def test_http_pending_and_pdf_preview(self):
+        self.run_extract(self.ocr)
+        fs.Handler.default_period = PERIOD
+        srv = fs.ThreadingHTTPServer(("127.0.0.1", 0), fs.Handler)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        base = f"http://127.0.0.1:{srv.server_address[1]}"
+        try:
+            with urllib.request.urlopen(base + "/api/pending") as r:
+                self.assertEqual(json.loads(r.read())["items"][0]["source_url"], self.URL)
+            with urllib.request.urlopen(base + f"/raw/{PERIOD}/factsheets/F1.pdf") as r:
+                self.assertTrue(r.read().startswith(b"%PDF"))
+            for bad in (f"/raw/{PERIOD}/factsheets/index.csv", f"/raw/{PERIOD}/factsheets/..%2Ffactsheet.csv"):
+                with self.assertRaises(urllib.error.HTTPError):
+                    urllib.request.urlopen(base + bad)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
+
 if __name__ == "__main__":
     unittest.main()

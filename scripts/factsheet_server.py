@@ -9,6 +9,8 @@ Lalu buka http://127.0.0.1:8765/ . Server menyajikan reports/<period>.html dan m
     POST /api/ocr                 gambar/PDF fact sheet -> usulan angka (BELUM disimpan)
     POST /api/factsheet/save      angka yang sudah dicek manusia -> data/raw/<period>/factsheet.csv
     POST /api/rebuild             collect -> clean -> score -> report -> dashboard (tanpa unduh jaringan)
+    GET  /api/pending             usulan OCR dari `fetch_factsheets.py --ocr` (PDF scan) yang belum dicek
+    POST /api/pending/save        usulan OCR yang sudah dicek -> factsheet.csv (source_url = URL resmi fact sheet)
 
 Aturan data (CLAUDE.md) tetap berlaku:
 - Hasil OCR hanya USULAN; baru masuk factsheet.csv setelah dicek & disimpan dari dashboard.
@@ -517,14 +519,7 @@ def normalize_value(field: str, value: str) -> str:
     return format(x.normalize(), "f")   # persis, tanpa notasi ilmiah: 1230000000000, 1.75
 
 
-def save_rows(period: str, upload_id: str, fund_id: str, as_of: str, rows: list[dict],
-              model: str | None = None) -> dict:
-    """Validasi lalu upsert baris ke factsheet.csv (kunci: fund_id, field, as_of_date).
-    source_url = 'upload:<nama file>' -> merujuk file asli di data/raw/<period>/factsheet_uploads/."""
-    if not PERIOD_RE.match(period or ""):
-        raise InputError("periode tidak valid")
-    up = upload_path(period, upload_id)
-    source_url = UPLOAD_PREFIX + up.name
+def _validate_rows(fund_id: str, as_of: str, rows: list[dict], source_url: str) -> list[dict]:
     funds = read_funds()
     if fund_id not in set(funds.fund_id):
         raise InputError(f"fund_id {fund_id!r} tidak ada di config/funds.csv")
@@ -544,9 +539,12 @@ def save_rows(period: str, upload_id: str, fund_id: str, as_of: str, rows: list[
                       "source_url": source_url, "as_of_date": as_of})
     if not clean:
         raise InputError("tidak ada baris yang dipilih untuk disimpan")
+    return clean
 
-    d = raw_dir(period)
-    path = d / "factsheet.csv"
+
+def _upsert_factsheet(period: str, clean: list[dict]) -> tuple[int, Path]:
+    """Upsert ke factsheet.csv (kunci: fund_id, field, as_of_date); kembalikan (jumlah diganti, path)."""
+    path = raw_dir(period) / "factsheet.csv"
     cols = ["fund_id", "field", "value", "source_url", "as_of_date"]
     old = read_csv_if(path, dtype=str, keep_default_na=False)
     new = pd.DataFrame(clean, columns=cols)
@@ -557,7 +555,20 @@ def save_rows(period: str, upload_id: str, fund_id: str, as_of: str, rows: list[
         replaced = int(mask.sum())
         new = pd.concat([old[~mask][cols], new], ignore_index=True)
     new.to_csv(path, index=False)
+    return replaced, path
 
+
+def save_rows(period: str, upload_id: str, fund_id: str, as_of: str, rows: list[dict],
+              model: str | None = None) -> dict:
+    """Validasi lalu upsert baris ke factsheet.csv (kunci: fund_id, field, as_of_date).
+    source_url = 'upload:<nama file>' -> merujuk file asli di data/raw/<period>/factsheet_uploads/."""
+    if not PERIOD_RE.match(period or ""):
+        raise InputError("periode tidak valid")
+    up = upload_path(period, upload_id)
+    source_url = UPLOAD_PREFIX + up.name
+    clean = _validate_rows(fund_id, as_of, rows, source_url)
+    replaced, path = _upsert_factsheet(period, clean)
+    d = raw_dir(period)
     man = d / "manifest.csv"
     mrow = pd.DataFrame([{
         "file": str(up.relative_to(d)), "source_url": source_url,
@@ -575,6 +586,53 @@ def save_rows(period: str, upload_id: str, fund_id: str, as_of: str, rows: list[
                                         "rows": clean})
     audit.write_text(json.dumps(log, indent=1, ensure_ascii=False))
     return {"saved": len(clean), "replaced": replaced, "file": str(path.relative_to(ROOT)), "source": source_url}
+
+
+# ---------------------------------------------------------------- usulan OCR dari fetch_factsheets.py --ocr
+PENDING_FILE_RE = re.compile(r"^[A-Za-z0-9_-]{1,40}\.pdf$")
+
+
+def pending_path(period: str) -> Path:
+    return raw_dir(period) / "factsheets" / "ocr_pending.csv"
+
+
+def load_pending(period: str) -> list[dict]:
+    """Usulan OCR yang belum dicek, dikelompokkan per produk."""
+    df = read_csv_if(pending_path(period), dtype=str, keep_default_na=False)
+    if df is None:
+        return []
+    names = dict(zip(read_funds().fund_id, read_funds().fund_name))
+    out = []
+    for fid, g in df.groupby("fund_id", sort=False):
+        r0 = g.iloc[0]
+        out.append({"fund_id": fid, "fund_name": names.get(fid, fid), "file": r0["file"], "source_url": r0["source_url"],
+                    "as_of_date": r0["as_of_date"], "model": r0["model"],
+                    "fields": [{"field": r.field, "value": r.value, "confidence": r.confidence, "evidence": r.evidence}
+                               for r in g.itertuples()]})
+    return out
+
+
+def save_pending(period: str, fund_id: str, as_of: str, rows: list[dict]) -> dict:
+    """Simpan usulan OCR yang sudah dicek: source_url = URL resmi fact sheet (dari ocr_pending.csv, wajib allowlist)."""
+    if not PERIOD_RE.match(period or ""):
+        raise InputError("periode tidak valid")
+    item = next((p for p in load_pending(period) if p["fund_id"] == fund_id), None)
+    if item is None:
+        raise InputError(f"tidak ada usulan OCR untuk {fund_id}; jalankan fetch_factsheets.py --ocr")
+    from common import domain_allowed, load_cfg
+    if not domain_allowed(item["source_url"], load_cfg()):
+        raise InputError("URL fact sheet di luar allowlist")
+    clean = _validate_rows(fund_id, as_of, rows, item["source_url"])
+    replaced, path = _upsert_factsheet(period, clean)
+    pp = pending_path(period)
+    df = pd.read_csv(pp, dtype=str, keep_default_na=False)
+    df[df["fund_id"] != fund_id].to_csv(pp, index=False)
+    audit = pp.parent / f"{fund_id}.ocr.json"
+    log = json.loads(audit.read_text()) if audit.exists() else {}
+    log.setdefault("saves", []).append({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                        "fund_id": fund_id, "as_of_date": as_of, "rows": clean})
+    audit.write_text(json.dumps(log, indent=1, ensure_ascii=False))
+    return {"saved": len(clean), "replaced": replaced, "file": str(path.relative_to(ROOT)), "source": item["source_url"]}
 
 
 def record_ocr(period: str, upload_id: str, ocr: dict):
@@ -640,6 +698,19 @@ class Handler(BaseHTTPRequestHandler):
                                "period": self.default_period, "fields": OCR_FIELDS,
                                "manual_fields": [k for k in FACTSHEET_FIELDS if k not in OCR_FIELDS],
                                "field_help": FACTSHEET_FIELDS})
+        if path == "/api/pending":
+            return self._json({"items": load_pending(self.default_period)})
+        m = re.fullmatch(r"/raw/(\d{4}-\d{2})/factsheets/([^/]+)", path)
+        if m and PERIOD_RE.match(m.group(1)) and PENDING_FILE_RE.match(m.group(2)):
+            f = raw_dir(m.group(1)) / "factsheets" / m.group(2)
+            if f.is_file():
+                body = f.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/pdf")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
         m = re.fullmatch(r"/reports/(\d{4}-\d{2})\.html", path)
         if m and (ROOT / "reports" / f"{m.group(1)}.html").exists():
             body = (ROOT / "reports" / f"{m.group(1)}.html").read_bytes()
@@ -680,6 +751,8 @@ class Handler(BaseHTTPRequestHandler):
                 res = save_rows(period, b.get("upload_id"), b.get("fund_id"), b.get("as_of_date"),
                                 b.get("rows") or [], model=b.get("model"))
                 return self._json(res)
+            if path == "/api/pending/save":
+                return self._json(save_pending(period, b.get("fund_id"), b.get("as_of_date"), b.get("rows") or []))
             if path == "/api/rebuild":
                 return self._json(rebuild(period))
             self._json({"error": "tidak ditemukan"}, 404)

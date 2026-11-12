@@ -1,0 +1,54 @@
+{
+ "sha256": "d13a25e0fa99f0287068cb6233150f2ce87dd2d7cba221d1114c386538cf3b38",
+ "source_url": "https://www.mandiri-investasi.co.id/ftp/ffs/id/MGSED-A.pdf",
+ "ocr_at": "2026-11-12T07:38:12+00:00",
+ "ocr": {
+  "fund_name": "Mandiri Global Sharia Equity Dollar (Kelas A)",
+  "fund_manager": "PT Danareksa Investment Management Indonesia",
+  "currency": "USD",
+  "as_of_date": "2026-09-30",
+  "notes": "Alokasi mm_alloc hanya mencakup deposito syariah; komposisi portofolio tidak termasuk kas dan setara kas. Biaya penjualan kembali maksimum 2% berlaku untuk ≤ 1 tahun, sedangkan > 1 tahun sebesar 0%. Jumlah unit yang ditawarkan bukan unit beredar sehingga tidak dilaporkan. Sepuluh kepemilikan terbesar dicantumkan beserta bobot masing-masing, tetapi total konsentrasinya tidak dicetak dan tidak dihitung.",
+  "fields": [
+   {
+    "field": "mgmt_fee",
+    "value": "3",
+    "confidence": "high",
+    "evidence": "Imbal Jasa Manajer Investasi Maks. 3% p.a"
+   },
+   {
+    "field": "subscription_fee",
+    "value": "2",
+    "confidence": "high",
+    "evidence": "Biaya Pembelian Maks. 2%"
+   },
+   {
+    "field": "redemption_fee",
+    "value": "2",
+    "confidence": "high",
+    "evidence": "Biaya Penjualan Kembali Maks. 2% (≤ 1 tahun) 0% (> 1 tahun)"
+   },
+   {
+    "field": "aum",
+    "value": "36730000",
+    "confidence": "high",
+    "evidence": "Total AUM MGSED USD 36,73 Juta; AUM MGSED-A USD 36,73 Juta"
+   },
+   {
+    "field": "equity_alloc",
+    "value": "92.15",
+    "confidence": "high",
+    "evidence": "Komposisi Portfolio* Saham Syariah : 92,15%"
+   },
+   {
+    "field": "mm_alloc",
+    "value": "0.00",
+    "confidence": "medium",
+    "evidence": "Komposisi Portfolio* Deposito Syariah : 0,00%; *) Tidak termasuk kas dan setara kas"
+   }
+  ],
+  "_model": "gpt-6.1-sol",
+  "_request_id": null,
+  "_api": "anthropic",
+  "_input": "PDF dikirim sebagai 2 gambar halaman"
+ }
+}

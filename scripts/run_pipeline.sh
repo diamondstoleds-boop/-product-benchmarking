@@ -17,7 +17,7 @@ python3 build_universe.py --period "$P"
 python3 fetch_mi_nav.py --period "$P"   # NAB historis dari website MI (adapter per MI)
 python3 fetch_market.py --period "$P"   # RF_USD dari US Treasury (CSV resmi)
 if [[ "$FETCH" == "--fetch" ]]; then
-  python3 fetch_factsheets.py --period "$P" --download
+  python3 fetch_factsheets.py --period "$P" --download --ocr   # PDF scan -> usulan OCR (perlu .env; dicek di dashboard)
 elif [[ -f "../data/raw/$P/factsheets/index.csv" ]]; then
   python3 fetch_factsheets.py --period "$P"
 fi

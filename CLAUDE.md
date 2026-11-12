@@ -163,6 +163,11 @@ Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
   `benchmark_ret_3y_cum` dipakai untuk excess return bila seri benchmark tidak ada.
 - NAB/unit akhir bulan dari snapshot & fact sheet diarsip tiap bulan dan ikut membentuk riwayat NAB.
 - Fund fact sheet / data historis Pasardana di balik login/berlangganan **tidak** diakses.
+- PDF resmi hasil scan (tanpa teks, mis. Danareksa): `fetch_factsheets.py --download --ocr` membaca dengan LLM
+  (.env) dan menulis **usulan** ke `factsheets/ocr_pending.csv` — bukan ke `factsheet.csv`. Usulan muncul di
+  dashboard ("Menunggu cek"); setelah dicek & disimpan, baris masuk `factsheet.csv` dengan `source_url` = URL resmi.
+  Keluaran mentah LLM di `factsheets/<fund_id>.ocr.json`; file yang sama (sha256) tidak di-OCR ulang.
+  File yang ditolak (mis. masih edisi bulan lalu) diunduh ulang pada run `--download` berikutnya.
 - Jalur kedua: unggah gambar/PDF lewat dashboard (`factsheet_server.py`, OCR LLM + cek manual) —
   untuk fact sheet yang tidak punya URL unduhan; baris memakai `source_url = upload:<nama file>`.
 
