@@ -146,10 +146,15 @@ def main():
             if is_cand:
                 matched.add(key)
                 c = cands[key]
-                ocbc, verify = c["status"], True
-                notes.insert(0, "Status distribusi OCBC belum terverifikasi")
-                if c.get("note"):
-                    notes.append(c["note"])
+                ocbc = c["status"]
+                cnote = c.get("note") or ""
+                if ocbc != "Y":
+                    verify = True
+                    notes.insert(0, "Status distribusi OCBC belum terverifikasi")
+                elif "Ada Kelas" in cnote or "Ada Class" in cnote or "pastikan" in cnote or "≠" in cnote:
+                    verify = True  # produk resmi, tetapi kelas/kategori perlu dipastikan
+                if cnote:
+                    notes.append(cnote)
             else:
                 ocbc = "N"
             aum = m["aum"]

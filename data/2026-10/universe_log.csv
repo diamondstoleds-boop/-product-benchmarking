@@ -424,7 +424,6 @@ pasardana_id,fund_name,excluded_reason
 258,BATAVIA LQ45 PLUS,"AUM < ambang IDR (11,716,315,395)"
 384,BNI AM Dana Pasar Uang Kemilau Kelas A,"AUM < ambang IDR (44,926,353,985)"
 445,BNI-AM Dana Pendapatan Tetap Syariah Dompet Dhuafa,"AUM < ambang IDR (10,504,640,348)"
-488,BNP Paribas Equitra Campuran Harmoni,"AUM < ambang IDR (29,604,224,857)"
 503,BNP Paribas Omega,"AUM < ambang IDR (22,171,350,934)"
 5173,BNP Paribas Prima II Kelas DR1,Kelas non-utama (kelas utama: BNP Paribas Prima II Kelas RK1)
 5635,BNP Paribas Prima USD Kelas Income,Kelas non-utama (kelas utama: BNP Paribas Prima USD Kelas RK1)
@@ -461,6 +460,7 @@ pasardana_id,fund_name,excluded_reason
 5822,Henan Ultima Ekuitas Kelas B,Kelas non-utama (kelas utama: Henan Ultima Ekuitas Kelas A)
 901,I AM BUMN Balanced Plus Fund,"AUM < ambang IDR (14,161,677,258)"
 902,I AM EQUITY FUND,"AUM < ambang IDR (10,751,266,233)"
+904,Principal Index IDX30,"AUM < ambang IDR (34,514,250,886)"
 933,Insight Wealth (I-Wealth),"AUM < ambang IDR (36,942,888,391)"
 5535,Investa Dana Dollar Mandiri Kelas D,Kelas non-utama (kelas utama: Investa Dana Dollar Mandiri Kelas A)
 953,LIF Bond Plus,"AUM < ambang IDR (11,326,041,596)"
@@ -721,7 +721,6 @@ pasardana_id,fund_name,excluded_reason
 5419,Panin Sri Kehati Kelas B,Kelas non-utama (kelas utama: Panin Sri Kehati Kelas A)
 4265,Lautandhana Pasar Uang,"AUM < ambang IDR (5,834,790,341)"
 4280,PNM Falah 2,"AUM < ambang IDR (21,106,742,116)"
-4284,Batavia Saham ESG Impact,"AUM < ambang IDR (10,660,150,355)"
 4297,Simas ETF JII,"AUM < ambang IDR (7,300,595,612)"
 4325,Emco Pesona,"AUM < ambang IDR (8,880,812,192)"
 4326,BNI-AM Dana Prioritas,"AUM < ambang IDR (100,272)"
@@ -774,7 +773,6 @@ pasardana_id,fund_name,excluded_reason
 4863,Syailendra Sharia Money Market Fund 2,"AUM < ambang IDR (1,041,002)"
 4873,Ashmore Dana Obligasi Providentia Nusantara,"AUM < ambang IDR (23,730,194,373)"
 4894,Capital Optimal Cash,"AUM < ambang IDR (10,522,766,664)"
-4898,Ashmore Digital Equity Sustainable Fund,"AUM < ambang IDR (18,083,220,586)"
 4899,Sucorinvest Sustainability Equity Fund,"AUM < ambang IDR (24,590,977,165)"
 5907,Sucorinvest Monthly Income Fund Kelas B,Kelas non-utama (kelas utama: Sucorinvest Monthly Income Fund Kelas A)
 4912,Setiabudi Dana Pasar Uang Likuid,"AUM < ambang IDR (10,832,729,698)"
@@ -784,7 +782,6 @@ pasardana_id,fund_name,excluded_reason
 4933,Alpha Dana Ekuitas,AUM < ambang IDR (0)
 4934,BNI-AM Indeks IDX Growth30 Kelas I1,"AUM < ambang IDR (35,543,063,886)"
 4948,BNI-AM Indeks IDX Growth30 Kelas R1,Kelas non-utama (kelas utama: BNI-AM Indeks IDX Growth30 Kelas I1)
-4947,Batavia Disruptive Equity,"AUM < ambang IDR (5,976,057,521)"
 4949,Purwanto Campuran Dinamis,"AUM < ambang IDR (13,520,470,200)"
 4965,Bahana Indeks IDX30 Kelas G,"AUM < ambang IDR (35,557,613,885)"
 4966,RD Syariah Anargya Pasar Uang Supernova,"AUM < ambang IDR (1,188,711,109)"

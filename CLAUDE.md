@@ -16,8 +16,10 @@ lalu rating bintang dari skor total.
 config/
   scoring.yaml        # peer group, metrik, arah, bobot, aturan bintang/watchlist (sumber kebenaran)
   funds.csv           # universe produk: OCBC + peer, beserta flag & sumber (DIHASILKAN script)
-  ocbc_candidates.csv # daftar produk distribusi OCBC (dikelola manual; status KANDIDAT/Y)
+  ocbc_products.csv   # DAFTAR RESMI produk OCBC + karakteristik (dari xls "Karakteristik Reksadana")
+  ocbc_candidates.csv # input build_universe (dihasilkan dari ocbc_products.csv; status Y/KANDIDAT)
 scripts/
+  import_ocbc_list.py # xls Karakteristik Reksadana -> config/ocbc_products.csv + ocbc_candidates.csv
   build_universe.py   # snapshot Pasardana + ocbc_candidates.csv -> config/funds.csv
   collect.py          # snapshot publik Pasardana (opsional) + template & validasi input -> data/raw/YYYY-MM/
   clean.py            # normalisasi + prioritas sumber -> data/YYYY-MM/clean/*.csv
@@ -116,6 +118,13 @@ Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
    - Gap panel: peer group tanpa produk OCBC di Q1.
    - Data gaps dan usulan metodologi.
    - Disclaimer: *Internal use only, bukan rekomendasi investasi kepada nasabah.*
+
+## Daftar produk OCBC
+- Sumber resmi: file internal WMA "Karakteristik Reksadana - Update <BULAN>.xls" (xls tidak di-commit).
+- Saat ada versi baru: `python scripts/import_ocbc_list.py --xls <file> --as-of <YYYY-MM-DD>
+  --snapshot data/raw/<period>/pasardana_fundsearch_getall.json`, lalu jalankan pipeline.
+- Nama yang tidak sama persis dengan Pasardana dipetakan di `OVERRIDES` (import_ocbc_list.py);
+  `match_status` = SAMA / NAMA_BERBEDA / KELAS_DIPILIH / TIDAK_DITEMUKAN. Yang selain SAMA → `verify = Y`.
 
 ## Cara kerja Claude di repo ini
 - Ubah bobot/aturan hanya lewat `config/scoring.yaml`, jangan di-hardcode di script.
