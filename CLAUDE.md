@@ -1,0 +1,106 @@
+# CLAUDE.md — Product Benchmarking Reksa Dana (OCBC Indonesia, tim WMA)
+
+> Status: DRAF USULAN — menunggu persetujuan tim WMA sebelum script dibuat.
+
+## Tujuan
+Benchmark reksa dana yang didistribusikan OCBC Indonesia terhadap seluruh peer-nya,
+secara **multi-faktor** (bukan hanya return): kinerja, risiko, risk-adjusted,
+konsistensi, dana kelolaan & arus dana, biaya, kualitas MI, dan metrik khusus kategori.
+Metodologinya mengikuti gaya Morningstar: percentile & quartile di dalam peer group,
+lalu rating bintang dari skor total.
+
+**Internal use only — bukan rekomendasi investasi kepada nasabah.**
+
+## Struktur repo
+```
+config/
+  scoring.yaml        # peer group, metrik, arah, bobot, aturan bintang/watchlist (sumber kebenaran)
+  funds.csv           # universe produk: OCBC + peer, beserta flag & sumber
+scripts/
+  collect.py          # unduh NAB historis, AUM, fact sheet, risk-free, indeks -> data/raw/YYYY-MM/
+  clean.py            # normalisasi -> data/YYYY-MM/clean/*.parquet|csv + data_gaps.csv
+  score.py            # hitung metrik, percentile, quartile, skor, bintang -> data/YYYY-MM/scores.csv
+  report.py           # susun reports/YYYY-MM.md (+ bandingkan dengan bulan lalu)
+data/
+  raw/YYYY-MM/        # file mentah apa adanya (html/pdf/json) + manifest.csv (url, waktu unduh, hash)
+  YYYY-MM/
+    scores.csv
+    data_gaps.csv
+    sources.csv       # setiap angka: fund_id, field, value, source_url, as_of_date
+reports/
+  YYYY-MM.md
+```
+Pipeline dijalankan per periode: `python scripts/<step>.py --period 2026-10`.
+Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
+
+## Peer group
+- Kategori: **Pasar Uang, Pendapatan Tetap, Campuran, Saham**, masing-masing dipisah **IDR / USD**
+  → 8 peer group, contoh `Saham-IDR`, `Pendapatan Tetap-USD`.
+- Kategori mengikuti klasifikasi OJK/prospektus. Reksa dana terproteksi, terstruktur,
+  ETF non-saham khusus, dan reksa dana penyertaan terbatas **tidak** termasuk (dicatat di funds.csv).
+- **Syariah**: masuk peer group sesuai kategori & mata uang, `syariah = Y`.
+- **Index fund / ETF**: `index_flag = Y`, tetap masuk peer group.
+- **Peer universe**: semua reksa dana di peer group tersebut (bukan hanya distribusi OCBC)
+  dengan AUM ≥ **Rp 50 miliar** (IDR) atau ≥ **USD 3 juta** (USD), per as_of_date.
+  Produk OCBC di bawah ambang **tetap ditampilkan**, dengan flag `below_aum_threshold = Y`,
+  tetapi tidak ikut dalam distribusi percentile peer.
+- Peer group dengan < 8 produk: tetap ditampilkan, label **"Peer group kecil – quartile indikatif"**.
+
+## Aturan data (WAJIB)
+1. **Jangan mengarang angka.** Data yang tidak tersedia = `NA` dan dicatat di `data_gaps.csv`
+   (fund_id, field, alasan, sumber yang dicoba).
+2. **Setiap angka wajib punya `source_url` dan `as_of_date`** (di `sources.csv`; angka hasil hitung
+   merujuk ke sumber NAB-nya + nama script).
+3. Prioritas sumber: **fund fact sheet MI → OJK / prospektus → Bareksa / Pasardana**.
+   Jika sumber berbeda nilainya, pakai prioritas tertinggi dan catat selisihnya bila > 5%.
+4. Return, volatilitas, drawdown, downside deviation, Sharpe, Sortino, beta, konsistensi
+   **dihitung oleh script dari NAB historis** — tidak disalin dari fact sheet.
+   Angka fact sheet hanya dipakai untuk rekonsiliasi (selisih besar → data gap).
+5. Jika domain diblokir jaringan, **laporkan host-nya** di Data gaps; jangan beralih ke sumber
+   yang tidak jelas. Domain yang diizinkan: lihat `config/scoring.yaml → sources.allowed_domains`.
+6. Data mentah disimpan apa adanya di `data/raw/` agar bisa diaudit ulang.
+
+## Konvensi perhitungan
+- Return bulanan dari NAB/unit akhir bulan; return disetahunkan secara geometris.
+  USD fund dihitung dalam USD (tanpa konversi kurs).
+- Volatilitas = stdev return bulanan × √12 (36 bulan). Max drawdown dari NAB harian bila
+  tersedia, jika tidak dari NAB bulanan (dicatat). Downside deviation: return bulanan di bawah
+  risk-free bulanan, disetahunkan.
+- Sharpe 3Y = (return 3Y disetahunkan − rf rata-rata 3Y) / volatilitas 3Y.
+  Sortino 3Y = (return 3Y disetahunkan − rf) / downside deviation 3Y.
+- Risk-free: **IDR = yield SPN 3 bulan (SBN tenor pendek)**, **USD = US T-bill 3 bulan**.
+- Net flow (estimasi) per bulan = AUM_t − AUM_{t−1} × (1 + r_t); dijumlah 12 bulan, dibagi AUM_{t−12}.
+- Unit penyertaan = AUM / NAB per unit; tren = perubahan 12 bulan.
+- Track record dihitung dari tanggal efektif/peluncuran produk.
+
+## Metode skor (ringkas — detail di scoring.yaml)
+1. Setiap metrik diranking di peer group → **percentile 1–100 (1 = terbaik)**, sesuai arah
+   (fee, volatilitas, drawdown: makin rendah makin baik). Ties = rata-rata rank.
+2. Quartile: Q1 = pct 1–25, Q2 = 26–50, Q3 = 51–75, Q4 = 76–100.
+3. Skor pilar = rata-rata tertimbang percentile metrik di pilar, dikonversi ke skala
+   0–100 (**makin tinggi makin baik**: skor = 101 − pct). Bobot metrik yang NA
+   dinormalisasi ulang; pilar NA jika cakupan bobot < 50%.
+4. Skor total = rata-rata tertimbang skor pilar dengan **bobot per kategori**.
+   Skor total NA (tidak dirating) jika cakupan bobot pilar < 70%.
+5. Bintang dari percentile skor total di peer group (hanya produk yang eligible):
+   top 10% = 5★, 22,5% berikutnya = 4★, 35% = 3★, 22,5% = 2★, bottom 10% = 1★.
+6. Track record < 36 bulan → **"Belum dirating"** (metrik tetap ditampilkan & diranking).
+7. **Quartile heatmap**: quartile per metrik ditampilkan agar alasan rating terlihat.
+
+## Output bulanan
+1. `data/YYYY-MM/scores.csv` — satu baris per produk: peer group, flag (ocbc/syariah/index/
+   small_peer_group/below_aum_threshold), semua metrik, percentile & quartile per metrik,
+   skor pilar, skor total, bintang, status rating.
+2. `reports/YYYY-MM.md`:
+   - Ringkasan eksekutif (5 poin) untuk manajemen.
+   - Per peer group: tabel ranking + quartile heatmap, produk OCBC ditandai (**bold** + 🔷).
+   - Perubahan dari bulan lalu: naik/turun bintang dan quartile.
+   - Watchlist (aturan di scoring.yaml).
+   - Gap panel: peer group tanpa produk OCBC di Q1.
+   - Data gaps dan usulan metodologi.
+   - Disclaimer: *Internal use only, bukan rekomendasi investasi kepada nasabah.*
+
+## Cara kerja Claude di repo ini
+- Ubah bobot/aturan hanya lewat `config/scoring.yaml`, jangan di-hardcode di script.
+- Produk yang statusnya belum pasti di funds.csv diberi `verify = Y` + catatan; jangan dianggap final.
+- Jangan merge PR sebelum direview tim WMA.
