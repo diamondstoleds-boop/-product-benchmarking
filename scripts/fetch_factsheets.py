@@ -68,7 +68,16 @@ def to_float(s: str) -> float | None:
     return -v if neg else v
 
 
+AS_OF_LABEL = r"(?:as\s+of|as\s+at|data\s+per|per\s+tanggal|posisi|semua\s+data\s+per|data\s+as\s+of)"
+
+
 def find_as_of(text: str):
+    """Tanggal posisi data. Utamakan frasa eksplisit ('All data expressed as of 30 October 2026',
+    'Semua data per 28 Mei 2025') agar tidak tertukar dengan 'Issue Date' / tanggal cetak."""
+    for m in re.finditer(AS_OF_LABEL + r"\s*:?\s*(\d{1,2})\s+([A-Za-z]+)\s+(20\d{2})\b", text, flags=re.I):
+        if m.group(2).lower() in BULAN:
+            d, mo, y = int(m.group(1)), BULAN[m.group(2).lower()], int(m.group(3))
+            return f"{y:04d}-{mo:02d}-{d:02d}", m.group(0)
     m = re.search(r"\b(\d{1,2})\s+([A-Za-z]+)\s+(20\d{2})\b", text)
     if m and m.group(2).lower() in BULAN:
         d, mo, y = int(m.group(1)), BULAN[m.group(2).lower()], int(m.group(3))
@@ -130,30 +139,39 @@ def returns_rows(text: str):
     lines = text.splitlines()
     for i, ln in enumerate(lines):
         if re.search(r"1\s*(Tahun|Year|Thn|Y)\b", ln, re.I) and re.search(r"3\s*(Tahun|Year|Thn|Y)\b", ln, re.I):
-            cols = re.findall(r"(YTD|\d+\s*(?:Bulan|Bln|Month|Mo|M|Tahun|Thn|Year|Y)\b|Sejak\s+Peluncuran|"
-                              r"Since\s+Inception|Sejak\s+Awal)", ln, re.I)
+            # (?![a-z]) bukan \b: header bisa menempel tanpa spasi, mis. '1 Month3 Month6 Month' (Schroders)
+            cols = re.findall(r"(YTD|\d+\s*(?:Bulan|Bln|Month|Mo|M|Tahun|Thn|Year|Y)(?![a-z])|Sejak\s+Peluncuran|"
+                              r"Since\s+Inception|Sejak\s+Awal|\bSI\b)", ln, re.I)
             keys = []
             for c in cols:
                 c = c.lower()
                 n = re.match(r"(\d+)", c)
                 if c == "ytd":
                     keys.append("ytd")
-                elif "sejak" in c or "since" in c:
+                elif "sejak" in c or "since" in c or c == "si":
                     keys.append("si")
                 elif re.search(r"tahun|thn|year|y$", c):
                     keys.append(f"{n.group(1)}y")
                 else:
                     keys.append(f"{n.group(1)}m")
-            fund = bench = None
+            rows = []
             for nxt in lines[i + 1: i + 8]:
                 pcts = re.findall(r"(-?\d+[.,]\d+)\s*%", nxt)
                 if len(pcts) >= len(keys) - 1 and len(pcts) >= 3:
                     row = dict(zip(keys, (to_float(p) for p in pcts[: len(keys)])))
-                    if re.search(r"tolok|benchmark|acuan", nxt, re.I):
-                        bench = bench or (row, nxt.strip())
-                    elif fund is None:
-                        fund = (row, nxt.strip())
-            return fund, bench
+                    rows.append((row, nxt.strip(), bool(re.search(r"tolok|benchmark|acuan", nxt, re.I))))
+            if not rows:
+                return None, None
+            # Baris produk = baris tanpa kata 'benchmark'; bila semua baris memuatnya (tata letak dua kolom
+            # menempelkan label kolom sebelah, mis. 'Benchmark Schroder Dana Likuid ...'), pakai urutan:
+            # baris pertama = produk, kedua = tolok ukur.
+            plain = [r for r in rows if not r[2]]
+            marked = [r for r in rows if r[2]]
+            if plain:
+                fund, bench = plain[0], (marked[0] if marked else None)
+            else:
+                fund, bench = rows[0], (rows[1] if len(rows) > 1 else None)
+            return (fund[0], fund[1]), ((bench[0], bench[1]) if bench else None)
     return None, None
 
 

@@ -167,3 +167,128 @@ PD4284,fs_ret_5y_cum,-23.48,Batavia Saham ESG Impact -21.91 % -11.55 % -11.94 % 
 PD4284,benchmark_ret_1y,-38.06,Tolok ukur* -41.52 % -16.70 % -18.91 % -27.31 % -38.06 % -25.11 % -23.28 % -20.06 %,2026-10-30
 PD4284,benchmark_ret_3y_cum,-25.11,Tolok ukur* -41.52 % -16.70 % -18.91 % -27.31 % -38.06 % -25.11 % -23.28 % -20.06 %,2026-10-30
 PD4284,benchmark_name,Kinerja IHSG BEI,* Kinerja IHSG BEI Risiko,2026-10-30
+PD1933,aum,227768472921.0,"Fund Size …  IDR 227,768,472,921 Investment",2026-10-30
+PD1933,mgmt_fee,1.5,Management Fee …  Top Holdings Maximum 1.5% p.a. BANK,2026-10-30
+PD1933,subscription_fee,2.0,Subscription Fee …  Maximum 2% Asset All,2026-10-30
+PD1933,redemption_fee,1.0,Redemption Fee …  Equities 14.98% Maximum 1% Debt Secu,2026-10-30
+PD1933,equity_alloc,14.98,Equities 14.98%,2026-10-30
+PD1933,mm_alloc,8.45,Money Market 8.45%,2026-10-30
+PD1933,fs_ret_1y,0.43,Professional Investment Management Schroder Dana Kombinasi -1.81% -1.21% -1.26% -2.99% 0.43% 7.75% 13.69% 389.27%,2026-10-30
+PD1933,fs_ret_3y_cum,7.75,Professional Investment Management Schroder Dana Kombinasi -1.81% -1.21% -1.26% -2.99% 0.43% 7.75% 13.69% 389.27%,2026-10-30
+PD1933,fs_ret_5y_cum,13.69,Professional Investment Management Schroder Dana Kombinasi -1.81% -1.21% -1.26% -2.99% 0.43% 7.75% 13.69% 389.27%,2026-10-30
+PD1933,benchmark_ret_1y,4.41,Units can be easily redeemed Benchmark 0.38% 1.12% 2.20% 3.66% 4.41% 14.29% 23.76% 274.01%,2026-10-30
+PD1933,benchmark_ret_3y_cum,14.29,Units can be easily redeemed Benchmark 0.38% 1.12% 2.20% 3.66% 4.41% 14.29% 23.76% 274.01%,2026-10-30
+PD1946,aum,350324466012.0,"Fund Size …  IDR 350,324,466,012 Investment",2026-10-30
+PD1946,mgmt_fee,1.5,Management Fee … ERNATIONAL Tbk (Equity) 3.31% Maximum 1.5% p.a. BANK,2026-10-30
+PD1946,subscription_fee,2.0,Subscription Fee … location as of Reporting Date Maximum 2% Equities ,2026-10-30
+PD1946,redemption_fee,1.0,Redemption Fee …  Debt Securities 54.48% Maximum 1% Money Mar,2026-10-30
+PD1946,equity_alloc,43.51,Equities 43.51%,2026-10-30
+PD1946,mm_alloc,2.01,Money Market 2.01%,2026-10-30
+PD1946,fs_ret_1y,-12.82,Investment Diversification Schroder Dana Terpadu II -7.35% -7.02% -10.77% -14.73% -12.82% -6.50% -0.25% 329.22%,2026-10-30
+PD1946,fs_ret_3y_cum,-6.5,Investment Diversification Schroder Dana Terpadu II -7.35% -7.02% -10.77% -14.73% -12.82% -6.50% -0.25% 329.22%,2026-10-30
+PD1946,fs_ret_5y_cum,-0.25,Investment Diversification Schroder Dana Terpadu II -7.35% -7.02% -10.77% -14.73% -12.82% -6.50% -0.25% 329.22%,2026-10-30
+PD1946,benchmark_ret_1y,-21.18,Professional Investment Management Benchmark -9.24% -9.61% -14.66% -23.69% -21.18% -4.84% 0.44% 266.33%,2026-10-30
+PD1946,benchmark_ret_3y_cum,-4.84,Professional Investment Management Benchmark -9.24% -9.61% -14.66% -23.69% -21.18% -4.84% 0.44% 266.33%,2026-10-30
+PD1976,aum,165259688573.0,"Fund Size …  IDR 165,259,688,573 Investment",2026-10-30
+PD1976,mgmt_fee,1.5,Management Fee …  Top Holdings Maximum 1.5% p.a. PT B,2026-10-30
+PD1976,subscription_fee,1.5,Subscription Fee …  Maximum 1.5% Asset All,2026-10-30
+PD1976,redemption_fee,1.0,Redemption Fee …  Syariah Equities 37.11% Maximum 1% SBSN and/,2026-10-30
+PD1976,equity_alloc,37.11,Equities 37.11%,2026-10-30
+PD1976,bond_alloc,56.17,Sukuk 56.17%,2026-10-30
+PD1976,mm_alloc,6.72,Money Market 6.72%,2026-10-30
+PD1976,fs_ret_1y,-10.69,Professional Investment Management Fund -7.01% -6.03% -11.28% -15.15% -10.69% 4.35% 8.45% 167.69%,2026-10-30
+PD1976,fs_ret_3y_cum,4.35,Professional Investment Management Fund -7.01% -6.03% -11.28% -15.15% -10.69% 4.35% 8.45% 167.69%,2026-10-30
+PD1976,fs_ret_5y_cum,8.45,Professional Investment Management Fund -7.01% -6.03% -11.28% -15.15% -10.69% 4.35% 8.45% 167.69%,2026-10-30
+PD1976,benchmark_ret_1y,-26.34,Units can be easily redeemed Benchmark -10.20% -10.91% -19.68% -27.57% -26.34% -21.59% -22.45% 47.03%,2026-10-30
+PD1976,benchmark_ret_3y_cum,-21.59,Units can be easily redeemed Benchmark -10.20% -10.91% -19.68% -27.57% -26.34% -21.59% -22.45% 47.03%,2026-10-30
+PD1934,aum,514495751868.0,"Fund Size …  IDR 514,495,751,868 Investment",2026-10-30
+PD1934,mgmt_fee,1.0,Management Fee … SIA SERI FR0090 (Bond) 13.51% Maksimum 1% p.a. OBLI,2026-10-30
+PD1934,fs_ret_1y,3.22,Benchmark Schroder Dana Likuid 0.36% 1.23% 1.98% 2.69% 3.22% 12.35% 17.0% 183.4%,2026-10-30
+PD1934,fs_ret_3y_cum,12.35,Benchmark Schroder Dana Likuid 0.36% 1.23% 1.98% 2.69% 3.22% 12.35% 17.0% 183.4%,2026-10-30
+PD1934,fs_ret_5y_cum,17.0,Benchmark Schroder Dana Likuid 0.36% 1.23% 1.98% 2.69% 3.22% 12.35% 17.0% 183.4%,2026-10-30
+PD1934,benchmark_ret_1y,2.35,Average Deposit Rate Benchmark 0.21% 0.62% 1.18% 1.95% 2.35% 7.64% 12.0% 149.0%,2026-10-30
+PD1934,benchmark_ret_3y_cum,7.64,Average Deposit Rate Benchmark 0.21% 0.62% 1.18% 1.95% 2.35% 7.64% 12.0% 149.0%,2026-10-30
+PD1930,aum,165727410661.0,"Fund Size …  IDR 165,727,410,661 Investment",2026-10-30
+PD1930,mgmt_fee,1.25,Management Fee …  Top Holdings Maximum 1.25% p.a. OBLI,2026-10-30
+PD1930,subscription_fee,0.5,Subscription Fee … and cash will not exceed 90%. Maximum 0.5% Redemptio,2026-10-30
+PD1930,redemption_fee,1.0,Redemption Fee … location as of Reporting Date Maximum 1% Debt Secu,2026-10-30
+PD1930,mm_alloc,3.37,Cash 3.37%,2026-10-30
+PD1930,fs_ret_1y,2.16,Professional Investment Schroder Dana Andalan II 0.17% 1.19% 1.47% 1.76% 2.16% 12.00% 15.54% 87.77%,2026-10-30
+PD1930,fs_ret_3y_cum,12.0,Professional Investment Schroder Dana Andalan II 0.17% 1.19% 1.47% 1.76% 2.16% 12.00% 15.54% 87.77%,2026-10-30
+PD1930,fs_ret_5y_cum,15.54,Professional Investment Schroder Dana Andalan II 0.17% 1.19% 1.47% 1.76% 2.16% 12.00% 15.54% 87.77%,2026-10-30
+PD1930,benchmark_ret_1y,4.53,Management Benchmark 0.42% 1.32% 2.56% 3.91% 4.53% 15.08% 23.12% 115.33%,2026-10-30
+PD1930,benchmark_ret_3y_cum,15.08,Management Benchmark 0.42% 1.32% 2.56% 3.91% 4.53% 15.08% 23.12% 115.33%,2026-10-30
+PD1936,aum,712291682993.0,"Fund Size …  IDR 712,291,682,993 Investment",2026-10-30
+PD1936,mgmt_fee,1.25,Management Fee …  Top Holdings Maximum 1.25% p.a. OBLI,2026-10-30
+PD1936,subscription_fee,1.0,"Subscription Fee … nd cash, will not exceed 95%. Maximum 1% Redemptio",2026-10-30
+PD1936,redemption_fee,1.0,Redemption Fee … location as of Reporting Date Maximum 1% Debt Secu,2026-10-30
+PD1936,mm_alloc,2.13,Cash 2.13%,2026-10-30
+PD1936,fs_ret_1y,-2.24,Professional Investment Management Schroder Dana Mantap Plus II -1.35% 0.11% -1.31% -2.55% -2.24% 12.58% 15.72% 254.27%,2026-10-30
+PD1936,fs_ret_3y_cum,12.58,Professional Investment Management Schroder Dana Mantap Plus II -1.35% 0.11% -1.31% -2.55% -2.24% 12.58% 15.72% 254.27%,2026-10-30
+PD1936,fs_ret_5y_cum,15.72,Professional Investment Management Schroder Dana Mantap Plus II -1.35% 0.11% -1.31% -2.55% -2.24% 12.58% 15.72% 254.27%,2026-10-30
+PD1936,benchmark_ret_1y,-1.61,Units can be easily redeemed Benchmark -1.65% 0.12% -1.10% -2.28% -1.61% 17.11% 26.59% 209.13%,2026-10-30
+PD1936,benchmark_ret_3y_cum,17.11,Units can be easily redeemed Benchmark -1.65% 0.12% -1.10% -2.28% -1.61% 17.11% 26.59% 209.13%,2026-10-30
+PD1977,aum,30738876.0,"Fund Size …  USD 30,738,876 Investment",2026-10-30
+PD1977,mgmt_fee,1.0,Management Fee … SN 4.4 03/01/28 (Sukuk) 5.18% Maximum 1% p.a. PERU,2026-10-30
+PD1977,subscription_fee,1.0,Subscription Fee …  Maximum 1% Asset All,2026-10-30
+PD1977,redemption_fee,1.0,Redemption Fee …  Debt Securities 83.09% Maximum 1% Cash 16.9,2026-10-30
+PD1977,mm_alloc,16.91,Cash 16.91%,2026-10-30
+PD1977,fs_ret_1y,-0.64,Investment Diversification Schroder USD Bond Fund Class A 1.02% -0.09% -0.58% -0.83% -0.64% 11.21% 2.72% 71.88%,2026-10-30
+PD1977,fs_ret_3y_cum,11.21,Investment Diversification Schroder USD Bond Fund Class A 1.02% -0.09% -0.58% -0.83% -0.64% 11.21% 2.72% 71.88%,2026-10-30
+PD1977,fs_ret_5y_cum,2.72,Investment Diversification Schroder USD Bond Fund Class A 1.02% -0.09% -0.58% -0.83% -0.64% 11.21% 2.72% 71.88%,2026-10-30
+PD1977,benchmark_ret_1y,0.27,Professional Investment Management Benchmark 1.00% -0.21% -0.54% -0.20% 0.27% 16.13% 9.62% 87.30%,2026-10-30
+PD1977,benchmark_ret_3y_cum,16.13,Professional Investment Management Benchmark 1.00% -0.21% -0.54% -0.20% 0.27% 16.13% 9.62% 87.30%,2026-10-30
+PD1928,aum,307921350707.0,"Fund Size …  IDR 307,921,350,707 Investment",2026-10-30
+PD1928,mgmt_fee,2.5,Management Fee … NTRAL ASIA Tbk (Equity) 3.07% Maximum 2.5% p.a. BANK,2026-10-30
+PD1928,subscription_fee,2.0,Subscription Fee … location as of Reporting Date Maximum 2% Equities ,2026-10-30
+PD1928,redemption_fee,1.0,Redemption Fee …  Money Market 6.46% Maximum 1% Switching,2026-10-30
+PD1928,equity_alloc,93.54,Equities 93.54%,2026-10-30
+PD1928,mm_alloc,6.46,Money Market 6.46%,2026-10-30
+PD1928,fs_ret_1y,-23.31,Product Benefits Schroder 90 Plus Equity Fund -12.61% -12.45% -18.17% -24.43% -23.31% -22.92% -21.01% 54.02%,2026-10-30
+PD1928,fs_ret_3y_cum,-22.92,Product Benefits Schroder 90 Plus Equity Fund -12.61% -12.45% -18.17% -24.43% -23.31% -22.92% -21.01% 54.02%,2026-10-30
+PD1928,fs_ret_5y_cum,-21.01,Product Benefits Schroder 90 Plus Equity Fund -12.61% -12.45% -18.17% -24.43% -23.31% -22.92% -21.01% 54.02%,2026-10-30
+PD1928,benchmark_ret_1y,-38.06,Investment Diversification Benchmark -16.70% -18.91% -27.31% -41.52% -38.06% -25.11% -23.28% 73.61%,2026-10-30
+PD1928,benchmark_ret_3y_cum,-25.11,Investment Diversification Benchmark -16.70% -18.91% -27.31% -41.52% -38.06% -25.11% -23.28% 73.61%,2026-10-30
+PD1932,aum,228869171230.0,"Fund Size …  IDR 228,869,171,230 Investment",2026-10-30
+PD1932,mgmt_fee,2.5,Management Fee …  Top Holdings Maximum 2.5% p.a. Anek,2026-10-30
+PD1932,subscription_fee,1.0,Subscription Fee … location as of Reporting Date Maximum 1% Equities ,2026-10-30
+PD1932,redemption_fee,1.0,Redemption Fee … location as of Reporting Date Maximum 1% Equities ,2026-10-30
+PD1932,equity_alloc,91.77,Equities 91.77%,2026-10-30
+PD1932,mm_alloc,8.23,Money Market 8.23%,2026-10-30
+PD1932,fs_ret_1y,-24.08,Product Benefits Schroder Dana Istimewa -14.47% -18.10% -25.67% -30.82% -24.08% -22.69% -27.70% 406.30%,2026-10-30
+PD1932,fs_ret_3y_cum,-22.69,Product Benefits Schroder Dana Istimewa -14.47% -18.10% -25.67% -30.82% -24.08% -22.69% -27.70% 406.30%,2026-10-30
+PD1932,fs_ret_5y_cum,-27.7,Product Benefits Schroder Dana Istimewa -14.47% -18.10% -25.67% -30.82% -24.08% -22.69% -27.70% 406.30%,2026-10-30
+PD1932,benchmark_ret_1y,-26.77,Investment Diversification Benchmark -14.51% -15.51% -26.37% -29.88% -26.77% -22.80% -32.06% 280.25%,2026-10-30
+PD1932,benchmark_ret_3y_cum,-22.8,Investment Diversification Benchmark -14.51% -15.51% -26.37% -29.88% -26.77% -22.80% -32.06% 280.25%,2026-10-30
+PD1941,aum,655194449211.0,"Fund Size … rities in the capital market. IDR 655,194,449,211 Minimum In",2026-10-30
+PD1941,nav_last,31953.27,"NAV per Unit … ) Product Description IDR 31,953.27 Apooloffu",2026-10-30
+PD1941,mgmt_fee,2.5,Management Fee …  Maximum 2.5% p.a. Top ,2026-10-30
+PD1941,subscription_fee,2.0,Subscription Fee …  Money Market Maximum 2% Redemptio,2026-10-30
+PD1941,redemption_fee,1.0,Redemption Fee … location as of Reporting Date Maximum 1% Equities ,2026-10-30
+PD1941,equity_alloc,89.45,Equities 89.45%,2026-10-30
+PD1941,fs_ret_1y,-20.68,Units can be easily redeemed Schroder Dana Prestasi -12.93% -15.49% -21.22% -23.93% -20.68% -22.31% -17.08% 3101.33%,2026-10-30
+PD1941,fs_ret_3y_cum,-22.31,Units can be easily redeemed Schroder Dana Prestasi -12.93% -15.49% -21.22% -23.93% -20.68% -22.31% -17.08% 3101.33%,2026-10-30
+PD1941,fs_ret_5y_cum,-17.08,Units can be easily redeemed Schroder Dana Prestasi -12.93% -15.49% -21.22% -23.93% -20.68% -22.31% -17.08% 3101.33%,2026-10-30
+PD1941,benchmark_ret_1y,-38.06,Main Risk Factor Benchmark -16.70% -18.91% -27.31% -41.52% -38.06% -25.11% -23.28% 633.44%,2026-10-30
+PD1941,benchmark_ret_3y_cum,-25.11,Main Risk Factor Benchmark -16.70% -18.91% -27.31% -41.52% -38.06% -25.11% -23.28% 633.44%,2026-10-30
+PD1943,aum,1990975218927.0,"Fund Size …  IDR 1,990,975,218,927 Investment",2026-10-30
+PD1943,mgmt_fee,2.5,Management Fee …  INDONESIA Tbk (Equity) 3.65% Maximum 2.5% p.a. ALAM,2026-10-30
+PD1943,subscription_fee,2.0,Subscription Fee … location as of Reporting Date Maximum 2% Equities ,2026-10-30
+PD1943,redemption_fee,1.0,Redemption Fee …  Money Market 10.68% Maximum 1% Switching,2026-10-30
+PD1943,equity_alloc,89.32,Equities 89.32%,2026-10-30
+PD1943,mm_alloc,10.68,Money Market 10.68%,2026-10-30
+PD1943,fs_ret_1y,-23.78,Product Benefits Schroder Dana Prestasi Plus -12.41% -14.52% -22.14% -25.31% -23.78% -22.71% -16.00% 2468.44%,2026-10-30
+PD1943,fs_ret_3y_cum,-22.71,Product Benefits Schroder Dana Prestasi Plus -12.41% -14.52% -22.14% -25.31% -23.78% -22.71% -16.00% 2468.44%,2026-10-30
+PD1943,fs_ret_5y_cum,-16.0,Product Benefits Schroder Dana Prestasi Plus -12.41% -14.52% -22.14% -25.31% -23.78% -22.71% -16.00% 2468.44%,2026-10-30
+PD1943,benchmark_ret_1y,-41.01,Investment Diversification Benchmark -16.00% -19.31% -28.19% -43.21% -41.01% -39.09% -43.24% 810.46%,2026-10-30
+PD1943,benchmark_ret_3y_cum,-39.09,Investment Diversification Benchmark -16.00% -19.31% -28.19% -43.21% -41.01% -39.09% -43.24% 810.46%,2026-10-30
+PD2233,aum,30515516.0,"Fund Size …  USD 30,515,516 Investment",2026-10-30
+PD2233,mgmt_fee,2.5,Management Fee …  Top Holdings Maximum 2.5% p.a. ALPH,2026-10-30
+PD2233,subscription_fee,2.5,Subscription Fee …  Maximum 2.5% Asset All,2026-10-30
+PD2233,redemption_fee,1.0,Redemption Fee …  Sharia Equities 92.15% Maximum 1% Sukuk and,2026-10-30
+PD2233,equity_alloc,92.15,Equities 92.15%,2026-10-30
+PD2233,fs_ret_1y,5.71,Investment Diversification Fund -3.57% -1.71% 0.58% 5.41% 5.71% 50.98% 28.86% 115.27%,2026-10-30
+PD2233,fs_ret_3y_cum,50.98,Investment Diversification Fund -3.57% -1.71% 0.58% 5.41% 5.71% 50.98% 28.86% 115.27%,2026-10-30
+PD2233,fs_ret_5y_cum,28.86,Investment Diversification Fund -3.57% -1.71% 0.58% 5.41% 5.71% 50.98% 28.86% 115.27%,2026-10-30
+PD2233,benchmark_ret_1y,9.03,Professional Investment Management Benchmark -3.12% 0.52% 2.87% 8.76% 9.03% 60.42% 37.83% 197.43%,2026-10-30
+PD2233,benchmark_ret_3y_cum,60.42,Professional Investment Management Benchmark -3.12% 0.52% 2.87% 8.76% 9.03% 60.42% 37.83% 197.43%,2026-10-30

@@ -16,6 +16,7 @@ PD266,nav_history,batavia: tidak ditemukan di daftar produk ritel website MI,htt
 PD2029,nav_history,batavia: tidak ditemukan di daftar produk ritel website MI,https://bpam.co.id/produk,fetch_mi_nav
 PD3337,nav_history,batavia: tidak ditemukan di daftar produk ritel website MI,https://bpam.co.id/produk,fetch_mi_nav
 PD3076,nav_history,batavia: tidak ditemukan di daftar produk ritel website MI,https://bpam.co.id/produk,fetch_mi_nav
+PD1977,aum,Selisih sumber > 5% (2026-10): fact_sheet_mi=30738876.0 vs pasardana=24388128.54526,https://pasardana.id/api/FundSearchResult/GetAll,clean
 PD1033,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD1080,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD1081,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
@@ -86,19 +87,8 @@ PD1910,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana
 PD1914,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD1918,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD1920,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
-PD1928,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
-PD1930,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
-PD1932,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
-PD1933,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
-PD1934,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
-PD1936,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
-PD1941,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
-PD1943,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
-PD1946,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD1947,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD1964,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
-PD1976,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
-PD1977,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD2029,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD2035,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD2036,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
@@ -135,7 +125,6 @@ PD2214,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana
 PD2215,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD2231,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD2232,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
-PD2233,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD2269,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD2288,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD2310,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
@@ -550,7 +539,6 @@ PD1933,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
 PD1933,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
 PD1933,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
 PD1933,allocation_consistency,Alokasi saham < 6 bulan dalam 12 bulan terakhir,,score
-PD1933,avg_equity_alloc,Alokasi saham tidak tersedia,,score
 PD1933,avg_bond_alloc,Alokasi obligasi tidak tersedia,,score
 PD1946,ret_1y,NAB historis < 12 bulan,,score
 PD1946,ret_3y_ann,NAB historis < 36 bulan,,score
@@ -567,7 +555,6 @@ PD1946,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
 PD1946,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
 PD1946,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
 PD1946,allocation_consistency,Alokasi saham < 6 bulan dalam 12 bulan terakhir,,score
-PD1946,avg_equity_alloc,Alokasi saham tidak tersedia,,score
 PD1946,avg_bond_alloc,Alokasi obligasi tidak tersedia,,score
 PD1976,ret_1y,NAB historis < 12 bulan,,score
 PD1976,ret_3y_ann,NAB historis < 36 bulan,,score
@@ -584,8 +571,6 @@ PD1976,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
 PD1976,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
 PD1976,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
 PD1976,allocation_consistency,Alokasi saham < 6 bulan dalam 12 bulan terakhir,,score
-PD1976,avg_equity_alloc,Alokasi saham tidak tersedia,,score
-PD1976,avg_bond_alloc,Alokasi obligasi tidak tersedia,,score
 PD5175,ret_1y,NAB historis < 12 bulan,,score
 PD5175,ret_3y_ann,NAB historis < 36 bulan,,score
 PD5175,ret_5y_ann,NAB historis < 60 bulan,,score

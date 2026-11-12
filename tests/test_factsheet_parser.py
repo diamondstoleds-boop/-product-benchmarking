@@ -61,6 +61,23 @@ class FactsheetParserTest(unittest.TestCase):
         self.assertEqual(to_float("1.234,5"), 1234.5)
         self.assertEqual(to_float("-12.47"), -12.47)
 
+    def test_as_of_prefers_explicit_label_over_issue_date(self):
+        # tata letak fact sheet Schroders: 'Issue Date' (tanggal terbit) muncul sebelum tanggal posisi data
+        t = "Fund Factsheet Issue Date: 3 Nov 2030\nContoh Fund\nAll data expressed as of 31 October 2030, unless otherwise stated."
+        self.assertEqual(self.values(t)["_as_of"], "2030-10-31")
+        self.assertEqual(self.values("Fund Fact Sheet\nSemua data per 28 Mei 2030, kecuali")["_as_of"], "2030-05-28")
+        self.assertEqual(self.values(EQUITY)["_as_of"], "2030-10-30")   # tanpa label: perilaku lama
+
+    def test_returns_glued_header_and_benchmark_label_on_fund_row(self):
+        # tata letak Schroders: header menempel & label kolom kiri 'Benchmark' ikut di baris produk
+        t = ("All data expressed as of 31 October 2030\n"
+             "SCHDLK IJ Period 1 Month3 Month6 Month YTD 1 Year 3 Year 5 Year SI ^\n"
+             "Benchmark Contoh Dana Likuid 0.36% 1.23% 1.98% 2.69% 3.22% 12.35% 17.0% 183.4%\n"
+             "Average Deposit Rate Benchmark 0.21% 0.62% 1.18% 1.95% 2.35% 7.64% 12.0% 149.0%\n")
+        v = self.values(t)
+        self.assertEqual((v["fs_ret_1y"], v["fs_ret_3y_cum"], v["fs_ret_5y_cum"]), (3.22, 12.35, 17.0))
+        self.assertEqual((v["benchmark_ret_1y"], v["benchmark_ret_3y_cum"]), (2.35, 7.64))
+
     def test_equity_factsheet(self):
         v = self.values(EQUITY)
         self.assertEqual(v["_as_of"], "2030-10-30")
