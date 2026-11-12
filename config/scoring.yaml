@@ -35,8 +35,15 @@ sources:
   market_index:
     Saham-IDR: "IHSG (JCI)"
     Saham-USD: "MSCI benchmark resmi produk (mis. MSCI AC Asia ex Japan / MSCI Indonesia)"
-  # Hasil cek jaringan 2026-11-12: djppr.kemenkeu.go.id, bi.go.id, home.treasury.gov, msci.com
-  # DITOLAK proxy. idx.co.id merespons 403 (kemungkinan proteksi bot). Perlu keputusan sumber.
+  blocked_hosts:                                 # hasil cek jaringan; dilaporkan di Data gaps
+    - {host: djppr.kemenkeu.go.id, purpose: "yield SPN (risk-free IDR)", checked: 2026-11-12}
+    - {host: bi.go.id, purpose: "suku bunga/yield (risk-free IDR alternatif)", checked: 2026-11-12}
+    - {host: home.treasury.gov, purpose: "US T-bill (risk-free USD)", checked: 2026-11-12}
+    - {host: msci.com, purpose: "indeks MSCI (beta & benchmark Saham-USD)", checked: 2026-11-12}
+    - {host: idx.co.id, purpose: "IHSG (HTTP 403, kemungkinan proteksi bot)", checked: 2026-11-12}
+  nav_history:
+    mode: input_csv                              # data/raw/<period>/nav/*.csv dari sumber berlisensi
+    note: "API data berbayar tidak diakses tanpa lisensi"
 
 na_policy:
   pillar_min_weight_coverage: 0.50
@@ -101,7 +108,7 @@ pillars:
       top5_placement_conc:   {direction: lower,  weight: 0.30, note: "konsentrasi deposito/obligasi top-5"}
     Pendapatan Tetap:
       portfolio_ytm:         {direction: higher, weight: 0.50}
-      avg_credit_rating:     {direction: higher, weight: 0.50, note: "AAA=1..D skala numerik"}
+      avg_credit_rating:     {direction: higher, weight: 0.50, note: "skor numerik AAA=20 ... D=1 (makin tinggi makin baik)"}
       modified_duration:     {direction: info}
       govt_vs_corp_share:    {direction: info}
     Campuran:

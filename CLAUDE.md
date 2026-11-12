@@ -1,6 +1,6 @@
 # CLAUDE.md — Product Benchmarking Reksa Dana (OCBC Indonesia, tim WMA)
 
-> Status: DRAF USULAN — menunggu persetujuan tim WMA sebelum script dibuat.
+> Status: metodologi disetujui tim WMA (2026-11-12). Pipeline v0.1.
 
 ## Tujuan
 Benchmark reksa dana yang didistribusikan OCBC Indonesia terhadap seluruh peer-nya,
@@ -19,12 +19,18 @@ config/
   ocbc_candidates.csv # daftar produk distribusi OCBC (dikelola manual; status KANDIDAT/Y)
 scripts/
   build_universe.py   # snapshot Pasardana + ocbc_candidates.csv -> config/funds.csv
-  collect.py          # unduh NAB historis, AUM, fact sheet, risk-free, indeks -> data/raw/YYYY-MM/
-  clean.py            # normalisasi -> data/YYYY-MM/clean/*.parquet|csv + data_gaps.csv
+  collect.py          # snapshot publik Pasardana (opsional) + template & validasi input -> data/raw/YYYY-MM/
+  clean.py            # normalisasi + prioritas sumber -> data/YYYY-MM/clean/*.csv
   score.py            # hitung metrik, percentile, quartile, skor, bintang -> data/YYYY-MM/scores.csv
   report.py           # susun reports/YYYY-MM.md (+ bandingkan dengan bulan lalu)
+  run_pipeline.sh     # build_universe -> collect -> clean -> score -> report
+tests/
+  test_pipeline.py    # uji end-to-end dengan data sintetis (folder sementara)
 data/
-  raw/YYYY-MM/        # file mentah apa adanya (html/pdf/json) + manifest.csv (url, waktu unduh, hash)
+  raw/YYYY-MM/        # file mentah apa adanya + manifest.csv (url, waktu unduh, hash)
+    nav/*.csv         # INPUT: NAB historis (fund_id,date,nav,source_url) dari sumber berlisensi/MI
+    market.csv        # INPUT: RF_IDR, RF_USD, IHSG, benchmark/MSCI (series,date,value,source_url)
+    factsheet.csv     # INPUT: fee, YTM, durasi, rating, alokasi, konsentrasi, benchmark, event
   YYYY-MM/
     scores.csv
     data_gaps.csv
@@ -32,7 +38,8 @@ data/
 reports/
   YYYY-MM.md
 ```
-Pipeline dijalankan per periode: `python scripts/<step>.py --period 2026-10`.
+Pipeline dijalankan per periode: `bash scripts/run_pipeline.sh 2026-10`
+(atau per tahap: `python scripts/<step>.py --period 2026-10`). Uji: `python -m unittest discover -s tests`.
 Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
 
 ## Peer group
@@ -42,6 +49,9 @@ Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
   ETF non-saham khusus, dan reksa dana penyertaan terbatas **tidak** termasuk (dicatat di funds.csv).
 - **Syariah**: masuk peer group sesuai kategori & mata uang, `syariah = Y`.
 - **Index fund / ETF**: `index_flag = Y`, tetap masuk peer group.
+- **Kelas unit**: produk OCBC dihitung per kelas yang dijual; peer hanya kelas retail utama
+  (Kelas A > RK1 > A1 > Retail bila AUM > 0, selain itu kelas AUM terbesar). Ambang AUM memakai
+  total AUM semua kelas.
 - **Peer universe**: semua reksa dana di peer group tersebut (bukan hanya distribusi OCBC)
   dengan AUM ≥ **Rp 50 miliar** (IDR) atau ≥ **USD 3 juta** (USD), per as_of_date.
   Produk OCBC di bawah ambang **tetap ditampilkan**, dengan flag `below_aum_threshold = Y`,
@@ -61,6 +71,9 @@ Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
 5. Jika domain diblokir jaringan, **laporkan host-nya** di Data gaps; jangan beralih ke sumber
    yang tidak jelas. Domain yang diizinkan: lihat `config/scoring.yaml → sources.allowed_domains`.
 6. Data mentah disimpan apa adanya di `data/raw/` agar bisa diaudit ulang.
+7. NAB historis **tidak** diambil dari API data berbayar tanpa lisensi; diisi lewat `nav/*.csv`.
+   Snapshot publik Pasardana hanya untuk screening universe, AUM/unit terkini, fee maksimum,
+   tanggal peluncuran, dan statistik MI. Fee maksimum diganti fee aktual bila fact sheet tersedia.
 
 ## Konvensi perhitungan
 - Return bulanan dari NAB/unit akhir bulan; return disetahunkan secara geometris.
