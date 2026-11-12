@@ -143,8 +143,21 @@ def compute_metrics(D, row, ledger, r12_pct):
         put("excess_ret_3y_ann", None if pd.isna(b0) or pd.isna(b36)
             else m["ret_3y_ann"] - annualize(float(b0) / float(b36) - 1, 3), "Seri benchmark < 36 bulan")
     else:
-        put("excess_ret_3y_ann", None, "Benchmark resmi/seri belum tersedia" if not bser or bser not in
-            D.market.columns else "Return 3Y NA")
+        bcum, rb = D.num(fid, "benchmark_ret_3y_cum")
+        if bcum is not None and not pd.isna(m.get("ret_3y_ann")):
+            put("excess_ret_3y_ann", m["ret_3y_ann"] - annualize(bcum / 100, 3), None,
+                rb.source_url, rb.as_of_date)
+        else:
+            put("excess_ret_3y_ann", None, "Return 3Y NA" if pd.isna(m.get("ret_3y_ann"))
+                else "Benchmark resmi (seri/return fact sheet) belum tersedia")
+    # rekonsiliasi dengan return fact sheet (bukan untuk skor)
+    for mk, fk, yrs in (("ret_1y", "fs_ret_1y", 1), ("ret_3y_ann", "fs_ret_3y_cum", 3), ("ret_5y_ann", "fs_ret_5y_cum", 5)):
+        fv, rf_ = D.num(fid, fk)
+        if fv is not None and not pd.isna(m.get(mk)):
+            fs_ann = annualize(fv / 100, yrs)
+            if abs(fs_ann - m[mk]) > 0.02:
+                ledger.gap(fid, mk, f"Selisih vs fact sheet > 2 pp: hitung NAB={m[mk]:.2%}, fact sheet={fs_ann:.2%}",
+                           rf_.source_url)
 
     # B. Risiko & C. Risk-adjusted
     r36 = window_returns(D, fid, 36)

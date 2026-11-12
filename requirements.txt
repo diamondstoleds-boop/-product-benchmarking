@@ -1,4 +1,5 @@
 pandas>=2.0
 pyyaml>=6.0
 numpy>=1.24
-xlrd>=2.0  # hanya untuk scripts/import_ocbc_list.py
+pdfplumber>=0.10  # scripts/fetch_factsheets.py
+xlrd>=2.0  # scripts/import_ocbc_list.py

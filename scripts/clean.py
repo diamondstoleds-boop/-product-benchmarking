@@ -27,11 +27,11 @@ from common import (ROOT, Ledger, clean_dir, domain_allowed, load_cfg, period_en
 
 SNAPSHOT_FILE = "pasardana_fundsearch_getall.json"
 SNAPSHOT_URL = "https://pasardana.id/api/FundSearchResult/GetAll"
-TIME_FIELDS = {"aum", "units", "nav_last", "equity_alloc", "bond_alloc", "govt_share", "corp_share",
+TIME_FIELDS = {"aum", "units", "nav_last", "equity_alloc", "bond_alloc", "mm_alloc", "govt_share", "corp_share",
                "portfolio_ytm", "modified_duration", "avg_credit_rating", "top5_placement_conc",
                "top10_concentration"}
 MUST_BE_CURRENT = {"aum", "units", "nav_last"}
-TEXT_FIELDS = {"avg_credit_rating", "benchmark_series", "event_mi_change", "event_fee_change",
+TEXT_FIELDS = {"avg_credit_rating", "benchmark_series", "benchmark_name", "event_mi_change", "event_fee_change",
                "event_policy_change"}
 MONTH_END_TOLERANCE_DAYS = 7
 
@@ -206,6 +206,16 @@ def main():
                               "as_of_date", "source_url", "note"]).to_csv(out / "mi_stats.csv", index=False)
 
     nav_daily, nav_m = load_nav(args.period, ledger, cfg)
+    # NAB akhir bulan dari arsip snapshot/fact sheet (field nav_last) sebagai pelengkap:
+    # dipakai hanya untuk bulan yang tidak ada di nav/*.csv. Riwayat bertambah tiap bulan.
+    navh = hist[hist["field"] == "nav_last"].copy()
+    if len(navh):
+        navh = navh.rename(columns={"value": "nav", "as_of_date": "date"})[["fund_id", "month", "date", "nav", "source_url"]]
+        mend = pd.to_datetime(navh["month"]) + pd.offsets.MonthEnd(0)
+        navh = navh[(mend - pd.to_datetime(navh["date"])).dt.days <= MONTH_END_TOLERANCE_DAYS]
+        key = set(zip(nav_m["fund_id"], nav_m["month"]))
+        add = navh[[(f, m) not in key for f, m in zip(navh["fund_id"], navh["month"])]]
+        nav_m = pd.concat([nav_m, add], ignore_index=True).sort_values(["fund_id", "month"])
     nav_daily.to_csv(out / "nav_daily.csv", index=False)
     nav_m.to_csv(out / "nav_monthly.csv", index=False)
     load_market(args.period, cfg).to_csv(out / "market_monthly.csv", index=False)
