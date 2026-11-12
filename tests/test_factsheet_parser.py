@@ -67,6 +67,13 @@ class FactsheetParserTest(unittest.TestCase):
         self.assertEqual(self.values(t)["_as_of"], "2030-10-31")
         self.assertEqual(self.values("Fund Fact Sheet\nSemua data per 28 Mei 2030, kecuali")["_as_of"], "2030-05-28")
         self.assertEqual(self.values(EQUITY)["_as_of"], "2030-10-30")   # tanpa label: perilaku lama
+        # tata letak Ashmore: tanggal numerik berlabel; tanggal efektif lama tidak boleh terpakai
+        t = "Informasi Per tanggal 31.07.2030.\nTanggal Efektif 24 April 2013"
+        self.assertEqual(self.values(t)["_as_of"], "2030-07-31")
+        # tata letak Manulife: bulan posisi di baris judul; tanggal izin lama di bagian bawah tidak boleh terpakai
+        t = "Fund Factsheet\nReksa Dana\nContoh Fund Kelas A\nJuli 2030 Reksa Dana Pendapatan Tetap\n" \
+            "Tanggal efektif : 04 Okt 13\n...\nizin No. KEP-02/PM.2/2017 tertanggal 20 Januari 2017."
+        self.assertEqual(self.values(t)["_as_of"], "2030-07-31")
 
     def test_returns_glued_header_and_benchmark_label_on_fund_row(self):
         # tata letak Schroders: header menempel & label kolom kiri 'Benchmark' ikut di baris produk

@@ -3,6 +3,7 @@
     python -m unittest tests.test_factsheet_server -v
 """
 import base64
+import io
 import json
 import os
 import shutil
@@ -298,6 +299,55 @@ class GatewayTest(unittest.TestCase):
     def test_parse_json_filters_unknown_fields(self):
         out = fs.parse_json('Here: {"fields":[{"field":"ret_1y","value":"9"},{"field":"aum","value":"1"}]}')
         self.assertEqual([f["field"] for f in out["fields"]], ["aum"])
+
+
+class UrlOverrideTest(unittest.TestCase):
+    """url_override.csv per periode menggantikan URL default; domain tetap wajib allowlist."""
+    BCA = "https://www.bca.co.id/-/media/files/others/investasi/ffs/contoh.pdf"
+    SMBCI = "https://www.smbci.com/pdf/sinaya/investment-product/2030-12/contoh--nov-2030.pdf"
+
+    def setUp(self):
+        import fetch_factsheets as ff
+        self.ff = ff
+        ff.ROOT = TMP
+        self.d = TMP / "data/raw" / PERIOD / "factsheets"
+        shutil.rmtree(self.d, ignore_errors=True)
+        (TMP / "config/factsheet_sources.csv").write_text(
+            "fund_id,fund_name,mi,peer_group,factsheet_url,product_page,note\n"
+            f"F1,Manulife Saham Andalan,MI,Saham-IDR,{self.BCA},,\nF2,Manulife Dana Kas II,MI,Pasar Uang-IDR,{self.BCA},,\n")
+        (TMP / "data/raw" / PERIOD / "factsheet.csv").write_text("fund_id,field,value,source_url,as_of_date\n")
+
+    def download(self):
+        class Resp(io.BytesIO):
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+        calls, gaps = [], []
+        def fake(req, timeout=None, context=None):
+            calls.append(req.full_url)
+            return Resp(blank_pdf(1))
+        with mock.patch.object(self.ff.urllib.request, "urlopen", side_effect=fake):
+            self.ff.download(PERIOD, common.load_cfg(), gaps)
+        return calls, gaps
+
+    def test_template_created_then_override_wins(self):
+        calls, _ = self.download()
+        self.assertTrue((self.d / "url_override.csv").exists())          # template dibuat otomatis
+        self.assertEqual(sorted(calls), [self.BCA, self.BCA])
+        (self.d / "url_override.csv").write_text(
+            f"fund_id,factsheet_url,note\nF1,{self.SMBCI},edisi terbaru\nF2,https://contoh-blog.example/x.pdf,\n")
+        calls, gaps = self.download()                                    # file lama belum terpakai -> unduh ulang
+        self.assertIn(self.SMBCI, calls)
+        self.assertNotIn("https://contoh-blog.example/x.pdf", calls)
+        self.assertTrue(any("di luar allowlist" in g[2] for g in gaps))
+        idx = (self.d / "index.csv").read_text()
+        self.assertIn(f"F1,F1.pdf,{self.SMBCI}", idx)
+        self.assertEqual(idx.count("F1,F1.pdf"), 1)                       # entri lama diganti, tidak dobel
+
+    def test_distributor_domains_allowlisted(self):
+        cfg = common.load_cfg()
+        for u in (self.SMBCI, "https://www.dbs.com/id/x.pdf", self.BCA):
+            self.assertTrue(common.domain_allowed(u, cfg), u)
+        self.assertFalse(common.domain_allowed("https://contoh-blog.example/x.pdf", cfg))
 
 
 class OcrPendingTest(unittest.TestCase):

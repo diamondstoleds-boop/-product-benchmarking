@@ -97,7 +97,8 @@ Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
    **dihitung oleh script dari NAB historis** — tidak disalin dari fact sheet.
    Angka fact sheet hanya dipakai untuk rekonsiliasi (selisih besar → data gap).
 5. Jika domain diblokir jaringan, **laporkan host-nya** di Data gaps; jangan beralih ke sumber
-   yang tidak jelas. Domain yang diizinkan: lihat `config/scoring.yaml → sources.allowed_domains`.
+   yang tidak jelas. Domain yang diizinkan: lihat `config/scoring.yaml → sources.allowed_domains`
+   (termasuk bank distributor/APERD untuk salinan fact sheet MI — disetujui tim WMA 2026-11-12).
    Pengecualian (keputusan tim WMA, 2026-11-12): fact sheet unggahan (`upload:<nama file>`) tidak perlu URL/allowlist.
    NAB historis dan data market tetap wajib dari domain allowlist.
 6. Data mentah disimpan apa adanya di `data/raw/` agar bisa diaudit ulang.
@@ -153,7 +154,12 @@ Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
 - Endpoint data internal Pasardana tidak diakses langsung oleh script (diblokir & berlisensi).
 
 ## Fact sheet
-- `config/factsheet_sources.csv`: satu URL PDF resmi per produk (domain wajib di allowlist).
+- `config/factsheet_sources.csv`: satu URL PDF per produk (domain wajib di allowlist). Utamakan URL tetap di situs
+  MI (Batavia, Schroders, Danareksa); bila tidak ada, salinan di bank distributor (BCA, URL tetap tetapi edisinya
+  tertinggal ±3 bulan). Salinan distributor = dokumen fact sheet MI yang sama (prioritas `fact_sheet_mi`).
+- `data/raw/<period>/factsheets/url_override.csv` (fund_id,factsheet_url,note): URL khusus periode yang
+  **menggantikan** URL default — untuk edisi lebih baru di distributor yang path-nya berubah tiap bulan (mis. SMBCI).
+  Isi tiap bulan setelah edisi terbit (cari lewat web), lalu jalankan `--download`.
   PDF yang diterima dari MI via email bisa ditaruh manual di `data/raw/<period>/factsheets/<fund_id>.pdf`
   + baris di `index.csv` (fund_id,file,source_url).
 - Fact sheet yang posisinya bukan bulan periode tidak dipakai. Setiap nilai punya potongan teks asli di

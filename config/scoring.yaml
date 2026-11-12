@@ -29,6 +29,9 @@ sources:
          eastspring.co.id, mandiri-investasi.co.id, principal.co.id, bni-am.co.id,
          panin-am.co.id, lionglobalinvestors.com]
     bank_peer: [bca.co.id, bankmandiri.co.id, cimbniaga.co.id]
+    # Salinan fact sheet MI di situs bank distributor (APERD); disetujui tim WMA 2026-11-12.
+    # Diperlakukan sebagai fact sheet MI (dokumen yang sama); dipakai bila situs MI tidak menyediakan link.
+    distributor: [smbci.com, dbs.com]
     official_rates: [home.treasury.gov]             # CSV resmi Daily Treasury Bill Rates (public domain)
   risk_free:
     IDR: {series: "SPN 3 bulan (SBN tenor pendek)", source: TBD}   # lihat catatan host di bawah

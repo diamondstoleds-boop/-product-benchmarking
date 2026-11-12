@@ -9,6 +9,9 @@
     #   (fund_id,file,source_url) -> source_url wajib URL resmi fact sheet tsb.
     python scripts/fetch_factsheets.py --period 2026-10
 
+    # URL khusus periode (mis. salinan SMBCI yang path-nya berubah tiap bulan) menggantikan URL default:
+    #   data/raw/<period>/factsheets/url_override.csv  (fund_id,factsheet_url,note)
+
     # PDF hasil scan (tanpa teks) dibaca LLM; hasilnya menunggu cek manual di dashboard:
     python scripts/fetch_factsheets.py --period 2026-10 --download --ocr
 
@@ -81,6 +84,14 @@ def find_as_of(text: str):
         if m.group(2).lower() in BULAN:
             d, mo, y = int(m.group(1)), BULAN[m.group(2).lower()], int(m.group(3))
             return f"{y:04d}-{mo:02d}-{d:02d}", m.group(0)
+    m = re.search(AS_OF_LABEL + r"\s*:?\s*(\d{1,2})[./-](\d{1,2})[./-](20\d{2})\b", text, flags=re.I)
+    if m and 1 <= int(m.group(2)) <= 12 and 1 <= int(m.group(1)) <= 31:   # 'Per tanggal 31.07.2026' (Ashmore)
+        return f"{int(m.group(3)):04d}-{int(m.group(2)):02d}-{int(m.group(1)):02d}", m.group(0)
+    for ln in text.splitlines()[:10]:   # baris judul 'Juli 2026 Reksa Dana ...' (Manulife) -> akhir bulan itu
+        m = re.match(r"\s*([A-Za-z]+)\s+(20\d{2})\b", ln)
+        if m and m.group(1).lower() in BULAN:
+            mo, y = BULAN[m.group(1).lower()], int(m.group(2))
+            return f"{y:04d}-{mo:02d}-{calendar.monthrange(y, mo)[1]:02d}", m.group(0)
     m = re.search(r"\b(\d{1,2})\s+([A-Za-z]+)\s+(20\d{2})\b", text)
     if m and m.group(2).lower() in BULAN:
         d, mo, y = int(m.group(1)), BULAN[m.group(2).lower()], int(m.group(3))
@@ -354,11 +365,41 @@ def pdf_text(path: Path) -> str:
 
 
 # ----------------------------------------------------------------------------- main
+OVERRIDE_COLS = ["fund_id", "factsheet_url", "note"]
+
+
+def apply_override(period, src: pd.DataFrame, gaps) -> pd.DataFrame:
+    """URL khusus periode ini (data/raw/<period>/factsheets/url_override.csv) MENGGANTIKAN URL default di
+    config/factsheet_sources.csv — untuk salinan distributor yang path-nya berubah tiap bulan (mis. SMBCI)."""
+    d = raw_dir(period) / "factsheets"
+    path = d / "url_override.csv"
+    if not path.exists():
+        d.mkdir(parents=True, exist_ok=True)
+        path.write_text(",".join(OVERRIDE_COLS) + "\n")
+        return src
+    ov = read_csv_if(path, dtype=str, keep_default_na=False)
+    if ov is None:
+        return src
+    src = src.copy()
+    for r in ov.itertuples():
+        url = (r.factsheet_url or "").strip()
+        if not url:
+            continue
+        m = src["fund_id"] == r.fund_id
+        if not m.any():
+            gaps.append((r.fund_id, "factsheet", "url_override: fund_id tidak ada di config/factsheet_sources.csv", url))
+            continue
+        src.loc[m, "factsheet_url"] = url
+        print(f"  override {r.fund_id} -> {url}")
+    return src
+
+
 def download(period, cfg, gaps):
     src = read_csv_if(ROOT / "config/factsheet_sources.csv", dtype=str, keep_default_na=False)
     if src is None:
         print("config/factsheet_sources.csv kosong")
         return
+    src = apply_override(period, src, gaps)
     d = raw_dir(period) / "factsheets"
     d.mkdir(parents=True, exist_ok=True)
     idx_path = d / "index.csv"
