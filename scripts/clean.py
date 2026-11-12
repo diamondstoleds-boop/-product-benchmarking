@@ -23,7 +23,7 @@ import pandas as pd
 
 from build_universe import CURRENCY_MAP, EXCLUDED_TYPES, TYPE_MAP, classify_offshore, split_class
 from common import (ROOT, Ledger, clean_dir, domain_allowed, load_cfg, period_end, raw_dir, read_csv_if,
-                    read_funds, source_type_of)
+                    read_funds, read_market, source_type_of)
 
 SNAPSHOT_FILE = "pasardana_fundsearch_getall.json"
 SNAPSHOT_URL = "https://pasardana.id/api/FundSearchResult/GetAll"
@@ -148,7 +148,7 @@ def load_nav(period, ledger, cfg):
 
 
 def load_market(period, cfg):
-    m = read_csv_if(raw_dir(period) / "market.csv")
+    m = read_market(period)
     if m is None:
         return pd.DataFrame(columns=["series", "month", "date", "value", "source_url"])
     m = m.dropna(subset=["series", "date", "value", "source_url"]).copy()

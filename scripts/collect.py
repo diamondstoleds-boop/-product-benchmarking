@@ -28,7 +28,7 @@ from urllib.parse import urlparse
 
 import pandas as pd
 
-from common import (Ledger, domain_allowed, load_cfg, raw_dir, read_csv_if, read_funds,
+from common import (Ledger, domain_allowed, load_cfg, raw_dir, read_csv_if, read_funds, read_market,
                     write_json, write_template)
 
 SNAPSHOT_URL = "https://pasardana.id/api/FundSearchResult/GetAll"
@@ -112,8 +112,10 @@ Kolom `series,date,value,source_url`.
 - `IHSG`: level indeks akhir bulan (untuk beta Saham-IDR).
 - Benchmark resmi produk / MSCI: pakai nama seri bebas (mis. `MSCI_ACAXJ_USD`), lalu
   rujuk dari factsheet.csv field `benchmark_series`.
-- Catatan jaringan (2026-11-12): djppr.kemenkeu.go.id, bi.go.id, home.treasury.gov, msci.com
-  ditolak proxy. Isi dari sumber resmi yang diizinkan, atau tambahkan host ke allowlist.
+- `RF_USD` diisi otomatis oleh scripts/fetch_market.py ke market/rf_usd.csv (US Treasury, CSV resmi);
+  tidak perlu diisi di sini.
+- Catatan jaringan (2026-11-12): djppr.kemenkeu.go.id bisa diakses tetapi belum ada unduhan data resmi
+  yang terdokumentasi (RF_IDR diisi manual); idx.co.id HTTP 403; msci.com diblokir.
 """)
     fields = "\n".join(f"- `{k}`: {v}" for k, v in FACTSHEET_FIELDS.items())
     write_template(d / "factsheet.csv", ["fund_id", "field", "value", "source_url", "as_of_date"],
@@ -161,7 +163,7 @@ def validate(period: str, cfg: dict, ledger: Ledger, status: dict):
                    "Belum ada NAB historis di data/raw/<period>/nav/ — metrik return/risiko/"
                    "risk-adjusted/konsistensi NA", "nav/*.csv")
 
-    m = read_csv_if(d / "market.csv")
+    m = read_market(period)
     if m is not None:
         status["market_rows_valid"], status["market_rows_rejected"] = check(m, "market", "date", None)
         series = set(m["series"])
@@ -169,7 +171,7 @@ def validate(period: str, cfg: dict, ledger: Ledger, status: dict):
         series = set()
     for s in ("RF_IDR", "RF_USD", "IHSG"):
         if s not in series:
-            ledger.gap("*", s, "Seri tidak tersedia di market.csv", "market.csv")
+            ledger.gap("*", s, "Seri tidak tersedia di market.csv / market/*.csv", "market.csv")
     status["market_series"] = sorted(series)
 
     fs = read_csv_if(d / "factsheet.csv", dtype={"fund_id": str})

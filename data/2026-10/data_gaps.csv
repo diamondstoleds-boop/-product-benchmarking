@@ -1,11 +1,9 @@
 fund_id,field,reason,sources_tried,stage
-*,RF_IDR,Seri tidak tersedia di market.csv,market.csv,collect
-*,RF_USD,Seri tidak tersedia di market.csv,market.csv,collect
-*,IHSG,Seri tidak tersedia di market.csv,market.csv,collect
+*,RF_IDR,Seri tidak tersedia di market.csv / market/*.csv,market.csv,collect
+*,IHSG,Seri tidak tersedia di market.csv / market/*.csv,market.csv,collect
 *,factsheet,"factsheet.csv kosong — fee aktual, YTM, durasi, rating, alokasi, konsentrasi, benchmark & event NA",factsheet.csv,collect
 *,network,Host diblokir jaringan: djppr.kemenkeu.go.id (yield SPN (risk-free IDR)),cek 2026-11-12,collect
 *,network,Host diblokir jaringan: bi.go.id (suku bunga/yield (risk-free IDR alternatif)),cek 2026-11-12,collect
-*,network,Host diblokir jaringan: home.treasury.gov (US T-bill (risk-free USD)),cek 2026-11-12,collect
 *,network,Host diblokir jaringan: msci.com (indeks MSCI (beta & benchmark Saham-USD)),cek 2026-11-12,collect
 *,network,"Host diblokir jaringan: idx.co.id (IHSG (HTTP 403, kemungkinan proteksi bot))",cek 2026-11-12,collect
 PD5536,nav_history,batavia: tidak ditemukan di daftar produk ritel website MI,https://bpam.co.id/produk,fetch_mi_nav
@@ -477,6 +475,9 @@ PD370,nav,NAB akhir bulan 2017-06 tidak ada (terakhir 2017-06-22),,clean
 *,ret_5y_ann,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile tidak dihitung,,score
 *,vol_3y,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile tidak dihitung,,score
 *,max_drawdown_3y,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile tidak dihitung,,score
+*,downside_dev_3y,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile tidak dihitung,,score
+*,sharpe_3y,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile tidak dihitung,,score
+*,sortino_3y,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile tidak dihitung,,score
 *,ret_1y,Pasar Uang-IDR: hanya 3% peer pool punya data (< 50%); percentile tidak dihitung,,score
 *,ret_3y_ann,Pasar Uang-IDR: hanya 2% peer pool punya data (< 50%); percentile tidak dihitung,,score
 *,ret_5y_ann,Pasar Uang-IDR: hanya 2% peer pool punya data (< 50%); percentile tidak dihitung,,score
@@ -498,6 +499,9 @@ PD370,nav,NAB akhir bulan 2017-06 tidak ada (terakhir 2017-06-22),,clean
 *,ret_3y_ann,Pendapatan Tetap-USD: hanya 6% peer pool punya data (< 50%); percentile tidak dihitung,,score
 *,vol_3y,Pendapatan Tetap-USD: hanya 6% peer pool punya data (< 50%); percentile tidak dihitung,,score
 *,max_drawdown_3y,Pendapatan Tetap-USD: hanya 6% peer pool punya data (< 50%); percentile tidak dihitung,,score
+*,downside_dev_3y,Pendapatan Tetap-USD: hanya 6% peer pool punya data (< 50%); percentile tidak dihitung,,score
+*,sharpe_3y,Pendapatan Tetap-USD: hanya 6% peer pool punya data (< 50%); percentile tidak dihitung,,score
+*,sortino_3y,Pendapatan Tetap-USD: hanya 6% peer pool punya data (< 50%); percentile tidak dihitung,,score
 *,ret_1y,Saham-IDR: hanya 3% peer pool punya data (< 50%); percentile tidak dihitung,,score
 *,ret_3y_ann,Saham-IDR: hanya 2% peer pool punya data (< 50%); percentile tidak dihitung,,score
 *,ret_5y_ann,Saham-IDR: hanya 2% peer pool punya data (< 50%); percentile tidak dihitung,,score
@@ -510,6 +514,9 @@ PD370,nav,NAB akhir bulan 2017-06 tidak ada (terakhir 2017-06-22),,clean
 *,ret_5y_ann,Saham-USD: hanya 4% peer pool punya data (< 50%); percentile tidak dihitung,,score
 *,vol_3y,Saham-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
 *,max_drawdown_3y,Saham-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
+*,downside_dev_3y,Saham-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
+*,sharpe_3y,Saham-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
+*,sortino_3y,Saham-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
 *,pct_rolling12m_top_half,Saham-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
 *,quartile_stability_12m,Saham-USD: hanya 17% peer pool punya data (< 50%); percentile tidak dihitung,,score
 PD488,ret_1y,NAB historis < 12 bulan,,score
@@ -1885,9 +1892,6 @@ PD5955,allocation_consistency,Alokasi saham < 6 bulan dalam 12 bulan terakhir,,s
 PD5955,avg_equity_alloc,Alokasi saham tidak tersedia,,score
 PD5955,avg_bond_alloc,Alokasi obligasi tidak tersedia,,score
 PD370,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD370,downside_dev_3y,Risk-free RF_USD 36 bulan belum tersedia,,score
-PD370,sharpe_3y,Risk-free RF_USD 36 bulan belum tersedia,,score
-PD370,sortino_3y,Risk-free RF_USD 36 bulan belum tersedia,,score
 PD370,pct_rolling12m_top_half,Kurang dari 24 jendela rolling 12M,,score
 PD370,quartile_stability_12m,Quartile 12 bulan terakhir tidak lengkap,,score
 PD370,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
@@ -7235,9 +7239,6 @@ PD5854,modified_duration,Tidak tersedia di fact sheet,,score
 PD5854,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
 PD5102,ret_5y_ann,NAB historis < 60 bulan,,score
 PD5102,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD5102,downside_dev_3y,Risk-free RF_USD 36 bulan belum tersedia,,score
-PD5102,sharpe_3y,Risk-free RF_USD 36 bulan belum tersedia,,score
-PD5102,sortino_3y,Risk-free RF_USD 36 bulan belum tersedia,,score
 PD5102,pct_rolling12m_top_half,Kurang dari 24 jendela rolling 12M,,score
 PD5102,quartile_stability_12m,Quartile 12 bulan terakhir tidak lengkap,,score
 PD5102,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
@@ -9801,9 +9802,6 @@ PD5853,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
 PD5853,beta,NAB < 37 bulan,,score
 PD5853,top10_concentration,Tidak tersedia di fact sheet,,score
 PD4748,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD4748,downside_dev_3y,Risk-free RF_USD 36 bulan belum tersedia,,score
-PD4748,sharpe_3y,Risk-free RF_USD 36 bulan belum tersedia,,score
-PD4748,sortino_3y,Risk-free RF_USD 36 bulan belum tersedia,,score
 PD4748,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
 PD4748,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
 PD4748,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
@@ -9811,9 +9809,6 @@ PD4748,beta,Seri indeks MSCI/benchmark 36 bulan belum tersedia,,score
 PD4748,top10_concentration,Tidak tersedia di fact sheet,,score
 PD4988,ret_5y_ann,NAB historis < 60 bulan,,score
 PD4988,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD4988,downside_dev_3y,Risk-free RF_USD 36 bulan belum tersedia,,score
-PD4988,sharpe_3y,Risk-free RF_USD 36 bulan belum tersedia,,score
-PD4988,sortino_3y,Risk-free RF_USD 36 bulan belum tersedia,,score
 PD4988,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
 PD4988,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
 PD4988,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
@@ -9965,9 +9960,6 @@ PD79,beta,NAB < 37 bulan,,score
 PD79,top10_concentration,Tidak tersedia di fact sheet,,score
 PD4929,ret_5y_ann,NAB historis < 60 bulan,,score
 PD4929,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD4929,downside_dev_3y,Risk-free RF_USD 36 bulan belum tersedia,,score
-PD4929,sharpe_3y,Risk-free RF_USD 36 bulan belum tersedia,,score
-PD4929,sortino_3y,Risk-free RF_USD 36 bulan belum tersedia,,score
 PD4929,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
 PD4929,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
 PD4929,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score

@@ -29,16 +29,18 @@ sources:
          eastspring.co.id, mandiri-investasi.co.id, principal.co.id, bni-am.co.id,
          panin-am.co.id, lionglobalinvestors.com]
     bank_peer: [bca.co.id, bankmandiri.co.id, cimbniaga.co.id]
+    official_rates: [home.treasury.gov]             # CSV resmi Daily Treasury Bill Rates (public domain)
   risk_free:
     IDR: {series: "SPN 3 bulan (SBN tenor pendek)", source: TBD}   # lihat catatan host di bawah
-    USD: {series: "US T-bill 3 bulan", source: TBD}
+    USD: {series: "US T-bill 3 bulan (13 WEEKS COUPON EQUIVALENT)", source: "home.treasury.gov Daily Treasury Bill Rates CSV", script: fetch_market.py}
   market_index:
     Saham-IDR: "IHSG (JCI)"
     Saham-USD: "MSCI benchmark resmi produk (mis. MSCI AC Asia ex Japan / MSCI Indonesia)"
   blocked_hosts:                                 # hasil cek jaringan; dilaporkan di Data gaps
-    - {host: djppr.kemenkeu.go.id, purpose: "yield SPN (risk-free IDR)", checked: 2026-11-12}
-    - {host: bi.go.id, purpose: "suku bunga/yield (risk-free IDR alternatif)", checked: 2026-11-12}
-    - {host: home.treasury.gov, purpose: "US T-bill (risk-free USD)", checked: 2026-11-12}
+    - {host: djppr.kemenkeu.go.id, purpose: "yield SPN (risk-free IDR)", checked: 2026-11-12,
+       note: "situs bisa diakses (tanpa www) tetapi belum ada unduhan data resmi yang terdokumentasi; RF_IDR diisi manual"}
+    - {host: bi.go.id, purpose: "suku bunga/yield (risk-free IDR alternatif)", checked: 2026-11-12,
+       note: "bisa diakses; belum dipakai (metodologi memakai SPN 3 bulan)"}
     - {host: msci.com, purpose: "indeks MSCI (beta & benchmark Saham-USD)", checked: 2026-11-12}
     - {host: idx.co.id, purpose: "IHSG (HTTP 403, kemungkinan proteksi bot)", checked: 2026-11-12}
   nav_history:

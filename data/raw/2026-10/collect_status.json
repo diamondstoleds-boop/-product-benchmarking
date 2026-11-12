@@ -3,5 +3,9 @@
   "nav_rows_valid": 48821,
   "nav_rows_rejected": 0,
   "nav_funds": 23,
-  "market_series": []
+  "market_rows_valid": 1458,
+  "market_rows_rejected": 0,
+  "market_series": [
+    "RF_USD"
+  ]
 }

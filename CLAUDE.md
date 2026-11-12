@@ -18,22 +18,25 @@ config/
   funds.csv           # universe produk: OCBC + peer, beserta flag & sumber (DIHASILKAN script)
   ocbc_products.csv   # DAFTAR RESMI produk OCBC + karakteristik (dari xls "Karakteristik Reksadana")
   ocbc_candidates.csv # input build_universe (dihasilkan dari ocbc_products.csv; status Y/KANDIDAT)
+  ocbc_pasardana_urls.csv # link snapshot & portofolio Pasardana per produk OCBC (referensi manual dari tim WMA; tidak di-scrape)
 scripts/
   import_ocbc_list.py # xls Karakteristik Reksadana -> config/ocbc_products.csv + ocbc_candidates.csv
   build_universe.py   # snapshot Pasardana + ocbc_candidates.csv -> config/funds.csv
   collect.py          # snapshot publik Pasardana (opsional) + template & validasi input -> data/raw/YYYY-MM/
   fetch_mi_nav.py     # NAB historis dari website MI (adapter per MI, diverifikasi vs snapshot) -> nav/mi_<mi>.csv
+  fetch_market.py     # RF_USD (US T-bill 3 bln) dari CSV resmi US Treasury -> data/raw/YYYY-MM/market/rf_usd.csv
   clean.py            # normalisasi + prioritas sumber -> data/YYYY-MM/clean/*.csv
   score.py            # hitung metrik, percentile, quartile, skor, bintang -> data/YYYY-MM/scores.csv
   report.py           # susun reports/YYYY-MM.md (+ bandingkan dengan bulan lalu)
   dashboard.py        # reports/YYYY-MM.html: dashboard interaktif (template: dashboard_template.html)
-  run_pipeline.sh     # collect -> build_universe -> fetch_mi_nav -> collect -> clean -> score -> report -> dashboard
+  run_pipeline.sh     # collect -> build_universe -> fetch_mi_nav -> fetch_market -> collect -> clean -> score -> report -> dashboard
 tests/
   test_pipeline.py    # uji end-to-end dengan data sintetis (folder sementara)
 data/
   raw/YYYY-MM/        # file mentah apa adanya + manifest.csv (url, waktu unduh, hash)
     nav/*.csv         # INPUT: NAB historis (fund_id,date,nav,source_url) dari sumber berlisensi/MI
-    market.csv        # INPUT: RF_IDR, RF_USD, IHSG, benchmark/MSCI (series,date,value,source_url)
+    market.csv        # INPUT manual: RF_IDR, IHSG, benchmark/MSCI (series,date,value,source_url)
+    market/*.csv      # dihasilkan fetch_market.py (RF_USD); dibaca bersama market.csv
     factsheet.csv     # INPUT: fee, YTM, durasi, rating, alokasi, konsentrasi, benchmark, event
   YYYY-MM/
     scores.csv

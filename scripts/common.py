@@ -100,6 +100,14 @@ class Ledger:
             directory / f"{prefix}data_gaps.csv", index=False)
 
 
+def read_market(period: str) -> pd.DataFrame | None:
+    """market.csv (input manual) + market/*.csv (dihasilkan fetch_market.py), kolom series,date,value,source_url."""
+    d = raw_dir(period)
+    parts = [read_csv_if(d / "market.csv")] + [read_csv_if(x) for x in sorted((d / "market").glob("*.csv"))]
+    parts = [x for x in parts if x is not None]
+    return pd.concat(parts, ignore_index=True) if parts else None
+
+
 def write_json(path: Path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False, default=str))
