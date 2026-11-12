@@ -32,16 +32,19 @@ sources:
     # Salinan fact sheet MI di situs bank distributor (APERD); disetujui tim WMA 2026-11-12.
     # Diperlakukan sebagai fact sheet MI (dokumen yang sama); dipakai bila situs MI tidak menyediakan link.
     distributor: [smbci.com, dbs.com]
-    official_rates: [home.treasury.gov]             # CSV resmi Daily Treasury Bill Rates (public domain)
+    official_rates: [home.treasury.gov,             # CSV resmi Daily Treasury Bill Rates (public domain)
+                     djppr.kemenkeu.go.id,           # hasil lelang SUN resmi (yield SPN03 -> RF_IDR)
+                     api-djppr.kemenkeu.go.id]       # API publik situs DJPPR (sumber data halaman di atas)
+  # Hanya PEMBANDING (rekonsiliasi), BUKAN sumber angka: tidak masuk allowed_domains sehingga ditolak collect/clean.
+  # reksadana.risanb.com menghimpun data Bibit/Bareksa/Kontan/Makmur tanpa izin sumber; keputusan tim WMA 2026-11-12.
+  crosscheck_only: [reksadana.risanb.com]
   risk_free:
-    IDR: {series: "SPN 3 bulan (SBN tenor pendek)", source: TBD}   # lihat catatan host di bawah
+    IDR: {series: "SPN 3 bulan (SBN tenor pendek)", source: "DJPPR Hasil Lelang SUN: yield rata-rata tertimbang dimenangkan SPN03, lelang terakhir s.d. akhir bulan", script: fetch_market.py}
     USD: {series: "US T-bill 3 bulan (13 WEEKS COUPON EQUIVALENT)", source: "home.treasury.gov Daily Treasury Bill Rates CSV", script: fetch_market.py}
   market_index:
     Saham-IDR: "IHSG (JCI)"
     Saham-USD: "MSCI benchmark resmi produk (mis. MSCI AC Asia ex Japan / MSCI Indonesia)"
   blocked_hosts:                                 # hasil cek jaringan; dilaporkan di Data gaps
-    - {host: djppr.kemenkeu.go.id, purpose: "yield SPN (risk-free IDR)", checked: 2026-11-12,
-       note: "situs bisa diakses (tanpa www) tetapi belum ada unduhan data resmi yang terdokumentasi; RF_IDR diisi manual"}
     - {host: bi.go.id, purpose: "suku bunga/yield (risk-free IDR alternatif)", checked: 2026-11-12,
        note: "bisa diakses; belum dipakai (metodologi memakai SPN 3 bulan)"}
     - {host: msci.com, purpose: "indeks MSCI (beta & benchmark Saham-USD)", checked: 2026-11-12}

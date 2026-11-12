@@ -2416,6 +2416,9 @@ PD257,ret_3y_ann,-0.09211,https://bpam.co.id/nav/get_navs_json?code=BDD,2026-10-
 PD257,ret_5y_ann,-0.050322,https://bpam.co.id/nav/get_navs_json?code=BDD,2026-10-31,computed:scripts/score.py
 PD257,vol_3y,0.125565,https://bpam.co.id/nav/get_navs_json?code=BDD,2026-10-31,computed:scripts/score.py
 PD257,max_drawdown_3y,0.327555,https://bpam.co.id/nav/get_navs_json?code=BDD,2026-10-31,computed:scripts/score.py
+PD257,downside_dev_3y,0.119492,https://bpam.co.id/nav/get_navs_json?code=BDD,2026-10-31,computed:scripts/score.py
+PD257,sharpe_3y,-1.216157,https://bpam.co.id/nav/get_navs_json?code=BDD,2026-10-31,computed:scripts/score.py
+PD257,sortino_3y,-1.277965,https://bpam.co.id/nav/get_navs_json?code=BDD,2026-10-31,computed:scripts/score.py
 PD257,pct_rolling12m_top_half,0.055556,https://bpam.co.id/nav/get_navs_json?code=BDD,2026-10-31,computed:scripts/score.py
 PD257,quartile_stability_12m,0.909091,https://bpam.co.id/nav/get_navs_json?code=BDD,2026-10-31,computed:scripts/score.py
 PD257,aum_latest,64699793892.14,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -2675,6 +2678,9 @@ PD2080,ret_3y_ann,0.096626,https://syailendracapital.com/product/reksa-dana-camp
 PD2080,ret_5y_ann,0.045679,https://syailendracapital.com/product/reksa-dana-campuran,2026-10-31,computed:scripts/score.py
 PD2080,vol_3y,0.17095,https://syailendracapital.com/product/reksa-dana-campuran,2026-10-31,computed:scripts/score.py
 PD2080,max_drawdown_3y,0.233719,https://syailendracapital.com/product/reksa-dana-campuran,2026-10-31,computed:scripts/score.py
+PD2080,downside_dev_3y,0.123248,https://syailendracapital.com/product/reksa-dana-campuran,2026-10-31,computed:scripts/score.py
+PD2080,sharpe_3y,0.210758,https://syailendracapital.com/product/reksa-dana-campuran,2026-10-31,computed:scripts/score.py
+PD2080,sortino_3y,0.292331,https://syailendracapital.com/product/reksa-dana-campuran,2026-10-31,computed:scripts/score.py
 PD2080,pct_rolling12m_top_half,0.805556,https://syailendracapital.com/product/reksa-dana-campuran,2026-10-31,computed:scripts/score.py
 PD2080,quartile_stability_12m,1.0,https://syailendracapital.com/product/reksa-dana-campuran,2026-10-31,computed:scripts/score.py
 PD2080,aum_latest,1355012255781.44,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -2694,6 +2700,9 @@ PD2127,ret_3y_ann,0.015171,https://www.trimegah-am.com/id/reksadana/detail/TALP,
 PD2127,ret_5y_ann,0.019556,https://www.trimegah-am.com/id/reksadana/detail/TALP,2026-10-31,computed:scripts/score.py
 PD2127,vol_3y,0.084523,https://www.trimegah-am.com/id/reksadana/detail/TALP,2026-10-31,computed:scripts/score.py
 PD2127,max_drawdown_3y,0.127003,https://www.trimegah-am.com/id/reksadana/detail/TALP,2026-10-31,computed:scripts/score.py
+PD2127,downside_dev_3y,0.071553,https://www.trimegah-am.com/id/reksadana/detail/TALP,2026-10-31,computed:scripts/score.py
+PD2127,sharpe_3y,-0.537442,https://www.trimegah-am.com/id/reksadana/detail/TALP,2026-10-31,computed:scripts/score.py
+PD2127,sortino_3y,-0.634866,https://www.trimegah-am.com/id/reksadana/detail/TALP,2026-10-31,computed:scripts/score.py
 PD2127,pct_rolling12m_top_half,0.5,https://www.trimegah-am.com/id/reksadana/detail/TALP,2026-10-31,computed:scripts/score.py
 PD2127,quartile_stability_12m,0.818182,https://www.trimegah-am.com/id/reksadana/detail/TALP,2026-10-31,computed:scripts/score.py
 PD2127,aum_latest,111899828957.0,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -2705,6 +2714,9 @@ PD2166,ret_3y_ann,-0.035085,https://www.trimegah-am.com/id/reksadana/detail/TKOM
 PD2166,ret_5y_ann,-0.006471,https://www.trimegah-am.com/id/reksadana/detail/TKOM2,2026-10-31,computed:scripts/score.py
 PD2166,vol_3y,0.205438,https://www.trimegah-am.com/id/reksadana/detail/TKOM2,2026-10-31,computed:scripts/score.py
 PD2166,max_drawdown_3y,0.389227,https://www.trimegah-am.com/id/reksadana/detail/TKOM2,2026-10-31,computed:scripts/score.py
+PD2166,downside_dev_3y,0.168616,https://www.trimegah-am.com/id/reksadana/detail/TKOM2,2026-10-31,computed:scripts/score.py
+PD2166,sharpe_3y,-0.465749,https://www.trimegah-am.com/id/reksadana/detail/TKOM2,2026-10-31,computed:scripts/score.py
+PD2166,sortino_3y,-0.567459,https://www.trimegah-am.com/id/reksadana/detail/TKOM2,2026-10-31,computed:scripts/score.py
 PD2166,pct_rolling12m_top_half,0.361111,https://www.trimegah-am.com/id/reksadana/detail/TKOM2,2026-10-31,computed:scripts/score.py
 PD2166,quartile_stability_12m,0.727273,https://www.trimegah-am.com/id/reksadana/detail/TKOM2,2026-10-31,computed:scripts/score.py
 PD2166,aum_latest,70301930980.85,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -2716,6 +2728,9 @@ PD1777,ret_3y_ann,0.000476,https://www.trimegah-am.com/id/reksadana/detail/TSYAB
 PD1777,ret_5y_ann,0.007171,https://www.trimegah-am.com/id/reksadana/detail/TSYAB,2026-10-31,computed:scripts/score.py
 PD1777,vol_3y,0.212336,https://www.trimegah-am.com/id/reksadana/detail/TSYAB,2026-10-31,computed:scripts/score.py
 PD1777,max_drawdown_3y,0.358965,https://www.trimegah-am.com/id/reksadana/detail/TSYAB,2026-10-31,computed:scripts/score.py
+PD1777,downside_dev_3y,0.167469,https://www.trimegah-am.com/id/reksadana/detail/TSYAB,2026-10-31,computed:scripts/score.py
+PD1777,sharpe_3y,-0.283143,https://www.trimegah-am.com/id/reksadana/detail/TSYAB,2026-10-31,computed:scripts/score.py
+PD1777,sortino_3y,-0.359,https://www.trimegah-am.com/id/reksadana/detail/TSYAB,2026-10-31,computed:scripts/score.py
 PD1777,pct_rolling12m_top_half,0.666667,https://www.trimegah-am.com/id/reksadana/detail/TSYAB,2026-10-31,computed:scripts/score.py
 PD1777,quartile_stability_12m,0.727273,https://www.trimegah-am.com/id/reksadana/detail/TSYAB,2026-10-31,computed:scripts/score.py
 PD1777,aum_latest,123318754216.49,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -2727,6 +2742,9 @@ PD4121,ret_3y_ann,-0.04722,https://www.trimegah-am.com/id/reksadana/detail/BASTR
 PD4121,ret_5y_ann,-0.009844,https://www.trimegah-am.com/id/reksadana/detail/BASTRAA,2026-10-31,computed:scripts/score.py
 PD4121,vol_3y,0.213413,https://www.trimegah-am.com/id/reksadana/detail/BASTRAA,2026-10-31,computed:scripts/score.py
 PD4121,max_drawdown_3y,0.4127,https://www.trimegah-am.com/id/reksadana/detail/BASTRAA,2026-10-31,computed:scripts/score.py
+PD4121,downside_dev_3y,0.177,https://www.trimegah-am.com/id/reksadana/detail/BASTRAA,2026-10-31,computed:scripts/score.py
+PD4121,sharpe_3y,-0.505205,https://www.trimegah-am.com/id/reksadana/detail/BASTRAA,2026-10-31,computed:scripts/score.py
+PD4121,sortino_3y,-0.609139,https://www.trimegah-am.com/id/reksadana/detail/BASTRAA,2026-10-31,computed:scripts/score.py
 PD4121,pct_rolling12m_top_half,0.666667,https://www.trimegah-am.com/id/reksadana/detail/BASTRAA,2026-10-31,computed:scripts/score.py
 PD4121,quartile_stability_12m,0.727273,https://www.trimegah-am.com/id/reksadana/detail/BASTRAA,2026-10-31,computed:scripts/score.py
 PD4121,aum_latest,397619189872.0,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -2737,6 +2755,9 @@ PD5131,ret_1y,-0.153877,https://www.trimegah-am.com/id/reksadana/detail/BASTRALV
 PD5131,ret_3y_ann,0.006491,https://www.trimegah-am.com/id/reksadana/detail/BASTRALV,2026-10-31,computed:scripts/score.py
 PD5131,vol_3y,0.132236,https://www.trimegah-am.com/id/reksadana/detail/BASTRALV,2026-10-31,computed:scripts/score.py
 PD5131,max_drawdown_3y,0.243912,https://www.trimegah-am.com/id/reksadana/detail/BASTRALV,2026-10-31,computed:scripts/score.py
+PD5131,downside_dev_3y,0.108355,https://www.trimegah-am.com/id/reksadana/detail/BASTRALV,2026-10-31,computed:scripts/score.py
+PD5131,sharpe_3y,-0.409163,https://www.trimegah-am.com/id/reksadana/detail/BASTRALV,2026-10-31,computed:scripts/score.py
+PD5131,sortino_3y,-0.499342,https://www.trimegah-am.com/id/reksadana/detail/BASTRALV,2026-10-31,computed:scripts/score.py
 PD5131,pct_rolling12m_top_half,0.818182,https://www.trimegah-am.com/id/reksadana/detail/BASTRALV,2026-10-31,computed:scripts/score.py
 PD5131,quartile_stability_12m,0.727273,https://www.trimegah-am.com/id/reksadana/detail/BASTRALV,2026-10-31,computed:scripts/score.py
 PD5131,aum_latest,92464138129.06,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -2747,6 +2768,9 @@ PD5121,ret_1y,-0.310644,https://www.trimegah-am.com/id/reksadana/detail/TRBASN,2
 PD5121,ret_3y_ann,-0.070511,https://www.trimegah-am.com/id/reksadana/detail/TRBASN,2026-10-31,computed:scripts/score.py
 PD5121,vol_3y,0.200342,https://www.trimegah-am.com/id/reksadana/detail/TRBASN,2026-10-31,computed:scripts/score.py
 PD5121,max_drawdown_3y,0.399439,https://www.trimegah-am.com/id/reksadana/detail/TRBASN,2026-10-31,computed:scripts/score.py
+PD5121,downside_dev_3y,0.169091,https://www.trimegah-am.com/id/reksadana/detail/TRBASN,2026-10-31,computed:scripts/score.py
+PD5121,sharpe_3y,-0.654421,https://www.trimegah-am.com/id/reksadana/detail/TRBASN,2026-10-31,computed:scripts/score.py
+PD5121,sortino_3y,-0.775368,https://www.trimegah-am.com/id/reksadana/detail/TRBASN,2026-10-31,computed:scripts/score.py
 PD5121,pct_rolling12m_top_half,0.114286,https://www.trimegah-am.com/id/reksadana/detail/TRBASN,2026-10-31,computed:scripts/score.py
 PD5121,quartile_stability_12m,0.818182,https://www.trimegah-am.com/id/reksadana/detail/TRBASN,2026-10-31,computed:scripts/score.py
 PD5121,aum_latest,330527776952.75,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -2798,6 +2822,9 @@ PD241,ret_5y_ann,0.037711,https://bpam.co.id/nav/get_navs_json?code=BDKM,2026-10
 PD241,excess_ret_3y_ann,0.011343,https://www.bpam.co.id/userfiles/uploads/files/FFS-SDKM-ID.pdf,2026-10-30,input
 PD241,vol_3y,0.001997,https://bpam.co.id/nav/get_navs_json?code=BDKM,2026-10-31,computed:scripts/score.py
 PD241,max_drawdown_3y,-0.0,https://bpam.co.id/nav/get_navs_json?code=BDKM,2026-10-31,computed:scripts/score.py
+PD241,downside_dev_3y,0.005451,https://bpam.co.id/nav/get_navs_json?code=BDKM,2026-10-31,computed:scripts/score.py
+PD241,sharpe_3y,-8.674289,https://bpam.co.id/nav/get_navs_json?code=BDKM,2026-10-31,computed:scripts/score.py
+PD241,sortino_3y,-3.177026,https://bpam.co.id/nav/get_navs_json?code=BDKM,2026-10-31,computed:scripts/score.py
 PD241,pct_rolling12m_top_half,0.0,https://bpam.co.id/nav/get_navs_json?code=BDKM,2026-10-31,computed:scripts/score.py
 PD241,quartile_stability_12m,1.0,https://bpam.co.id/nav/get_navs_json?code=BDKM,2026-10-31,computed:scripts/score.py
 PD241,aum_latest,14125242700194.3,https://www.bpam.co.id/userfiles/uploads/files/FFS-SDKM-ID.pdf,2026-10-30,input
@@ -2813,6 +2840,9 @@ PD244,ret_5y_ann,0.027606,https://bpam.co.id/nav/get_navs_json?code=BDL,2026-10-
 PD244,excess_ret_3y_ann,0.001697,https://www.bpam.co.id/userfiles/uploads/files/FFS-BDL-ID.pdf,2026-10-30,input
 PD244,vol_3y,0.001842,https://bpam.co.id/nav/get_navs_json?code=BDL,2026-10-31,computed:scripts/score.py
 PD244,max_drawdown_3y,4.3e-05,https://bpam.co.id/nav/get_navs_json?code=BDL,2026-10-31,computed:scripts/score.py
+PD244,downside_dev_3y,0.00757,https://bpam.co.id/nav/get_navs_json?code=BDL,2026-10-31,computed:scripts/score.py
+PD244,sharpe_3y,-14.635902,https://bpam.co.id/nav/get_navs_json?code=BDL,2026-10-31,computed:scripts/score.py
+PD244,sortino_3y,-3.561923,https://bpam.co.id/nav/get_navs_json?code=BDL,2026-10-31,computed:scripts/score.py
 PD244,pct_rolling12m_top_half,0.0,https://bpam.co.id/nav/get_navs_json?code=BDL,2026-10-31,computed:scripts/score.py
 PD244,quartile_stability_12m,1.0,https://bpam.co.id/nav/get_navs_json?code=BDL,2026-10-31,computed:scripts/score.py
 PD244,aum_latest,196311942495.0,https://www.bpam.co.id/userfiles/uploads/files/FFS-BDL-ID.pdf,2026-10-30,input
@@ -3158,6 +3188,9 @@ PD2095,ret_3y_ann,0.049793,https://syailendracapital.com/product/reksa-dana-pasa
 PD2095,ret_5y_ann,0.045538,https://syailendracapital.com/product/reksa-dana-pasar-uang,2026-10-31,computed:scripts/score.py
 PD2095,vol_3y,0.001959,https://syailendracapital.com/product/reksa-dana-pasar-uang,2026-10-31,computed:scripts/score.py
 PD2095,max_drawdown_3y,-0.0,https://syailendracapital.com/product/reksa-dana-pasar-uang,2026-10-31,computed:scripts/score.py
+PD2095,downside_dev_3y,0.003806,https://syailendracapital.com/product/reksa-dana-pasar-uang,2026-10-31,computed:scripts/score.py
+PD2095,sharpe_3y,-5.514263,https://syailendracapital.com/product/reksa-dana-pasar-uang,2026-10-31,computed:scripts/score.py
+PD2095,sortino_3y,-2.838477,https://syailendracapital.com/product/reksa-dana-pasar-uang,2026-10-31,computed:scripts/score.py
 PD2095,pct_rolling12m_top_half,0.416667,https://syailendracapital.com/product/reksa-dana-pasar-uang,2026-10-31,computed:scripts/score.py
 PD2095,quartile_stability_12m,0.909091,https://syailendracapital.com/product/reksa-dana-pasar-uang,2026-10-31,computed:scripts/score.py
 PD2095,aum_latest,3310713257197.94,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -3187,6 +3220,9 @@ PD3334,ret_3y_ann,0.050044,https://syailendracapital.com/product/reksa-dana-pasa
 PD3334,ret_5y_ann,0.04665,https://syailendracapital.com/product/reksa-dana-pasar-uang/syailendra-sharia-money-market-fund-ssmmf,2026-10-31,computed:scripts/score.py
 PD3334,vol_3y,0.00243,https://syailendracapital.com/product/reksa-dana-pasar-uang/syailendra-sharia-money-market-fund-ssmmf,2026-10-31,computed:scripts/score.py
 PD3334,max_drawdown_3y,-0.0,https://syailendracapital.com/product/reksa-dana-pasar-uang/syailendra-sharia-money-market-fund-ssmmf,2026-10-31,computed:scripts/score.py
+PD3334,downside_dev_3y,0.003929,https://syailendracapital.com/product/reksa-dana-pasar-uang/syailendra-sharia-money-market-fund-ssmmf,2026-10-31,computed:scripts/score.py
+PD3334,sharpe_3y,-4.34247,https://syailendracapital.com/product/reksa-dana-pasar-uang/syailendra-sharia-money-market-fund-ssmmf,2026-10-31,computed:scripts/score.py
+PD3334,sortino_3y,-2.685726,https://syailendracapital.com/product/reksa-dana-pasar-uang/syailendra-sharia-money-market-fund-ssmmf,2026-10-31,computed:scripts/score.py
 PD3334,pct_rolling12m_top_half,1.0,https://syailendracapital.com/product/reksa-dana-pasar-uang/syailendra-sharia-money-market-fund-ssmmf,2026-10-31,computed:scripts/score.py
 PD3334,quartile_stability_12m,1.0,https://syailendracapital.com/product/reksa-dana-pasar-uang/syailendra-sharia-money-market-fund-ssmmf,2026-10-31,computed:scripts/score.py
 PD3334,aum_latest,915390190070.08,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -3211,6 +3247,9 @@ PD2164,ret_3y_ann,0.049613,https://www.trimegah-am.com/id/reksadana/detail/TKASA
 PD2164,ret_5y_ann,0.045286,https://www.trimegah-am.com/id/reksadana/detail/TKASA,2026-10-31,computed:scripts/score.py
 PD2164,vol_3y,0.001877,https://www.trimegah-am.com/id/reksadana/detail/TKASA,2026-10-31,computed:scripts/score.py
 PD2164,max_drawdown_3y,-0.0,https://www.trimegah-am.com/id/reksadana/detail/TKASA,2026-10-31,computed:scripts/score.py
+PD2164,downside_dev_3y,0.003781,https://www.trimegah-am.com/id/reksadana/detail/TKASA,2026-10-31,computed:scripts/score.py
+PD2164,sharpe_3y,-5.851514,https://www.trimegah-am.com/id/reksadana/detail/TKASA,2026-10-31,computed:scripts/score.py
+PD2164,sortino_3y,-2.905057,https://www.trimegah-am.com/id/reksadana/detail/TKASA,2026-10-31,computed:scripts/score.py
 PD2164,pct_rolling12m_top_half,1.0,https://www.trimegah-am.com/id/reksadana/detail/TKASA,2026-10-31,computed:scripts/score.py
 PD2164,quartile_stability_12m,0.909091,https://www.trimegah-am.com/id/reksadana/detail/TKASA,2026-10-31,computed:scripts/score.py
 PD2164,aum_latest,8803076077484.0,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -3232,6 +3271,9 @@ PD4810,ret_3y_ann,0.046835,https://www.trimegah-am.com/id/reksadana/detail/TPUN1
 PD4810,ret_5y_ann,0.042537,https://www.trimegah-am.com/id/reksadana/detail/TPUN11,2026-10-31,computed:scripts/score.py
 PD4810,vol_3y,0.001518,https://www.trimegah-am.com/id/reksadana/detail/TPUN11,2026-10-31,computed:scripts/score.py
 PD4810,max_drawdown_3y,-0.0,https://www.trimegah-am.com/id/reksadana/detail/TPUN11,2026-10-31,computed:scripts/score.py
+PD4810,downside_dev_3y,0.004087,https://www.trimegah-am.com/id/reksadana/detail/TPUN11,2026-10-31,computed:scripts/score.py
+PD4810,sharpe_3y,-9.068414,https://www.trimegah-am.com/id/reksadana/detail/TPUN11,2026-10-31,computed:scripts/score.py
+PD4810,sortino_3y,-3.367305,https://www.trimegah-am.com/id/reksadana/detail/TPUN11,2026-10-31,computed:scripts/score.py
 PD4810,pct_rolling12m_top_half,0.361111,https://www.trimegah-am.com/id/reksadana/detail/TPUN11,2026-10-31,computed:scripts/score.py
 PD4810,quartile_stability_12m,0.727273,https://www.trimegah-am.com/id/reksadana/detail/TPUN11,2026-10-31,computed:scripts/score.py
 PD4810,aum_latest,68353946201.5,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -3312,6 +3354,9 @@ PD252,ret_5y_ann,-0.006229,https://bpam.co.id/nav/get_navs_json?code=BDOU,2026-1
 PD252,excess_ret_3y_ann,-0.03313,https://www.bpam.co.id/userfiles/uploads/files/FFS-SDOU-ID.pdf,2026-10-30,input
 PD252,vol_3y,0.026501,https://bpam.co.id/nav/get_navs_json?code=BDOU,2026-10-31,computed:scripts/score.py
 PD252,max_drawdown_3y,0.054811,https://bpam.co.id/nav/get_navs_json?code=BDOU,2026-10-31,computed:scripts/score.py
+PD252,downside_dev_3y,0.030061,https://bpam.co.id/nav/get_navs_json?code=BDOU,2026-10-31,computed:scripts/score.py
+PD252,sharpe_3y,-2.279794,https://bpam.co.id/nav/get_navs_json?code=BDOU,2026-10-31,computed:scripts/score.py
+PD252,sortino_3y,-2.009802,https://bpam.co.id/nav/get_navs_json?code=BDOU,2026-10-31,computed:scripts/score.py
 PD252,pct_rolling12m_top_half,0.0,https://bpam.co.id/nav/get_navs_json?code=BDOU,2026-10-31,computed:scripts/score.py
 PD252,quartile_stability_12m,1.0,https://bpam.co.id/nav/get_navs_json?code=BDOU,2026-10-31,computed:scripts/score.py
 PD252,aum_latest,516013285543.43,https://www.bpam.co.id/userfiles/uploads/files/FFS-SDOU-ID.pdf,2026-10-30,input
@@ -3448,6 +3493,9 @@ PD3342,ret_3y_ann,0.038966,https://bpam.co.id/nav/get_navs_json?code=BONI,2026-1
 PD3342,ret_5y_ann,0.032658,https://bpam.co.id/nav/get_navs_json?code=BONI,2026-10-31,computed:scripts/score.py
 PD3342,vol_3y,0.043993,https://bpam.co.id/nav/get_navs_json?code=BONI,2026-10-31,computed:scripts/score.py
 PD3342,max_drawdown_3y,0.051536,https://bpam.co.id/nav/get_navs_json?code=BONI,2026-10-31,computed:scripts/score.py
+PD3342,downside_dev_3y,0.034983,https://bpam.co.id/nav/get_navs_json?code=BONI,2026-10-31,computed:scripts/score.py
+PD3342,sharpe_3y,-0.491699,https://bpam.co.id/nav/get_navs_json?code=BONI,2026-10-31,computed:scripts/score.py
+PD3342,sortino_3y,-0.618352,https://bpam.co.id/nav/get_navs_json?code=BONI,2026-10-31,computed:scripts/score.py
 PD3342,pct_rolling12m_top_half,0.515152,https://bpam.co.id/nav/get_navs_json?code=BONI,2026-10-31,computed:scripts/score.py
 PD3342,quartile_stability_12m,0.545455,https://bpam.co.id/nav/get_navs_json?code=BONI,2026-10-31,computed:scripts/score.py
 PD3342,aum_latest,70870243060.0,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -3953,6 +4001,9 @@ PD2099,ret_3y_ann,0.033514,https://syailendracapital.com/product/reksa-dana-pend
 PD2099,ret_5y_ann,0.028222,https://syailendracapital.com/product/reksa-dana-pendapatan-tetap/syailendra-fixed-income-fund-sfif,2026-10-31,computed:scripts/score.py
 PD2099,vol_3y,0.039188,https://syailendracapital.com/product/reksa-dana-pendapatan-tetap/syailendra-fixed-income-fund-sfif,2026-10-31,computed:scripts/score.py
 PD2099,max_drawdown_3y,0.050577,https://syailendracapital.com/product/reksa-dana-pendapatan-tetap/syailendra-fixed-income-fund-sfif,2026-10-31,computed:scripts/score.py
+PD2099,downside_dev_3y,0.033113,https://syailendracapital.com/product/reksa-dana-pendapatan-tetap/syailendra-fixed-income-fund-sfif,2026-10-31,computed:scripts/score.py
+PD2099,sharpe_3y,-0.691118,https://syailendracapital.com/product/reksa-dana-pendapatan-tetap/syailendra-fixed-income-fund-sfif,2026-10-31,computed:scripts/score.py
+PD2099,sortino_3y,-0.81791,https://syailendracapital.com/product/reksa-dana-pendapatan-tetap/syailendra-fixed-income-fund-sfif,2026-10-31,computed:scripts/score.py
 PD2099,pct_rolling12m_top_half,0.444444,https://syailendracapital.com/product/reksa-dana-pendapatan-tetap/syailendra-fixed-income-fund-sfif,2026-10-31,computed:scripts/score.py
 PD2099,quartile_stability_12m,0.818182,https://syailendracapital.com/product/reksa-dana-pendapatan-tetap/syailendra-fixed-income-fund-sfif,2026-10-31,computed:scripts/score.py
 PD2099,aum_latest,102471360786.49,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -3972,6 +4023,9 @@ PD2950,ret_3y_ann,0.059115,https://syailendracapital.com/product/reksa-dana-pend
 PD2950,ret_5y_ann,0.058273,https://syailendracapital.com/product/reksa-dana-pendapatan-tetap/syailendra-pendapatan-tetap-premium,2026-10-31,computed:scripts/score.py
 PD2950,vol_3y,0.020075,https://syailendracapital.com/product/reksa-dana-pendapatan-tetap/syailendra-pendapatan-tetap-premium,2026-10-31,computed:scripts/score.py
 PD2950,max_drawdown_3y,0.017151,https://syailendracapital.com/product/reksa-dana-pendapatan-tetap/syailendra-pendapatan-tetap-premium,2026-10-31,computed:scripts/score.py
+PD2950,downside_dev_3y,0.015876,https://syailendracapital.com/product/reksa-dana-pendapatan-tetap/syailendra-pendapatan-tetap-premium,2026-10-31,computed:scripts/score.py
+PD2950,sharpe_3y,-0.073843,https://syailendracapital.com/product/reksa-dana-pendapatan-tetap/syailendra-pendapatan-tetap-premium,2026-10-31,computed:scripts/score.py
+PD2950,sortino_3y,-0.093374,https://syailendracapital.com/product/reksa-dana-pendapatan-tetap/syailendra-pendapatan-tetap-premium,2026-10-31,computed:scripts/score.py
 PD2950,pct_rolling12m_top_half,0.777778,https://syailendracapital.com/product/reksa-dana-pendapatan-tetap/syailendra-pendapatan-tetap-premium,2026-10-31,computed:scripts/score.py
 PD2950,quartile_stability_12m,0.818182,https://syailendracapital.com/product/reksa-dana-pendapatan-tetap/syailendra-pendapatan-tetap-premium,2026-10-31,computed:scripts/score.py
 PD2950,aum_latest,1461186776393.45,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -4009,6 +4063,9 @@ PD2140,ret_3y_ann,0.031126,https://www.trimegah-am.com/id/reksadana/detail/TRSFA
 PD2140,ret_5y_ann,0.026825,https://www.trimegah-am.com/id/reksadana/detail/TRSFA,2026-10-31,computed:scripts/score.py
 PD2140,vol_3y,0.038813,https://www.trimegah-am.com/id/reksadana/detail/TRSFA,2026-10-31,computed:scripts/score.py
 PD2140,max_drawdown_3y,0.057087,https://www.trimegah-am.com/id/reksadana/detail/TRSFA,2026-10-31,computed:scripts/score.py
+PD2140,downside_dev_3y,0.033002,https://www.trimegah-am.com/id/reksadana/detail/TRSFA,2026-10-31,computed:scripts/score.py
+PD2140,sharpe_3y,-0.759294,https://www.trimegah-am.com/id/reksadana/detail/TRSFA,2026-10-31,computed:scripts/score.py
+PD2140,sortino_3y,-0.892988,https://www.trimegah-am.com/id/reksadana/detail/TRSFA,2026-10-31,computed:scripts/score.py
 PD2140,pct_rolling12m_top_half,0.138889,https://www.trimegah-am.com/id/reksadana/detail/TRSFA,2026-10-31,computed:scripts/score.py
 PD2140,quartile_stability_12m,0.636364,https://www.trimegah-am.com/id/reksadana/detail/TRSFA,2026-10-31,computed:scripts/score.py
 PD2140,aum_latest,104369753004.0,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -4020,6 +4077,9 @@ PD2159,ret_3y_ann,0.052494,https://www.trimegah-am.com/id/reksadana/detail/TDAT2
 PD2159,ret_5y_ann,0.048705,https://www.trimegah-am.com/id/reksadana/detail/TDAT2A,2026-10-31,computed:scripts/score.py
 PD2159,vol_3y,0.017551,https://www.trimegah-am.com/id/reksadana/detail/TDAT2A,2026-10-31,computed:scripts/score.py
 PD2159,max_drawdown_3y,0.029099,https://www.trimegah-am.com/id/reksadana/detail/TDAT2A,2026-10-31,computed:scripts/score.py
+PD2159,downside_dev_3y,0.014558,https://www.trimegah-am.com/id/reksadana/detail/TDAT2A,2026-10-31,computed:scripts/score.py
+PD2159,sharpe_3y,-0.461689,https://www.trimegah-am.com/id/reksadana/detail/TDAT2A,2026-10-31,computed:scripts/score.py
+PD2159,sortino_3y,-0.556605,https://www.trimegah-am.com/id/reksadana/detail/TDAT2A,2026-10-31,computed:scripts/score.py
 PD2159,pct_rolling12m_top_half,0.722222,https://www.trimegah-am.com/id/reksadana/detail/TDAT2A,2026-10-31,computed:scripts/score.py
 PD2159,quartile_stability_12m,0.818182,https://www.trimegah-am.com/id/reksadana/detail/TDAT2A,2026-10-31,computed:scripts/score.py
 PD2159,aum_latest,1407520098707.93,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -4043,6 +4103,9 @@ PD2399,ret_3y_ann,0.037295,https://www.trimegah-am.com/id/reksadana/detail/TDATE
 PD2399,ret_5y_ann,0.045227,https://www.trimegah-am.com/id/reksadana/detail/TDATERA,2026-10-31,computed:scripts/score.py
 PD2399,vol_3y,0.029692,https://www.trimegah-am.com/id/reksadana/detail/TDATERA,2026-10-31,computed:scripts/score.py
 PD2399,max_drawdown_3y,0.045171,https://www.trimegah-am.com/id/reksadana/detail/TDATERA,2026-10-31,computed:scripts/score.py
+PD2399,downside_dev_3y,0.027278,https://www.trimegah-am.com/id/reksadana/detail/TDATERA,2026-10-31,computed:scripts/score.py
+PD2399,sharpe_3y,-0.784814,https://www.trimegah-am.com/id/reksadana/detail/TDATERA,2026-10-31,computed:scripts/score.py
+PD2399,sortino_3y,-0.854254,https://www.trimegah-am.com/id/reksadana/detail/TDATERA,2026-10-31,computed:scripts/score.py
 PD2399,pct_rolling12m_top_half,0.444444,https://www.trimegah-am.com/id/reksadana/detail/TDATERA,2026-10-31,computed:scripts/score.py
 PD2399,quartile_stability_12m,1.0,https://www.trimegah-am.com/id/reksadana/detail/TDATERA,2026-10-31,computed:scripts/score.py
 PD2399,aum_latest,231607874220.0,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -4054,6 +4117,9 @@ PD3222,ret_3y_ann,-0.007994,https://www.trimegah-am.com/id/reksadana/detail/TDAT
 PD3222,ret_5y_ann,-0.018236,https://www.trimegah-am.com/id/reksadana/detail/TDATPRI,2026-10-31,computed:scripts/score.py
 PD3222,vol_3y,0.022158,https://www.trimegah-am.com/id/reksadana/detail/TDATPRI,2026-10-31,computed:scripts/score.py
 PD3222,max_drawdown_3y,0.060092,https://www.trimegah-am.com/id/reksadana/detail/TDATPRI,2026-10-31,computed:scripts/score.py
+PD3222,downside_dev_3y,0.028705,https://www.trimegah-am.com/id/reksadana/detail/TDATPRI,2026-10-31,computed:scripts/score.py
+PD3222,sharpe_3y,-3.095513,https://www.trimegah-am.com/id/reksadana/detail/TDATPRI,2026-10-31,computed:scripts/score.py
+PD3222,sortino_3y,-2.389493,https://www.trimegah-am.com/id/reksadana/detail/TDATPRI,2026-10-31,computed:scripts/score.py
 PD3222,pct_rolling12m_top_half,0.0,https://www.trimegah-am.com/id/reksadana/detail/TDATPRI,2026-10-31,computed:scripts/score.py
 PD3222,quartile_stability_12m,1.0,https://www.trimegah-am.com/id/reksadana/detail/TDATPRI,2026-10-31,computed:scripts/score.py
 PD3222,aum_latest,1177970296302.1,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -4065,6 +4131,9 @@ PD4406,ret_3y_ann,0.071439,https://www.trimegah-am.com/id/reksadana/detail/TDATS
 PD4406,ret_5y_ann,0.061729,https://www.trimegah-am.com/id/reksadana/detail/TDATSYAA,2026-10-31,computed:scripts/score.py
 PD4406,vol_3y,0.016676,https://www.trimegah-am.com/id/reksadana/detail/TDATSYAA,2026-10-31,computed:scripts/score.py
 PD4406,max_drawdown_3y,0.016055,https://www.trimegah-am.com/id/reksadana/detail/TDATSYAA,2026-10-31,computed:scripts/score.py
+PD4406,downside_dev_3y,0.010964,https://www.trimegah-am.com/id/reksadana/detail/TDATSYAA,2026-10-31,computed:scripts/score.py
+PD4406,sharpe_3y,0.650161,https://www.trimegah-am.com/id/reksadana/detail/TDATSYAA,2026-10-31,computed:scripts/score.py
+PD4406,sortino_3y,0.988861,https://www.trimegah-am.com/id/reksadana/detail/TDATSYAA,2026-10-31,computed:scripts/score.py
 PD4406,pct_rolling12m_top_half,1.0,https://www.trimegah-am.com/id/reksadana/detail/TDATSYAA,2026-10-31,computed:scripts/score.py
 PD4406,quartile_stability_12m,0.818182,https://www.trimegah-am.com/id/reksadana/detail/TDATSYAA,2026-10-31,computed:scripts/score.py
 PD4406,aum_latest,4172460447423.1104,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -4076,6 +4145,9 @@ PD4147,ret_3y_ann,0.011628,https://www.trimegah-am.com/id/reksadana/detail/TFIP,
 PD4147,ret_5y_ann,0.015808,https://www.trimegah-am.com/id/reksadana/detail/TFIP,2026-10-31,computed:scripts/score.py
 PD4147,vol_3y,0.023969,https://www.trimegah-am.com/id/reksadana/detail/TFIP,2026-10-31,computed:scripts/score.py
 PD4147,max_drawdown_3y,0.033773,https://www.trimegah-am.com/id/reksadana/detail/TFIP,2026-10-31,computed:scripts/score.py
+PD4147,downside_dev_3y,0.026344,https://www.trimegah-am.com/id/reksadana/detail/TFIP,2026-10-31,computed:scripts/score.py
+PD4147,sharpe_3y,-2.04305,https://www.trimegah-am.com/id/reksadana/detail/TFIP,2026-10-31,computed:scripts/score.py
+PD4147,sortino_3y,-1.858842,https://www.trimegah-am.com/id/reksadana/detail/TFIP,2026-10-31,computed:scripts/score.py
 PD4147,pct_rolling12m_top_half,0.027778,https://www.trimegah-am.com/id/reksadana/detail/TFIP,2026-10-31,computed:scripts/score.py
 PD4147,quartile_stability_12m,0.818182,https://www.trimegah-am.com/id/reksadana/detail/TFIP,2026-10-31,computed:scripts/score.py
 PD4147,aum_latest,6481635422391.62,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -4086,6 +4158,9 @@ PD5207,ret_1y,0.010789,https://www.trimegah-am.com/id/reksadana/detail/TFIPSYA,2
 PD5207,ret_3y_ann,0.028115,https://www.trimegah-am.com/id/reksadana/detail/TFIPSYA,2026-10-31,computed:scripts/score.py
 PD5207,vol_3y,0.025355,https://www.trimegah-am.com/id/reksadana/detail/TFIPSYA,2026-10-31,computed:scripts/score.py
 PD5207,max_drawdown_3y,0.024025,https://www.trimegah-am.com/id/reksadana/detail/TFIPSYA,2026-10-31,computed:scripts/score.py
+PD5207,downside_dev_3y,0.023971,https://www.trimegah-am.com/id/reksadana/detail/TFIPSYA,2026-10-31,computed:scripts/score.py
+PD5207,sharpe_3y,-1.281068,https://www.trimegah-am.com/id/reksadana/detail/TFIPSYA,2026-10-31,computed:scripts/score.py
+PD5207,sortino_3y,-1.35505,https://www.trimegah-am.com/id/reksadana/detail/TFIPSYA,2026-10-31,computed:scripts/score.py
 PD5207,pct_rolling12m_top_half,0.2,https://www.trimegah-am.com/id/reksadana/detail/TFIPSYA,2026-10-31,computed:scripts/score.py
 PD5207,quartile_stability_12m,0.909091,https://www.trimegah-am.com/id/reksadana/detail/TFIPSYA,2026-10-31,computed:scripts/score.py
 PD5207,aum_latest,445908847499.0,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -4097,6 +4172,9 @@ PD4629,ret_3y_ann,0.056641,https://www.trimegah-am.com/id/reksadana/detail/TRONU
 PD4629,ret_5y_ann,0.047941,https://www.trimegah-am.com/id/reksadana/detail/TRONUS,2026-10-31,computed:scripts/score.py
 PD4629,vol_3y,0.04688,https://www.trimegah-am.com/id/reksadana/detail/TRONUS,2026-10-31,computed:scripts/score.py
 PD4629,max_drawdown_3y,0.050355,https://www.trimegah-am.com/id/reksadana/detail/TRONUS,2026-10-31,computed:scripts/score.py
+PD4629,downside_dev_3y,0.034784,https://www.trimegah-am.com/id/reksadana/detail/TRONUS,2026-10-31,computed:scripts/score.py
+PD4629,sharpe_3y,-0.084387,https://www.trimegah-am.com/id/reksadana/detail/TRONUS,2026-10-31,computed:scripts/score.py
+PD4629,sortino_3y,-0.113733,https://www.trimegah-am.com/id/reksadana/detail/TRONUS,2026-10-31,computed:scripts/score.py
 PD4629,pct_rolling12m_top_half,0.916667,https://www.trimegah-am.com/id/reksadana/detail/TRONUS,2026-10-31,computed:scripts/score.py
 PD4629,quartile_stability_12m,0.818182,https://www.trimegah-am.com/id/reksadana/detail/TRONUS,2026-10-31,computed:scripts/score.py
 PD4629,aum_latest,677707544498.0,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -4224,6 +4302,9 @@ PD253,ret_5y_ann,-0.063855,https://bpam.co.id/nav/get_navs_json?code=BDS,2026-10
 PD253,excess_ret_3y_ann,-0.020033,https://www.bpam.co.id/userfiles/uploads/files/FFS-SDS-ID.pdf,2026-10-30,input
 PD253,vol_3y,0.173137,https://bpam.co.id/nav/get_navs_json?code=BDS,2026-10-31,computed:scripts/score.py
 PD253,max_drawdown_3y,0.389578,https://bpam.co.id/nav/get_navs_json?code=BDS,2026-10-31,computed:scripts/score.py
+PD253,downside_dev_3y,0.158468,https://bpam.co.id/nav/get_navs_json?code=BDS,2026-10-31,computed:scripts/score.py
+PD253,sharpe_3y,-0.996401,https://bpam.co.id/nav/get_navs_json?code=BDS,2026-10-31,computed:scripts/score.py
+PD253,sortino_3y,-1.088635,https://bpam.co.id/nav/get_navs_json?code=BDS,2026-10-31,computed:scripts/score.py
 PD253,pct_rolling12m_top_half,0.222222,https://bpam.co.id/nav/get_navs_json?code=BDS,2026-10-31,computed:scripts/score.py
 PD253,quartile_stability_12m,0.727273,https://bpam.co.id/nav/get_navs_json?code=BDS,2026-10-31,computed:scripts/score.py
 PD253,aum_latest,966714447793.31,https://www.bpam.co.id/userfiles/uploads/files/FFS-SDS-ID.pdf,2026-10-30,input
@@ -4237,6 +4318,9 @@ PD255,ret_5y_ann,-0.046548,https://bpam.co.id/nav/get_navs_json?code=BDSO,2026-1
 PD255,excess_ret_3y_ann,0.005153,https://www.bpam.co.id/userfiles/uploads/files/FFS-SDSO-ID.pdf,2026-10-30,input
 PD255,vol_3y,0.16892,https://bpam.co.id/nav/get_navs_json?code=BDSO,2026-10-31,computed:scripts/score.py
 PD255,max_drawdown_3y,0.333565,https://bpam.co.id/nav/get_navs_json?code=BDSO,2026-10-31,computed:scripts/score.py
+PD255,downside_dev_3y,0.148524,https://bpam.co.id/nav/get_navs_json?code=BDSO,2026-10-31,computed:scripts/score.py
+PD255,sharpe_3y,-0.872177,https://bpam.co.id/nav/get_navs_json?code=BDSO,2026-10-31,computed:scripts/score.py
+PD255,sortino_3y,-0.991946,https://bpam.co.id/nav/get_navs_json?code=BDSO,2026-10-31,computed:scripts/score.py
 PD255,pct_rolling12m_top_half,0.305556,https://bpam.co.id/nav/get_navs_json?code=BDSO,2026-10-31,computed:scripts/score.py
 PD255,quartile_stability_12m,0.727273,https://bpam.co.id/nav/get_navs_json?code=BDSO,2026-10-31,computed:scripts/score.py
 PD255,aum_latest,144883450810.29,https://www.bpam.co.id/userfiles/uploads/files/FFS-SDSO-ID.pdf,2026-10-30,input
@@ -4249,6 +4333,9 @@ PD4947,ret_3y_ann,-0.095781,https://bpam.co.id/nav/get_navs_json?code=BDE,2026-1
 PD4947,excess_ret_3y_ann,-0.003897,https://www.bpam.co.id/userfiles/uploads/files/FFS-BDE-ID.pdf,2026-10-30,input
 PD4947,vol_3y,0.183371,https://bpam.co.id/nav/get_navs_json?code=BDE,2026-10-31,computed:scripts/score.py
 PD4947,max_drawdown_3y,0.356001,https://bpam.co.id/nav/get_navs_json?code=BDE,2026-10-31,computed:scripts/score.py
+PD4947,downside_dev_3y,0.165238,https://bpam.co.id/nav/get_navs_json?code=BDE,2026-10-31,computed:scripts/score.py
+PD4947,sharpe_3y,-0.852796,https://bpam.co.id/nav/get_navs_json?code=BDE,2026-10-31,computed:scripts/score.py
+PD4947,sortino_3y,-0.946381,https://bpam.co.id/nav/get_navs_json?code=BDE,2026-10-31,computed:scripts/score.py
 PD4947,pct_rolling12m_top_half,0.527778,https://bpam.co.id/nav/get_navs_json?code=BDE,2026-10-31,computed:scripts/score.py
 PD4947,quartile_stability_12m,0.727273,https://bpam.co.id/nav/get_navs_json?code=BDE,2026-10-31,computed:scripts/score.py
 PD4947,aum_latest,5976057521.47,https://www.bpam.co.id/userfiles/uploads/files/FFS-BDE-ID.pdf,2026-10-30,input
@@ -4262,6 +4349,9 @@ PD4284,ret_5y_ann,-0.052118,https://bpam.co.id/nav/get_navs_json?code=BSEI,2026-
 PD4284,excess_ret_3y_ann,-0.011168,https://www.bpam.co.id/userfiles/uploads/files/FFS-BSEI-ID.pdf,2026-10-30,input
 PD4284,vol_3y,0.172645,https://bpam.co.id/nav/get_navs_json?code=BSEI,2026-10-31,computed:scripts/score.py
 PD4284,max_drawdown_3y,0.381786,https://bpam.co.id/nav/get_navs_json?code=BSEI,2026-10-31,computed:scripts/score.py
+PD4284,downside_dev_3y,0.155308,https://bpam.co.id/nav/get_navs_json?code=BSEI,2026-10-31,computed:scripts/score.py
+PD4284,sharpe_3y,-0.947898,https://bpam.co.id/nav/get_navs_json?code=BSEI,2026-10-31,computed:scripts/score.py
+PD4284,sortino_3y,-1.053709,https://bpam.co.id/nav/get_navs_json?code=BSEI,2026-10-31,computed:scripts/score.py
 PD4284,pct_rolling12m_top_half,0.388889,https://bpam.co.id/nav/get_navs_json?code=BSEI,2026-10-31,computed:scripts/score.py
 PD4284,quartile_stability_12m,0.727273,https://bpam.co.id/nav/get_navs_json?code=BSEI,2026-10-31,computed:scripts/score.py
 PD4284,aum_latest,10660150355.0,https://www.bpam.co.id/userfiles/uploads/files/FFS-BSEI-ID.pdf,2026-10-30,input
@@ -4421,6 +4511,9 @@ PD4094,ret_3y_ann,-0.089014,https://bpam.co.id/nav/get_navs_json?code=XBSK,2026-
 PD4094,ret_5y_ann,-0.022327,https://bpam.co.id/nav/get_navs_json?code=XBSK,2026-10-31,computed:scripts/score.py
 PD4094,vol_3y,0.196435,https://bpam.co.id/nav/get_navs_json?code=XBSK,2026-10-31,computed:scripts/score.py
 PD4094,max_drawdown_3y,0.37992,https://bpam.co.id/nav/get_navs_json?code=XBSK,2026-10-31,computed:scripts/score.py
+PD4094,downside_dev_3y,0.166836,https://bpam.co.id/nav/get_navs_json?code=XBSK,2026-10-31,computed:scripts/score.py
+PD4094,sharpe_3y,-0.761634,https://bpam.co.id/nav/get_navs_json?code=XBSK,2026-10-31,computed:scripts/score.py
+PD4094,sortino_3y,-0.896754,https://bpam.co.id/nav/get_navs_json?code=XBSK,2026-10-31,computed:scripts/score.py
 PD4094,pct_rolling12m_top_half,0.096774,https://bpam.co.id/nav/get_navs_json?code=XBSK,2026-10-31,computed:scripts/score.py
 PD4094,quartile_stability_12m,0.636364,https://bpam.co.id/nav/get_navs_json?code=XBSK,2026-10-31,computed:scripts/score.py
 PD4094,aum_latest,709186027955.16,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -4783,6 +4876,9 @@ PD5266,ret_1y,-0.242254,https://syailendracapital.com/product/reksa-dana-saham/s
 PD5266,ret_3y_ann,0.03552,https://syailendracapital.com/product/reksa-dana-saham/syailendra-alpha-focus-equity-fund,2026-10-31,computed:scripts/score.py
 PD5266,vol_3y,0.215624,https://syailendracapital.com/product/reksa-dana-saham/syailendra-alpha-focus-equity-fund,2026-10-31,computed:scripts/score.py
 PD5266,max_drawdown_3y,0.338148,https://syailendracapital.com/product/reksa-dana-saham/syailendra-alpha-focus-equity-fund,2026-10-31,computed:scripts/score.py
+PD5266,downside_dev_3y,0.166605,https://syailendracapital.com/product/reksa-dana-saham/syailendra-alpha-focus-equity-fund,2026-10-31,computed:scripts/score.py
+PD5266,sharpe_3y,-0.116301,https://syailendracapital.com/product/reksa-dana-saham/syailendra-alpha-focus-equity-fund,2026-10-31,computed:scripts/score.py
+PD5266,sortino_3y,-0.15052,https://syailendracapital.com/product/reksa-dana-saham/syailendra-alpha-focus-equity-fund,2026-10-31,computed:scripts/score.py
 PD5266,pct_rolling12m_top_half,0.962963,https://syailendracapital.com/product/reksa-dana-saham/syailendra-alpha-focus-equity-fund,2026-10-31,computed:scripts/score.py
 PD5266,quartile_stability_12m,0.454545,https://syailendracapital.com/product/reksa-dana-saham/syailendra-alpha-focus-equity-fund,2026-10-31,computed:scripts/score.py
 PD5266,aum_latest,80458184762.45,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -4806,6 +4902,9 @@ PD2098,ret_3y_ann,-0.032233,https://syailendracapital.com/product/reksa-dana-sah
 PD2098,ret_5y_ann,-0.018942,https://syailendracapital.com/product/reksa-dana-saham,2026-10-31,computed:scripts/score.py
 PD2098,vol_3y,0.213751,https://syailendracapital.com/product/reksa-dana-saham,2026-10-31,computed:scripts/score.py
 PD2098,max_drawdown_3y,0.331357,https://syailendracapital.com/product/reksa-dana-saham,2026-10-31,computed:scripts/score.py
+PD2098,downside_dev_3y,0.172583,https://syailendracapital.com/product/reksa-dana-saham,2026-10-31,computed:scripts/score.py
+PD2098,sharpe_3y,-0.434292,https://syailendracapital.com/product/reksa-dana-saham,2026-10-31,computed:scripts/score.py
+PD2098,sortino_3y,-0.537888,https://syailendracapital.com/product/reksa-dana-saham,2026-10-31,computed:scripts/score.py
 PD2098,pct_rolling12m_top_half,0.916667,https://syailendracapital.com/product/reksa-dana-saham,2026-10-31,computed:scripts/score.py
 PD2098,quartile_stability_12m,0.727273,https://syailendracapital.com/product/reksa-dana-saham,2026-10-31,computed:scripts/score.py
 PD2098,aum_latest,182672567100.47,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -4825,6 +4924,9 @@ PD3723,ret_3y_ann,-0.113567,https://syailendracapital.com/product/reksa-dana-ind
 PD3723,ret_5y_ann,-0.058312,https://syailendracapital.com/product/reksa-dana-index,2026-10-31,computed:scripts/score.py
 PD3723,vol_3y,0.214635,https://syailendracapital.com/product/reksa-dana-index,2026-10-31,computed:scripts/score.py
 PD3723,max_drawdown_3y,0.445322,https://syailendracapital.com/product/reksa-dana-index,2026-10-31,computed:scripts/score.py
+PD3723,downside_dev_3y,0.182432,https://syailendracapital.com/product/reksa-dana-index,2026-10-31,computed:scripts/score.py
+PD3723,sharpe_3y,-0.811445,https://syailendracapital.com/product/reksa-dana-index,2026-10-31,computed:scripts/score.py
+PD3723,sortino_3y,-0.954681,https://syailendracapital.com/product/reksa-dana-index,2026-10-31,computed:scripts/score.py
 PD3723,pct_rolling12m_top_half,0.166667,https://syailendracapital.com/product/reksa-dana-index,2026-10-31,computed:scripts/score.py
 PD3723,quartile_stability_12m,0.545455,https://syailendracapital.com/product/reksa-dana-index,2026-10-31,computed:scripts/score.py
 PD3723,aum_latest,252180417238.58,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -4852,6 +4954,9 @@ PD2129,ret_3y_ann,-0.043834,https://www.trimegah-am.com/id/reksadana/detail/TCOP
 PD2129,ret_5y_ann,-0.026991,https://www.trimegah-am.com/id/reksadana/detail/TCOP,2026-10-31,computed:scripts/score.py
 PD2129,vol_3y,0.209564,https://www.trimegah-am.com/id/reksadana/detail/TCOP,2026-10-31,computed:scripts/score.py
 PD2129,max_drawdown_3y,0.357012,https://www.trimegah-am.com/id/reksadana/detail/TCOP,2026-10-31,computed:scripts/score.py
+PD2129,downside_dev_3y,0.173733,https://www.trimegah-am.com/id/reksadana/detail/TCOP,2026-10-31,computed:scripts/score.py
+PD2129,sharpe_3y,-0.498328,https://www.trimegah-am.com/id/reksadana/detail/TCOP,2026-10-31,computed:scripts/score.py
+PD2129,sortino_3y,-0.601105,https://www.trimegah-am.com/id/reksadana/detail/TCOP,2026-10-31,computed:scripts/score.py
 PD2129,pct_rolling12m_top_half,0.777778,https://www.trimegah-am.com/id/reksadana/detail/TCOP,2026-10-31,computed:scripts/score.py
 PD2129,quartile_stability_12m,0.727273,https://www.trimegah-am.com/id/reksadana/detail/TCOP,2026-10-31,computed:scripts/score.py
 PD2129,aum_latest,81972171137.0,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -4863,6 +4968,9 @@ PD2161,ret_3y_ann,-0.115427,https://www.trimegah-am.com/id/reksadana/detail/DMKP
 PD2161,ret_5y_ann,-0.050925,https://www.trimegah-am.com/id/reksadana/detail/DMKP,2026-10-31,computed:scripts/score.py
 PD2161,vol_3y,0.190669,https://www.trimegah-am.com/id/reksadana/detail/DMKP,2026-10-31,computed:scripts/score.py
 PD2161,max_drawdown_3y,0.361371,https://www.trimegah-am.com/id/reksadana/detail/DMKP,2026-10-31,computed:scripts/score.py
+PD2161,downside_dev_3y,0.170698,https://www.trimegah-am.com/id/reksadana/detail/DMKP,2026-10-31,computed:scripts/score.py
+PD2161,sharpe_3y,-0.923194,https://www.trimegah-am.com/id/reksadana/detail/DMKP,2026-10-31,computed:scripts/score.py
+PD2161,sortino_3y,-1.0312,https://www.trimegah-am.com/id/reksadana/detail/DMKP,2026-10-31,computed:scripts/score.py
 PD2161,pct_rolling12m_top_half,0.138889,https://www.trimegah-am.com/id/reksadana/detail/DMKP,2026-10-31,computed:scripts/score.py
 PD2161,quartile_stability_12m,0.727273,https://www.trimegah-am.com/id/reksadana/detail/DMKP,2026-10-31,computed:scripts/score.py
 PD2161,aum_latest,251527218451.62,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -4874,6 +4982,9 @@ PD2162,ret_3y_ann,-0.059671,https://www.trimegah-am.com/id/reksadana/detail/TKAP
 PD2162,ret_5y_ann,-0.015022,https://www.trimegah-am.com/id/reksadana/detail/TKAP,2026-10-31,computed:scripts/score.py
 PD2162,vol_3y,0.218619,https://www.trimegah-am.com/id/reksadana/detail/TKAP,2026-10-31,computed:scripts/score.py
 PD2162,max_drawdown_3y,0.365048,https://www.trimegah-am.com/id/reksadana/detail/TKAP,2026-10-31,computed:scripts/score.py
+PD2162,downside_dev_3y,0.186382,https://www.trimegah-am.com/id/reksadana/detail/TKAP,2026-10-31,computed:scripts/score.py
+PD2162,sharpe_3y,-0.550128,https://www.trimegah-am.com/id/reksadana/detail/TKAP,2026-10-31,computed:scripts/score.py
+PD2162,sortino_3y,-0.645279,https://www.trimegah-am.com/id/reksadana/detail/TKAP,2026-10-31,computed:scripts/score.py
 PD2162,pct_rolling12m_top_half,0.861111,https://www.trimegah-am.com/id/reksadana/detail/TKAP,2026-10-31,computed:scripts/score.py
 PD2162,quartile_stability_12m,0.454545,https://www.trimegah-am.com/id/reksadana/detail/TKAP,2026-10-31,computed:scripts/score.py
 PD2162,aum_latest,468973163653.83,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -4885,6 +4996,9 @@ PD1778,ret_3y_ann,-0.087176,https://www.trimegah-am.com/id/reksadana/detail/TSYA
 PD1778,ret_5y_ann,-0.053844,https://www.trimegah-am.com/id/reksadana/detail/TSYASA,2026-10-31,computed:scripts/score.py
 PD1778,vol_3y,0.272056,https://www.trimegah-am.com/id/reksadana/detail/TSYASA,2026-10-31,computed:scripts/score.py
 PD1778,max_drawdown_3y,0.492662,https://www.trimegah-am.com/id/reksadana/detail/TSYASA,2026-10-31,computed:scripts/score.py
+PD1778,downside_dev_3y,0.22243,https://www.trimegah-am.com/id/reksadana/detail/TSYASA,2026-10-31,computed:scripts/score.py
+PD1778,sharpe_3y,-0.543173,https://www.trimegah-am.com/id/reksadana/detail/TSYASA,2026-10-31,computed:scripts/score.py
+PD1778,sortino_3y,-0.664358,https://www.trimegah-am.com/id/reksadana/detail/TSYASA,2026-10-31,computed:scripts/score.py
 PD1778,pct_rolling12m_top_half,0.444444,https://www.trimegah-am.com/id/reksadana/detail/TSYASA,2026-10-31,computed:scripts/score.py
 PD1778,quartile_stability_12m,0.818182,https://www.trimegah-am.com/id/reksadana/detail/TSYASA,2026-10-31,computed:scripts/score.py
 PD1778,aum_latest,302308457516.1,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -4896,6 +5010,9 @@ PD2180,ret_3y_ann,-0.060594,https://www.trimegah-am.com/id/reksadana/detail/TRBB
 PD2180,ret_5y_ann,-0.021975,https://www.trimegah-am.com/id/reksadana/detail/TRBB,2026-10-31,computed:scripts/score.py
 PD2180,vol_3y,0.230799,https://www.trimegah-am.com/id/reksadana/detail/TRBB,2026-10-31,computed:scripts/score.py
 PD2180,max_drawdown_3y,0.439517,https://www.trimegah-am.com/id/reksadana/detail/TRBB,2026-10-31,computed:scripts/score.py
+PD2180,downside_dev_3y,0.190538,https://www.trimegah-am.com/id/reksadana/detail/TRBB,2026-10-31,computed:scripts/score.py
+PD2180,sharpe_3y,-0.525093,https://www.trimegah-am.com/id/reksadana/detail/TRBB,2026-10-31,computed:scripts/score.py
+PD2180,sortino_3y,-0.636046,https://www.trimegah-am.com/id/reksadana/detail/TRBB,2026-10-31,computed:scripts/score.py
 PD2180,pct_rolling12m_top_half,0.722222,https://www.trimegah-am.com/id/reksadana/detail/TRBB,2026-10-31,computed:scripts/score.py
 PD2180,quartile_stability_12m,0.636364,https://www.trimegah-am.com/id/reksadana/detail/TRBB,2026-10-31,computed:scripts/score.py
 PD2180,aum_latest,188562784969.66,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input
@@ -4907,6 +5024,9 @@ PD3338,ret_3y_ann,-0.067472,https://www.trimegah-am.com/id/reksadana/detail/TRIS
 PD3338,ret_5y_ann,-0.034889,https://www.trimegah-am.com/id/reksadana/detail/TRISARA,2026-10-31,computed:scripts/score.py
 PD3338,vol_3y,0.200414,https://www.trimegah-am.com/id/reksadana/detail/TRISARA,2026-10-31,computed:scripts/score.py
 PD3338,max_drawdown_3y,0.349086,https://www.trimegah-am.com/id/reksadana/detail/TRISARA,2026-10-31,computed:scripts/score.py
+PD3338,downside_dev_3y,0.168825,https://www.trimegah-am.com/id/reksadana/detail/TRISARA,2026-10-31,computed:scripts/score.py
+PD3338,sharpe_3y,-0.639024,https://www.trimegah-am.com/id/reksadana/detail/TRISARA,2026-10-31,computed:scripts/score.py
+PD3338,sortino_3y,-0.758594,https://www.trimegah-am.com/id/reksadana/detail/TRISARA,2026-10-31,computed:scripts/score.py
 PD3338,pct_rolling12m_top_half,0.527778,https://www.trimegah-am.com/id/reksadana/detail/TRISARA,2026-10-31,computed:scripts/score.py
 PD3338,quartile_stability_12m,0.454545,https://www.trimegah-am.com/id/reksadana/detail/TRISARA,2026-10-31,computed:scripts/score.py
 PD3338,aum_latest,1641869022658.8,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,input

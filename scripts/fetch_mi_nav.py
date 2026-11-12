@@ -259,7 +259,11 @@ def run_adapter(ad, period, f, funds, ledger, manifest, status):
                              sha256=hashlib.sha256(raw).hexdigest(),
                              note=f"NAB historis {p['name']} ({fid}) dari website MI; halaman {p['page_url']}; "
                                   f"terverifikasi vs snapshot Pasardana {s_date} (selisih {diff:.3%})"))
-        kept = [(fid, dt, v, url) for dt, v in series if dt <= end]
+        nonpos = [dt for dt, v in series if not v or v <= 0]   # mis. Batavia: baris NAB 0.0 (placeholder situs)
+        if nonpos:
+            ledger.gap(fid, "nav_history", f"{ad.key}: {len(nonpos)} baris NAB <= 0 dari situs dibuang "
+                       f"({', '.join(nonpos[:3])}{'…' if len(nonpos) > 3 else ''})", url)
+        kept = [(fid, dt, v, url) for dt, v in series if dt <= end and v and v > 0]
         if not kept:
             ledger.gap(fid, "nav_history", f"{ad.key}: tidak ada NAB s.d. {end}", url)
             continue

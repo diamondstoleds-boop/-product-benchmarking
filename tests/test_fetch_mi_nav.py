@@ -53,7 +53,7 @@ class FetchMiNavTest(unittest.TestCase):
 
     def test_verification_accepts_and_rejects(self):
         m = self.mod
-        series = {"MAX": [("2030-12-30", 1490.0), ("2030-12-31", 1495.0), ("2031-01-05", 1500.5)],
+        series = {"MAX": [("2030-12-29", 0.0), ("2030-12-30", 1490.0), ("2030-12-31", 1495.0), ("2031-01-05", 1500.5)],
                   "SHM": [("2030-12-31", 5000.0), ("2031-01-05", 5001.0)]}
 
         class FakeAdapter:
@@ -80,6 +80,8 @@ class FetchMiNavTest(unittest.TestCase):
         ids = {r[0] for r in rows}
         self.assertEqual(ids, {"PD1"})                                   # hanya yang lolos verifikasi
         self.assertTrue(all(r[1] <= "2030-12-31" for r in rows))         # dipotong di akhir periode
+        self.assertTrue(all(r[2] > 0 for r in rows))                     # NAB 0 (placeholder situs) dibuang
+        self.assertTrue(any("NAB <= 0" in g["reason"] for g in ledger.gaps))
         self.assertEqual(status["batavia"]["ditolak_verifikasi"], ["Batavia Dana Saham"])
         self.assertEqual(status["batavia"]["nama_tidak_cocok"], ["Batavia IDX30 ETF"])
         reasons = {g["fund_id"]: g["reason"] for g in ledger.gaps}

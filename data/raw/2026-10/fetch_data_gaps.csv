@@ -1,4 +1,8 @@
 fund_id,field,reason,sources_tried
+PD5628,nav_history,batavia: 1 baris NAB <= 0 dari situs dibuang (2026-06-24),https://bpam.co.id/nav/get_navs_json?code=BIPPB-A
+PD4929,nav_history,batavia: 1 baris NAB <= 0 dari situs dibuang (2023-05-02),https://bpam.co.id/nav/get_navs_json?code=BCSEU
+PD5448,nav_history,"batavia: 7 baris NAB <= 0 dari situs dibuang (2024-07-19, 2024-07-22, 2024-07-23…)",https://bpam.co.id/nav/get_navs_json?code=BISEU
+PD5743,nav_history,batavia: 1 baris NAB <= 0 dari situs dibuang (2026-02-09),https://bpam.co.id/nav/get_navs_json?code=BUFSEU
 PD5536,nav_history,batavia: tidak ditemukan di daftar produk ritel website MI,https://bpam.co.id/produk
 PD5839,nav_history,batavia: tidak ditemukan di daftar produk ritel website MI,https://bpam.co.id/produk
 PD2204,nav_history,batavia: tidak ditemukan di daftar produk ritel website MI,https://bpam.co.id/produk

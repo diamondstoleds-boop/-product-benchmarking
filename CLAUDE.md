@@ -28,7 +28,9 @@ scripts/
   import_nav.py       # file ekspor NAB (akun Pasardana OCBC, CSV/XLS/XLSX) -> data/raw/YYYY-MM/nav/
   collect.py          # snapshot publik Pasardana (opsional) + template & validasi input -> data/raw/YYYY-MM/
   fetch_mi_nav.py     # NAB historis dari website MI (adapter per MI, diverifikasi vs snapshot) -> nav/mi_<mi>.csv
-  fetch_market.py     # RF_USD (US T-bill 3 bln) dari CSV resmi US Treasury -> data/raw/YYYY-MM/market/rf_usd.csv
+  fetch_market.py     # RF_USD (US T-bill 3 bln, CSV resmi US Treasury) + RF_IDR (yield SPN03 hasil lelang SUN DJPPR)
+                      #   -> data/raw/YYYY-MM/market/rf_usd.csv, rf_idr.csv
+  crosscheck_risanb.py # PEMBANDING saja: NAB resmi vs reksadana.risanb.com -> data/raw/YYYY-MM/crosscheck/ (tidak untuk skor)
   clean.py            # normalisasi + prioritas sumber -> data/YYYY-MM/clean/*.csv
   score.py            # hitung metrik, percentile, quartile, skor, bintang -> data/YYYY-MM/scores.csv
   report.py           # susun reports/YYYY-MM.md (+ bandingkan dengan bulan lalu)
@@ -44,6 +46,7 @@ tests/
   test_factsheet_server.py # uji uploader: simpan, validasi, gateway LLM palsu (tanpa panggilan API)
   test_factsheet_parser.py # uji pola ekstraksi fetch_factsheets.py
   test_import_nav.py  # uji import_nav.py
+  test_fetch_market.py, test_fetch_mi_nav.py, test_crosscheck_risanb.py # uji offline sumber data
 data/
   raw/YYYY-MM/        # file mentah apa adanya + manifest.csv (url, waktu unduh, hash)
     nav/*.csv         # INPUT: NAB historis (fund_id,date,nav,source_url) dari sumber berlisensi/MI
@@ -101,6 +104,9 @@ Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
    (termasuk bank distributor/APERD untuk salinan fact sheet MI — disetujui tim WMA 2026-11-12).
    Pengecualian (keputusan tim WMA, 2026-11-12): fact sheet unggahan (`upload:<nama file>`) tidak perlu URL/allowlist.
    NAB historis dan data market tetap wajib dari domain allowlist.
+   `sources.crosscheck_only` (reksadana.risanb.com — menghimpun data Bibit/Bareksa/Kontan/Makmur tanpa izin sumber)
+   hanya untuk **rekonsiliasi** lewat `crosscheck_risanb.py`; angkanya tidak pernah dipakai untuk skor (keputusan
+   tim WMA 2026-11-12). API Bibit yang terenkripsi dan data di balik login tidak diakses.
 6. Data mentah disimpan apa adanya di `data/raw/` agar bisa diaudit ulang.
 7. NAB historis **tidak** diambil dari API data berbayar tanpa lisensi; diisi lewat `nav/*.csv`.
    Snapshot publik Pasardana hanya untuk screening universe, AUM/unit terkini, fee maksimum,
@@ -115,6 +121,8 @@ Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
 - Sharpe 3Y = (return 3Y disetahunkan − rf rata-rata 3Y) / volatilitas 3Y.
   Sortino 3Y = (return 3Y disetahunkan − rf) / downside deviation 3Y.
 - Risk-free: **IDR = yield SPN 3 bulan (SBN tenor pendek)**, **USD = US T-bill 3 bulan**.
+  RF_IDR bulanan = yield rata-rata tertimbang dimenangkan seri SPN03 pada lelang SUN terakhir s.d. akhir bulan
+  (pengumuman resmi DJPPR); bulan tanpa lelang SPN03 memakai nilai terakhir (dicatat di status fetch_market).
 - Net flow (estimasi) per bulan = AUM_t − AUM_{t−1} × (1 + r_t); dijumlah 12 bulan, dibagi AUM_{t−12}.
 - Unit penyertaan = AUM / NAB per unit; tren = perubahan 12 bulan.
 - Track record dihitung dari tanggal efektif/peluncuran produk.

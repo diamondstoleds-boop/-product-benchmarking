@@ -504,6 +504,7 @@ def main():
     srcs.drop_duplicates(["fund_id", "field"], keep="last").to_csv(od / "sources.csv", index=False)
     gaps = [read_csv_if(raw_dir(args.period) / "raw_data_gaps.csv"),
             read_csv_if(raw_dir(args.period) / "fetch_data_gaps.csv"),
+            read_csv_if(raw_dir(args.period) / "crosscheck_gaps.csv"),
             read_csv_if(clean_dir(args.period) / "clean_data_gaps.csv"), pd.DataFrame(ledger.gaps)]
     g = pd.concat([x.assign(stage=s) for x, s in zip(gaps, ["collect", "fetch_mi_nav", "clean", "score"])
                    if x is not None and len(x)])
