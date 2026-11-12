@@ -1,0 +1,2 @@
+file,source_url,retrieved_at_utc,sha256,note
+pasardana_fundsearch_getall.json,https://pasardana.id/api/FundSearchResult/GetAll,2026-11-12,32d672c8cb592046e59a82cb6cbd11bb39ac6a00801f1481654159fe258e7027,"Daftar seluruh reksa dana + AUM per AumPublishedDate (mayoritas 2026-10-30); dipakai untuk screening universe"

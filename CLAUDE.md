@@ -15,8 +15,10 @@ lalu rating bintang dari skor total.
 ```
 config/
   scoring.yaml        # peer group, metrik, arah, bobot, aturan bintang/watchlist (sumber kebenaran)
-  funds.csv           # universe produk: OCBC + peer, beserta flag & sumber
+  funds.csv           # universe produk: OCBC + peer, beserta flag & sumber (DIHASILKAN script)
+  ocbc_candidates.csv # daftar produk distribusi OCBC (dikelola manual; status KANDIDAT/Y)
 scripts/
+  build_universe.py   # snapshot Pasardana + ocbc_candidates.csv -> config/funds.csv
   collect.py          # unduh NAB historis, AUM, fact sheet, risk-free, indeks -> data/raw/YYYY-MM/
   clean.py            # normalisasi -> data/YYYY-MM/clean/*.parquet|csv + data_gaps.csv
   score.py            # hitung metrik, percentile, quartile, skor, bintang -> data/YYYY-MM/scores.csv

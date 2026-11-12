@@ -1,0 +1,927 @@
+pasardana_id,fund_name,excluded_reason
+0,PIRC-S,"Tanpa MI (seri indeks, bukan produk)"
+0,PGBI,"Tanpa MI (seri indeks, bukan produk)"
+0,PCBI,"Tanpa MI (seri indeks, bukan produk)"
+0,PCMBI,"Tanpa MI (seri indeks, bukan produk)"
+0,PIRC,"Tanpa MI (seri indeks, bukan produk)"
+0,PIRS-S,"Tanpa MI (seri indeks, bukan produk)"
+0,PIRS,"Tanpa MI (seri indeks, bukan produk)"
+0,PIRFI-S,"Tanpa MI (seri indeks, bukan produk)"
+0,PIRFI,"Tanpa MI (seri indeks, bukan produk)"
+0,PIRPU,"Tanpa MI (seri indeks, bukan produk)"
+0,PIRPU-S,"Tanpa MI (seri indeks, bukan produk)"
+0,JII,"Tanpa MI (seri indeks, bukan produk)"
+0,IHSG,"Tanpa MI (seri indeks, bukan produk)"
+0,ISSI,"Tanpa MI (seri indeks, bukan produk)"
+0,LQ45,"Tanpa MI (seri indeks, bukan produk)"
+0,JII 70,"Tanpa MI (seri indeks, bukan produk)"
+0,IDX-30,"Tanpa MI (seri indeks, bukan produk)"
+0,IDXG30,"Tanpa MI (seri indeks, bukan produk)"
+0,BISNIS-27,"Tanpa MI (seri indeks, bukan produk)"
+0,SRI-KEHATI,"Tanpa MI (seri indeks, bukan produk)"
+13,Simpan Balanced Fund,"AUM < ambang IDR (10,455,552,557)"
+72,Danapathi Equity Growth,"AUM < ambang IDR (15,689,050,684)"
+85,Avrist Prime Bond Fund,"AUM < ambang IDR (40,813,914,689)"
+87,AXA Saham Dinamis,"AUM < ambang IDR (9,378,263,697)"
+88,AXA OBLIGASI DOLLAR,"AUM < ambang USD (1,097,190)"
+125,Bahana Primavera Plus,"AUM < ambang IDR (35,349,845,176)"
+149,Reksa Dana Bahana Pendapatan Tetap Utama 2,"AUM < ambang IDR (12,686,837,214)"
+192,Bahana Progressive Income Fund Kelas G,"AUM < ambang IDR (12,540,032,768)"
+228,Bahana Sukuk Syariah Kelas G,"AUM < ambang IDR (12,017,073,947)"
+231,Bahana Trailblazer Fund,"AUM < ambang IDR (8,206,647,954)"
+248,BATAVIA DANA OBLIGASI OPTIMAL,"AUM < ambang IDR (5,421,753,068)"
+249,BATAVIA DANA OBLIGASI PLUS,"AUM < ambang IDR (12,124,652,433)"
+250,BATAVIA DANA OBLIGASI SEJAHTERA,"AUM < ambang IDR (44,660,573,957)"
+256,Batavia Dana Saham Syariah,"AUM < ambang IDR (21,483,116,679)"
+258,BATAVIA LQ45 PLUS,"AUM < ambang IDR (11,716,315,395)"
+276,BATAVIA PROTEKSI ANDALAN 7,Terproteksi (di luar cakupan)
+286,BATAVIA PROTEKSI CEMERLANG 18,Terproteksi (di luar cakupan)
+318,BATAVIA PROTEKSI GEMILANG 9,Terproteksi (di luar cakupan)
+384,BNI AM Dana Pasar Uang Kemilau Kelas A,"AUM < ambang IDR (44,926,353,985)"
+445,BNI-AM Dana Pendapatan Tetap Syariah Dompet Dhuafa,"AUM < ambang IDR (10,504,640,348)"
+488,BNP Paribas Equitra Campuran Harmoni,"AUM < ambang IDR (29,604,224,857)"
+503,BNP Paribas Omega,"AUM < ambang IDR (22,171,350,934)"
+571,Principal Total Return Equity Fund Kelas O,"AUM < ambang IDR (13,348,339,642)"
+572,Principal Total Return Bond Fund,"AUM < ambang IDR (6,620,078,330)"
+573,Principal Indo Domestic Equity Fund,"AUM < ambang IDR (12,148,305,513)"
+606,CIPTA BOND,"AUM < ambang IDR (10,105,686,168)"
+610,Cipta Dinamika,"AUM < ambang IDR (5,801,140,465)"
+612,Cipta Prima,"AUM < ambang IDR (36,892,332,278)"
+616,Cipta Syariah Equity,"AUM < ambang IDR (8,037,344,780)"
+629,Bahana Dana Ekuitas Andalan Kelas G,"AUM < ambang IDR (12,720,354,551)"
+648,Dana Pasti,"AUM < ambang IDR (10,543,817,045)"
+650,DANA PREMIER,"AUM < ambang IDR (11,451,201,790)"
+662,Danamas Fleksi,"AUM < ambang IDR (23,640,225,554)"
+665,Danamas Rupiah,"AUM < ambang IDR (9,482,771,434)"
+670,BRI ANGGREK FLEKSIBEL,"AUM < ambang IDR (20,990,777,808)"
+682,BRI Mawar,"AUM < ambang IDR (13,989,347,160)"
+687,BRI MAWAR KOMODITAS 10,"AUM < ambang IDR (25,804,727,775)"
+705,BRI MELATI PREMIUM DOLLAR,"AUM < ambang USD (1,865,799)"
+706,BRI Multisectoral Fund Penyertaan Terbatas,Penyertaan Terbatas (di luar cakupan)
+793,RDS BRI-MI Anagata Lestari Berimbang Kelas A,"AUM < ambang IDR (24,444,395,476)"
+794,BRI SYARIAH SAHAM,"AUM < ambang IDR (11,143,910,611)"
+802,Eastspring Investments Cash Reserve Kelas A,"AUM < ambang IDR (18,516,649,832)"
+889,HPAM PREMIUM-1,"AUM < ambang IDR (26,603,363,976)"
+892,HPAM SAHAM DINAMIS,"AUM < ambang IDR (10,766,479,150)"
+901,I AM BUMN Balanced Plus Fund,"AUM < ambang IDR (14,161,677,258)"
+902,I AM EQUITY FUND,"AUM < ambang IDR (10,751,266,233)"
+933,Insight Wealth (I-Wealth),"AUM < ambang IDR (36,942,888,391)"
+953,LIF Bond Plus,"AUM < ambang IDR (11,326,041,596)"
+958,KERATON BALANCE,"AUM < ambang IDR (12,465,351,268)"
+966,KIWOOM INDONESIA OPTIMUM FUND,"AUM < ambang IDR (11,123,097,748)"
+972,LANCAR VICTORIA MERKURIUS,"AUM < ambang IDR (34,943,593,129)"
+979,LAUTANDHANA GROWTH FUND,"AUM < ambang IDR (3,040,156,577)"
+1002,LAUTANDHANA SAHAM MAHADI,"AUM < ambang IDR (1,383,410,134)"
+1004,LAUTANDHANA SAHAM SYARIAH,"AUM < ambang IDR (3,285,375,630)"
+1035,EMCO GROWTH FUND,"AUM < ambang IDR (38,486,503,434)"
+1080,Mandiri Investa Aktif Kelas A,"AUM < ambang IDR (6,429,816,864)"
+1099,MANDIRI INVESTA EQUITY ASEAN 5 PLUS,"AUM < ambang IDR (43,855,155,656)"
+1100,MANDIRI INVESTA EQUITY DYNAMO FACTOR,"AUM < ambang IDR (10,530,198,804)"
+1244,MANULIFE DANA TUMBUH BERIMBANG,"AUM < ambang IDR (9,064,329,262)"
+1249,Manulife Institutional Equity Fund Kelas I,"AUM < ambang IDR (47,588,692,241)"
+1257,MANULIFE SAHAM SMC PLUS,"AUM < ambang IDR (43,227,554,936)"
+1267,MAYBANK DANA EKUITAS,"AUM < ambang IDR (23,198,874,842)"
+1279,MEGA ASSET GREATER INFRASTRUCTURE,"AUM < ambang IDR (3,477,251,698)"
+1281,MEGA ASSET MANTAP,"AUM < ambang IDR (394,538,427)"
+1282,MEGA ASSET MANTAP PLUS,"AUM < ambang IDR (629,159,864)"
+1300,Mega Dana Obligasi Dua,"AUM < ambang IDR (328,758,279)"
+1305,Mega Dana Rido Tiga,"AUM < ambang IDR (13,172,814,687)"
+1318,Mega Dana Terproteksi VIII,Terproteksi (di luar cakupan)
+1331,MILLENIUM EQUITY GROWTH FUND,"AUM < ambang IDR (3,629,293,796)"
+1345,MNC DANA EKUITAS,"AUM < ambang IDR (13,718,174,373)"
+1358,MNC DANA TERPROTEKSI III,Terproteksi (di luar cakupan)
+1392,INAMI BUMN Campuran,"AUM < ambang IDR (4,343,572,417)"
+1399,INAMI Indah Pendapatan Tetap Nusantara,"AUM < ambang IDR (10,382,898,225)"
+1400,Inami Balanced Fund,"AUM < ambang IDR (1,961,391,438)"
+1402,Inami Equity Fund,"AUM < ambang IDR (6,956,521,079)"
+1403,INAMI Money Market Fund,"AUM < ambang IDR (8,216,966,500)"
+1417,INAMI Tracker Obligasi Nusantara,"AUM < ambang IDR (451,030,073)"
+1499,Pacific Balance Syariah,"AUM < ambang IDR (10,328,772,681)"
+1500,PACIFIC EQUITY FUND,"AUM < ambang IDR (41,827,762,241)"
+1502,PACIFIC EQUITY OPTIMUM FUND,AUM < ambang IDR (0)
+1510,PANIN DANA BERSAMA,"AUM < ambang IDR (43,645,327,922)"
+1516,PANIN DANA PRIORITAS,"AUM < ambang IDR (17,687,163,393)"
+1517,PANIN DANA SYARIAH BERIMBANG,"AUM < ambang IDR (15,923,696,208)"
+1518,PANIN DANA SYARIAH SAHAM,"AUM < ambang IDR (25,374,711,287)"
+1522,PANIN DANA US DOLLAR,"AUM < ambang USD (1,696,118)"
+1627,Pinnacle Strategic Equity Fund,"AUM < ambang IDR (33,423,352,013)"
+1630,PNM Amanah Syariah Kelas A,"AUM < ambang IDR (12,342,616,817)"
+1636,PNM Ekuitas Syariah,"AUM < ambang IDR (7,100,247,415)"
+1638,PNM PUAS,"AUM < ambang IDR (11,295,011,513)"
+1639,PNM SAHAM AGRESIF,"AUM < ambang IDR (8,990,911,121)"
+1640,PNM Syariah,"AUM < ambang IDR (5,080,943,800)"
+1658,PRATAMA DANA GEMILANG SAHAM,"AUM < ambang IDR (5,327,898,184)"
+1667,PRATAMA INVESTA MANDIRI SAHAM,"AUM < ambang IDR (8,922,685,648)"
+1669,PRATAMA SAHAM,"AUM < ambang IDR (3,357,982,350)"
+1670,PRATAMA SYARIAH,"AUM < ambang IDR (3,947,841,186)"
+1682,PREMIER ETF INDONESIA FINANCIAL,"AUM < ambang IDR (20,982,937,975)"
+1684,PREMIER ETF LQ-45,"AUM < ambang IDR (43,995,339,611)"
+1685,PREMIER ETF SMINFRA18,"AUM < ambang IDR (43,643,412,530)"
+1708,Prima,"AUM < ambang IDR (32,711,927,890)"
+1715,PROSPERA BALANCE,"AUM < ambang IDR (18,482,685,370)"
+1716,PROSPERA BIJAK,"AUM < ambang IDR (9,389,122,967)"
+1717,PROSPERA BUMN GROWTH FUND,"AUM < ambang IDR (17,984,681,674)"
+1719,PROSPERA OBLIGASI,"AUM < ambang IDR (43,554,589,333)"
+1720,PROSPERA OBLIGASI PLUS,"AUM < ambang IDR (10,081,223,624)"
+1745,EMCO MANTAP,"AUM < ambang IDR (45,085,422,812)"
+1883,RELIANCE DANA TERENCANA,"AUM < ambang IDR (9,619,261,192)"
+1885,Rencana Cerdas,"AUM < ambang IDR (44,976,201,723)"
+1910,Allianz Rupiah Liquid Fund Kelas A,"AUM < ambang IDR (34,489,023,355)"
+1916,SAM Dana Berkembang,"AUM < ambang IDR (9,944,749,538)"
+1921,SAM Sharia Equity Fund,"AUM < ambang IDR (7,382,419,095)"
+1923,SAM SUKUK SYARIAH SEJAHTERA,"AUM < ambang IDR (49,651,460,931)"
+1924,SAM SYARIAH BERIMBANG,"AUM < ambang IDR (7,177,882,689)"
+1944,SCHRODER DANA PRESTASI PRIMA,"AUM < ambang IDR (15,506,663)"
+1978,SEMESTA DANA MAXIMA,"AUM < ambang IDR (5,724,617,644)"
+1979,SEMESTA DANA SAHAM,"AUM < ambang IDR (8,958,721,222)"
+2040,SIMAS SAHAM BERTUMBUH,"AUM < ambang IDR (8,827,581,250)"
+2043,SIMAS SATU PRIMA,"AUM < ambang IDR (11,888,368,606)"
+2044,Simas Syariah Berkembang,"AUM < ambang IDR (11,547,781,374)"
+2045,SIMAS SYARIAH UNGGULAN,"AUM < ambang IDR (30,730,956,322)"
+2113,SYARIAH PREMIER ETF JII,"AUM < ambang IDR (19,772,783,626)"
+2133,TRAM PENDAPATAN TETAP USD,"AUM < ambang USD (585,672)"
+2183,Cipta GTWS Equity,"AUM < ambang IDR (29,183,680,795)"
+2207,Majoris Obligasi Utama Indonesia,"AUM < ambang IDR (29,890,129,759)"
+2208,Majoris Saham Alokasi Dinamik Indonesia,"AUM < ambang IDR (22,574,267,484)"
+2219,LAUTANDHANA SAHAM LESTARI,"AUM < ambang IDR (4,514,456,677)"
+2220,MANDIRI OBLIGASI OPTIMA,"AUM < ambang IDR (22,063,938,113)"
+2227,PRATAMA DANA ATRAKTIF SAHAM,"AUM < ambang IDR (15,411,576,715)"
+2250,HPAM PROTEKSI PRIMA,Terproteksi (di luar cakupan)
+2251,INSIGHT TERPROTEKSI 5,Terproteksi (di luar cakupan)
+2268,RELIANCE DANA SAHAM,"AUM < ambang IDR (8,424,529,726)"
+2309,HPAM GOVERNMENT BOND,"AUM < ambang IDR (15,489,875,465)"
+2316,MNC DANA SBN,"AUM < ambang IDR (6,809,672,080)"
+2340,OSO ANDALAS EQUITY FUND,"AUM < ambang IDR (1,087,704,978)"
+2401,Pacific Fixed Income,"AUM < ambang IDR (13,141,347,843)"
+2407,INSIGHT BRIGHT (I-BRIGHT),"AUM < ambang IDR (11,790,226,163)"
+2415,BNI AM Quality Long Duration Fund,"AUM < ambang IDR (9,163,272,397)"
+2422,Principal Islamic Asia Pacific Equity Syariah USD,"AUM < ambang USD (2,711,002)"
+2437,Pinnacle Dana Prima,"AUM < ambang IDR (18,518,591,231)"
+2438,PNM Dana Surat Berharga Negara II Kelas A,"AUM < ambang IDR (2,338,113,873)"
+2457,TRIMEGAH DANA LIKUID,"AUM < ambang IDR (10,810,899,971)"
+2466,Sequis Equity Indonesia Kelas A,"AUM < ambang IDR (1,238,772,079)"
+2497,PINNACLE ENHANCED LIQUID ETF,"AUM < ambang IDR (16,667,776,717)"
+2505,NARADA CAMPURAN I,"AUM < ambang IDR (24,914,155,941)"
+2507,PENYERTAAN TERBATAS BOWSPRIT PROPERTY FUND II,Penyertaan Terbatas (di luar cakupan)
+2508,PENYERTAAN TERBATAS BOWSPRIT PROPERTY FUND III,Penyertaan Terbatas (di luar cakupan)
+2511,SEQUIS BALANCE ULTIMA,"AUM < ambang IDR (16,788,845,379)"
+2532,BNI-AM PROTEKSI UMBARA,Terproteksi (di luar cakupan)
+2549,Bahana E Optima Protected Fund 124,Terproteksi (di luar cakupan)
+2559,PACIFIC EQUITY GROWTH FUND III,"AUM < ambang IDR (29,317,173,611)"
+2569,PRATAMA DANA ALPHA SAHAM,"AUM < ambang IDR (26,208,719,762)"
+2571,SIMAS SAHAM MAKSIMA,"AUM < ambang IDR (14,299,296,772)"
+2612,MANDIRI SERI 80,Terproteksi (di luar cakupan)
+2635,BRI Pendapatan Tetap Indonesia Sehat,"AUM < ambang IDR (30,632,324,756)"
+2641,REKSA DANA SIMAS PENDAPATAN TETAP PRESTASI,"AUM < ambang IDR (2,758,249,032)"
+2643,Bahana USD Global Sharia Equities,"AUM < ambang USD (1,708,740)"
+2656,REKSA DANA TERPROTEKSI SUCORINVEST PROTEKSI 20,Terproteksi (di luar cakupan)
+2672,REKSA DANA SYARIAH MAYBANK MONEY MARKET FUND 2,"AUM < ambang IDR (15,421,025,158)"
+2676,HPAM Ajaib Money Market Fund,"AUM < ambang IDR (14,388,823,861)"
+2704,Majoris Saham Syariah Indonesia,"AUM < ambang IDR (10,115,660,400)"
+2716,Cipta Andalan Ekuitas,"AUM < ambang IDR (12,153,195,350)"
+2726,PENYERTAAN TERBATAS BOWSPRIT PROPERTY FUND 5,Penyertaan Terbatas (di luar cakupan)
+2751,VICTORIA CAMPURAN DINAMIS,"AUM < ambang IDR (9,864,472,165)"
+2765,AVRIST BALANCED AMAR SYARIAH,"AUM < ambang IDR (14,912,715,609)"
+2767,AVRIST EQUITY - CROSS SECTORAL,AUM < ambang IDR (0)
+2775,Allianz Indo Asia Equity Fund Kelas A,"AUM < ambang IDR (15,976,781,352)"
+2777,REKSA DANA PENYERTAAN TERBATAS BOWSPRIT PROPERTY FUND 6,Penyertaan Terbatas (di luar cakupan)
+2785,REKSA DANA PREMIER ETF INDONESIA SOVEREIGN BONDS,"AUM < ambang IDR (32,735,117,130)"
+2791,Capital Optimal Equity,"AUM < ambang IDR (6,644,477,289)"
+2798,SYARIAH CAPITAL SHARIA EQUITY,"AUM < ambang IDR (34,987,162,261)"
+2823,Pacific Equity Growth Fund VI,"AUM < ambang IDR (29,020,806,115)"
+2944,Phillip Government Bond,"AUM < ambang IDR (9,664,187,233)"
+2945,RDPT Asia Raya Properti Syariah,Penyertaan Terbatas (di luar cakupan)
+2956,Panin Beta One,"AUM < ambang IDR (9,855,514,884)"
+3062,Reksa Dana Penyertaan Terbatas Emco Property Fund,Penyertaan Terbatas (di luar cakupan)
+3075,Avrist Ada Saham Blue Safir Kelas A,"AUM < ambang IDR (14,261,937,898)"
+3079,Pacific Equity Progresif Fund II,"AUM < ambang IDR (17,167,696,414)"
+3097,Penyertaan Terbatas Cipta Roda Prima Lancar,Penyertaan Terbatas (di luar cakupan)
+3115,Penyertaan Terbatas Cipta Intiroda Makmur,Penyertaan Terbatas (di luar cakupan)
+3138,Avrist Ada Kas Intan,"AUM < ambang IDR (25,040,284,052)"
+3149,Danakita Investasi Fleksibel,"AUM < ambang IDR (7,599,615,791)"
+3151,Pinnacle Core High Dividend ETF,"AUM < ambang IDR (746,739,834)"
+3152,DANAKITA PROTEKSI PENDAPATAN BERKALA USD,Terproteksi (di luar cakupan)
+3156,Simas Syariah Pendapatan Tetap,"AUM < ambang IDR (21,346,721,663)"
+3175,Mandiri Infrastruktur Ekuitas,Penyertaan Terbatas (di luar cakupan)
+3186,Pacific Equity Progresif Fund III,"AUM < ambang IDR (44,292,010,745)"
+3199,Simas Pendapatan Tetap Andalan,"AUM < ambang IDR (6,256,326,288)"
+3203,KB Valbury Money Market I,"AUM < ambang IDR (49,285,116,901)"
+3237,Pratama Dana Campuran,"AUM < ambang IDR (30,638,020)"
+3238,Aurora Dana Ekuitas,"AUM < ambang IDR (3,408,212,953)"
+3244,Victoria Equity Maxima,"AUM < ambang IDR (19,471,463,630)"
+3261,Trimegah Pundi Kas 7,AUM < ambang IDR (0)
+3283,Insight Prime Fixed Income Fund,"AUM < ambang IDR (18,858,172,354)"
+3287,SAM Beta Plus Equity Fund,"AUM < ambang IDR (8,286,150,160)"
+3297,MAM Balanced Fund,"AUM < ambang IDR (22,166,691,551)"
+3355,MNC Smart Equity Fund,"AUM < ambang IDR (1,342,129,600)"
+3369,LIF Theologia Fixed Income Fund,"AUM < ambang IDR (24,788,010,803)"
+3378,MNC Dana Pasar Uang,"AUM < ambang IDR (1,604,955)"
+3411,Avrist Balance Maxi Fund,"AUM < ambang IDR (17,438,427,322)"
+3445,PNM Perikanan Nusantara,Penyertaan Terbatas (di luar cakupan)
+3447,Reliance Pasar Uang,"AUM < ambang IDR (1,254,480,275)"
+3467,Nusadana Lancar,"AUM < ambang IDR (27,659,404,359)"
+3488,SAM Mutiara Nusa Campuran Kelas A,"AUM < ambang IDR (8,309,795,989)"
+3493,Victoria Obligasi Negara Syariah,"AUM < ambang IDR (32,882,174,082)"
+3533,Mandiri Pasar Uang Optima 2,"AUM < ambang IDR (601,716)"
+3553,Pinnacle Indonesia ESG ETF,"AUM < ambang IDR (767,862,837)"
+3556,Pinnacle Sharia Money Market Fund,"AUM < ambang IDR (2,760,622,219)"
+3571,Setiabudi Dana Obligasi Optimal,"AUM < ambang IDR (32,404,611,058)"
+3575,Mandiri Seri 129 (Restrukturisasi),Terproteksi (di luar cakupan)
+3597,SAM Dana Likuid Syariah,"AUM < ambang IDR (20,754,224,106)"
+3601,Simas Balance Syariah,"AUM < ambang IDR (49,518,447)"
+3604,Mandiri Investa Pasar Uang 2,"AUM < ambang IDR (4,984,943,170)"
+3606,Schroder Income Fund,"AUM < ambang IDR (35,999,559,367)"
+3619,Insight Sri Kehati Likuid I Sri Likuid,"AUM < ambang IDR (9,309,593,298)"
+3626,Batavia Smart Liquid ETF,"AUM < ambang IDR (13,325,366,074)"
+3631,Pinnacle Balanced Growth Fund,"AUM < ambang IDR (17,156,629,878)"
+3632,Bahana Core Protected Fund USD 1 Restrukturisasi,Terproteksi (di luar cakupan)
+3635,Danareksa Infrastruktur Trans Jawa,Penyertaan Terbatas (di luar cakupan)
+3646,Minna Padi Indraprastha Saham Syariah,"AUM < ambang IDR (40,129,249,329)"
+3649,BRI ETF Indonesia Top 40,"AUM < ambang IDR (25,678,859,557)"
+3661,Avrist Equity Aggressive Fund,"AUM < ambang IDR (8,827,068,244)"
+3665,Bahana Premium Protected Fund USD 3 Restrukturisasi,Terproteksi (di luar cakupan)
+3666,Simas Saham Gemilang,"AUM < ambang IDR (1,501,022)"
+3680,Majoris Capital Protected Fund Indonesia,Terproteksi (di luar cakupan)
+3682,Simas Indeks Sri-Kehati,"AUM < ambang IDR (22,950,618,188)"
+3698,Avrist Dana Obligasi Sejahtera,"AUM < ambang IDR (40,217,891,348)"
+3711,Batavia Proteksi Ultima 11,Terproteksi (di luar cakupan)
+3712,Cipta Sakura Equity,"AUM < ambang IDR (8,608,957,957)"
+3718,Mandiri Seri 147,Terproteksi (di luar cakupan)
+3730,Principal Balanced Focus II,"AUM < ambang IDR (9,920,271,736)"
+3733,Cipta Sakura Cash,"AUM < ambang IDR (5,314,070,420)"
+3737,Bahana Core Protected Fund USD 2 Restrukturisasi,Terproteksi (di luar cakupan)
+3742,SAM Dana Obligasi Prima,"AUM < ambang IDR (35,300,550,582)"
+3756,Ashmore Saham Unggulan Nusantara,"AUM < ambang IDR (22,688,197,160)"
+3766,Majoris Saham Gemilang Indonesia,"AUM < ambang IDR (18,043,721,803)"
+3779,Pacific Money Market,"AUM < ambang IDR (15,519,754,771)"
+3785,Batavia Proteksi Ultima 21,Terproteksi (di luar cakupan)
+3805,Pacific Saham Syariah III,"AUM < ambang IDR (39,103,040,342)"
+3815,ASHMORE IDX30 INDEX EQUITY FUND,"AUM < ambang IDR (11,953,607,230)"
+3817,BRI MI Proteksi 60 Restrukturisasi,Terproteksi (di luar cakupan)
+3823,Mandiri Seri 152,Terproteksi (di luar cakupan)
+3829,DINFRA Bowsprit Aoyama Commercial Fund,DIRE/DINFRA (di luar cakupan)
+3830,Jasa Capital Campuran Harmonis,"AUM < ambang IDR (15,160,976,142)"
+3835,Simas ETF IDX30,"AUM < ambang IDR (9,571,584,495)"
+3851,Mandiri Seri 158,Terproteksi (di luar cakupan)
+3860,Aurora Syariah Saham Amanah,"AUM < ambang IDR (5,048,964,983)"
+3862,Bahana Core Protected Fund Usd 3 Restrukturisasi,Terproteksi (di luar cakupan)
+3867,Mandiri Seri 151,Terproteksi (di luar cakupan)
+3878,Emco Saham Barokah Syariah,"AUM < ambang IDR (29,208,349,157)"
+3893,Capital Balanced Growth,"AUM < ambang IDR (10,587,466,264)"
+3899,Danakita Saham Prioritas,"AUM < ambang IDR (4,938,854,685)"
+3901,KB Valbury Investasi Berimbang,"AUM < ambang IDR (11,829,774,663)"
+3942,Bahana Progressive Protected Fund 178 Restrukturisasi,Terproteksi (di luar cakupan)
+3953,Cipta Saham Unggulan,"AUM < ambang IDR (32,419,751,064)"
+3954,Cipta Saham Unggulan Syariah,"AUM < ambang IDR (16,317,889,227)"
+3957,MNC Syariah Pendapatan Tetap,"AUM < ambang IDR (14,438,936,451)"
+3963,Reksa Dana Syariah Pendapatan Tetap PNM Kaffah,"AUM < ambang IDR (46,712,464,268)"
+3968,Premier ETF IDX High Dividend 20,"AUM < ambang IDR (30,471,735,569)"
+3976,Pinnacle Protected Fund II,Terproteksi (di luar cakupan)
+3980,Eastspring Syariah Money Market Khazanah Kelas A,"AUM < ambang IDR (8,778,948,976)"
+3992,Minna Padi Hastinapura Saham,"AUM < ambang IDR (257,125,238)"
+4036,Maybank Dana Proteksi 10,Terproteksi (di luar cakupan)
+4055,Batavia IDX30 ETF,"AUM < ambang IDR (13,135,095,776)"
+4056,Danapathi Fixed Income Fund,"AUM < ambang IDR (9,973,170,947)"
+4074,Avrist Bond Fund,"AUM < ambang IDR (18,616,758,650)"
+4076,Sequis Proteksi Gemilang II,Terproteksi (di luar cakupan)
+4083,Bahana Progressive Protected Fund 176 Restrukturisasi,Terproteksi (di luar cakupan)
+4116,PNM Falah,"AUM < ambang IDR (10,834,009,540)"
+4126,Lautandhana Sharia Income Fund,"AUM < ambang IDR (6,596,154,890)"
+4127,Mandiri Pasar Uang Syariah Ekstra,"AUM < ambang IDR (10,473,615,159)"
+4130,Dinfra Bowsprit Integrated Infrastructure 1,DIRE/DINFRA (di luar cakupan)
+4131,Dinfra Bowsprit Integrated Infrastructure 2,DIRE/DINFRA (di luar cakupan)
+4132,Dinfra Bowsprit Integrated Infrastructure 3,DIRE/DINFRA (di luar cakupan)
+4154,DANA INVESTASI REAL ESTAT CIPTADANA PROPERTI INDUSTRI INDONESIA,DIRE/DINFRA (di luar cakupan)
+4155,DANA INVESTASI REAL ESTAT CIPTADANA PROPERTI PERHOTELAN PADJAJARAN,DIRE/DINFRA (di luar cakupan)
+4156,Narada Saham Berkah Syariah,"AUM < ambang IDR (11,267,327,209)"
+4158,Panin ETF IDX30 Dinamis,"AUM < ambang IDR (13,456,915,660)"
+4189,BNI-AM Likuid Prioritas IV,"AUM < ambang IDR (144,101)"
+4190,Mega Asset Terproteksi 13,Terproteksi (di luar cakupan)
+4210,Majoris Pefindo I Grade ETF Indonesia,"AUM < ambang IDR (10,240,646,824)"
+4216,Maybank Dana Proteksi 16,Terproteksi (di luar cakupan)
+4224,BNI-AM Proteksi Cendana Restrukturisasi,Terproteksi (di luar cakupan)
+4230,Semesta Dana Kas,"AUM < ambang IDR (49,834,683,817)"
+4246,DANAREKSA BUMN FUND 2019 PROPERTI 6,Penyertaan Terbatas (di luar cakupan)
+4258,BNP Paribas Sukuk Negara Kelas IK1,"AUM < ambang IDR (9,164,922,285)"
+4265,Lautandhana Pasar Uang,"AUM < ambang IDR (5,834,790,341)"
+4268,Insight Terproteksi 39,Terproteksi (di luar cakupan)
+4269,Maybank CPF XII,Terproteksi (di luar cakupan)
+4280,PNM Falah 2,"AUM < ambang IDR (21,106,742,116)"
+4284,Batavia Saham ESG Impact,"AUM < ambang IDR (10,660,150,355)"
+4285,PNM Indah Karya,Penyertaan Terbatas (di luar cakupan)
+4286,Batavia Infrastruktur 3,Penyertaan Terbatas (di luar cakupan)
+4297,Simas ETF JII,"AUM < ambang IDR (7,300,595,612)"
+4322,BNI-AM Proteksi Agathis,Terproteksi (di luar cakupan)
+4324,Insight Terproteksi 49,Terproteksi (di luar cakupan)
+4325,Emco Pesona,"AUM < ambang IDR (8,880,812,192)"
+4326,BNI-AM Dana Prioritas,"AUM < ambang IDR (100,272)"
+4343,BNI-AM Proteksi Redwood Restrukturisasi,Terproteksi (di luar cakupan)
+4349,Bahana Progressive Protected Fund 188,Terproteksi (di luar cakupan)
+4350,BNI-AM Proteksi Ebony Restrukturisasi,Terproteksi (di luar cakupan)
+4358,Trimegah Terproteksi Futura XVI Restrukturisasi,Terproteksi (di luar cakupan)
+4363,BRI Proteksi Sosial 1,Terproteksi (di luar cakupan)
+4364,Manulife Saham Syariah Global Dividen Dolar As Kelas A1,"AUM < ambang USD (307,184)"
+4365,Manulife Saham Syariah Global Dividen Dolar As Kelas A2,"AUM < ambang USD (35,535)"
+4369,KISI IDX Value30 ETF,"AUM < ambang IDR (8,332,538,516)"
+4370,Bahana Centrum Protected Fund 194,Terproteksi (di luar cakupan)
+4372,BRI Proteksi 63 Restrukturisasi,Terproteksi (di luar cakupan)
+4374,Batavia Proteksi Maxima 16,Terproteksi (di luar cakupan)
+4378,Eastspring Syariah Money Market Khazanah Kelas B,"AUM < ambang IDR (45,639,023,941)"
+4383,Insight Terproteksi 50,Terproteksi (di luar cakupan)
+4385,Simas Pasar Uang Indonesia,"AUM < ambang IDR (10,518,287,824)"
+4386,Trimegah Terproteksi Prima XXIII Restrukturisasi,Terproteksi (di luar cakupan)
+4387,Cipta ETF Index LQ45,"AUM < ambang IDR (7,565,002,039)"
+4390,BRI G20 Sharia Equity Fund Dollar,"AUM < ambang USD (823,037)"
+4391,Victoria Dana Lancar,"AUM < ambang IDR (1,452,136)"
+4398,Allianz Capital Protected Fund 50,Terproteksi (di luar cakupan)
+4400,Foster Fixed Income,"AUM < ambang IDR (10,168,594,357)"
+4414,KIM Equity Fund,"AUM < ambang IDR (16,415,301,094)"
+4415,KIM Fixed Income Fund,"AUM < ambang IDR (17,391,498,909)"
+4424,Jasa Capital Pasar Uang Nusantara,"AUM < ambang IDR (13,170,414,254)"
+4425,Setiabudi Dana Proteksi 3,Terproteksi (di luar cakupan)
+4431,Bahana Progressive Protected Fund 196,Terproteksi (di luar cakupan)
+4434,Jasa Capital Pendapatan Terproteksi 1 (Restrukturisasi),Terproteksi (di luar cakupan)
+4447,Mandiri Pasar Uang Optima 3,"AUM < ambang IDR (13,021,555,228)"
+4456,SAM Penyertaan Terbatas Jalan Tol,Penyertaan Terbatas (di luar cakupan)
+4458,Majoris Syariah Dana Lestari Universitas Syiah Kuala Indonesia,"AUM < ambang IDR (16,610,496,683)"
+4461,Bahana Progressive Protected Fund 199 Restrukturisasi,Terproteksi (di luar cakupan)
+4503,Avrist Equity Growth Fund,"AUM < ambang IDR (3,229,815,134)"
+4504,Premier ETF MSCI Indonesia Large Cap,"AUM < ambang IDR (27,061,227,768)"
+4524,Allianz Capital Protected Fund 53,Terproteksi (di luar cakupan)
+4526,Cipta Industri Indonesia,Penyertaan Terbatas (di luar cakupan)
+4551,BRI Proteksi 68,Terproteksi (di luar cakupan)
+4557,Avrist Ada Liquid Syariah,"AUM < ambang IDR (37,118,556,775)"
+4560,BNI-AM Proteksi Magnolia,Terproteksi (di luar cakupan)
+4562,Bahana Primavera 99 Kelas G,"AUM < ambang IDR (39,030,976,798)"
+4569,REKSA DANA TERPROTEKSI AVRIST PROTEKSI SPIRIT 13,Terproteksi (di luar cakupan)
+4570,Batavia Providentia Balanced Fund,"AUM < ambang IDR (19,954,011,536)"
+4581,SAM ETF Sri Kehati,"AUM < ambang IDR (9,602,988,795)"
+4589,Insight ETF FTSE Indonesia Low Volatility Factor Index,"AUM < ambang IDR (1,792,163,437)"
+4593,BNI-AM Proteksi Jasmine,Terproteksi (di luar cakupan)
+4598,PNM Dana Optima Kelas A,"AUM < ambang IDR (14,149,409,511)"
+4600,Premier ETF Index IDX30,"AUM < ambang IDR (9,652,600,672)"
+4605,Trimegah Dana Kas 1,"AUM < ambang IDR (42,795,019,655)"
+4615,Batavia Proteksi Maxima 25,Terproteksi (di luar cakupan)
+4655,BNI-AM Proteksi Flamboyan,Terproteksi (di luar cakupan)
+4656,Bahana Progressive Protected Fund 200,Terproteksi (di luar cakupan)
+4662,SAM Global Sharia ESG Equity Dollar,"AUM < ambang USD (1,205,533)"
+4663,Sucorinvest USD Balanced Fund,"AUM < ambang USD (1,958,328)"
+4681,Allianz Capital Protected Fund 55,Terproteksi (di luar cakupan)
+4692,Semesta Dana Obligasi I,"AUM < ambang IDR (39,620,683,029)"
+4708,BNI-AM Proteksi Squamosa,Terproteksi (di luar cakupan)
+4718,PNM Dana Maxima,"AUM < ambang IDR (6,762,264,902)"
+4732,Bahana Centrum Protected Fund 207 (Restrukturisasi),Terproteksi (di luar cakupan)
+4737,Bahana Protected Fund 208,Terproteksi (di luar cakupan)
+4740,PNM Surat Berharga Syariah Negara,"AUM < ambang IDR (42,479,064,403)"
+4743,Principal Cash Fund Syariah 2,"AUM < ambang IDR (13,331,836,490)"
+4750,STAR Money Market II Kelas Utama,"AUM < ambang IDR (35,891,272,174)"
+4755,Phillip Money Market Fund Syariah Bermanfaat,"AUM < ambang IDR (38,477,412,796)"
+4756,Wanteg Diversity Fund,"AUM < ambang IDR (9,170,329,857)"
+4758,Trimegah FTSE Indonesia Low Volatility Factor Index Kelas A,"AUM < ambang IDR (21,988,792,233)"
+4761,BNI AM Amanah II,Terproteksi (di luar cakupan)
+4762,Trimegah Terproteksi Prima 25 (Restrukturisasi),Terproteksi (di luar cakupan)
+4763,Bahana Protected Fund 211,Terproteksi (di luar cakupan)
+4766,BNI-AM Proteksi Alstonia,Terproteksi (di luar cakupan)
+4768,Premier ETF FTSE Indonesia ESG,"AUM < ambang IDR (25,097,954,125)"
+4770,Danakita Obligasi Negara,"AUM < ambang IDR (25,511,161,609)"
+4779,UOBAM Dana Membangun Negeri Kelas G,"AUM < ambang IDR (2,890,940,777)"
+4793,STAR Sharia Money Market,"AUM < ambang IDR (15,241,543,851)"
+4796,Batavia Infrastruktur 2,Penyertaan Terbatas (di luar cakupan)
+4800,BMI Indo Saham Andalan,"AUM < ambang IDR (34,012,326,056)"
+4801,BMI Indo Obligasi Mantap,"AUM < ambang IDR (23,896,474,402)"
+4802,BMI Indo Pasar Uang,"AUM < ambang IDR (38,347,895,255)"
+4806,SAM Dana Kas Syariah,"AUM < ambang IDR (26,725,653)"
+4811,STAR Global Sharia Equity USD,"AUM < ambang USD (957,793)"
+4813,Manulife Dana Kas II Kelas I1,"AUM < ambang IDR (10,346,696,109)"
+4815,Bahana Salama Syariah (Restrukturisasi),Terproteksi (di luar cakupan)
+4832,Allianz Capital Protected Fund 57,Terproteksi (di luar cakupan)
+4839,BNI-AM Proteksi Cinnamon,Terproteksi (di luar cakupan)
+4840,Bahana Progressive Protected Fund 220,Terproteksi (di luar cakupan)
+4843,Bahana US Opportunity Sharia Equity USD,"AUM < ambang USD (1,303,407)"
+4855,Manulife Saham Syariah Global Dividen Dolar AS Kelas A5,"AUM < ambang USD (1,056,937)"
+4863,Syailendra Sharia Money Market Fund 2,"AUM < ambang IDR (1,041,002)"
+4865,STAR Protected XI,Terproteksi (di luar cakupan)
+4869,Bahana Mes Syariah Fund Kelas O,"AUM < ambang IDR (1,105,414,550)"
+4872,Syailendra Capital Protected Fund 45,Terproteksi (di luar cakupan)
+4873,Ashmore Dana Obligasi Providentia Nusantara,"AUM < ambang IDR (23,730,194,373)"
+4882,Bahana Centrum Protected Fund 221,Terproteksi (di luar cakupan)
+4894,Capital Optimal Cash,"AUM < ambang IDR (10,522,766,664)"
+4898,Ashmore Digital Equity Sustainable Fund,"AUM < ambang IDR (18,083,220,586)"
+4899,Sucorinvest Sustainability Equity Fund,"AUM < ambang IDR (24,590,977,165)"
+4900,BNI-AM Proteksi Sunflower,Terproteksi (di luar cakupan)
+4912,Setiabudi Dana Pasar Uang Likuid,"AUM < ambang IDR (10,832,729,698)"
+4915,Principal Total Return Equity Fund Kelas E,"AUM < ambang IDR (1,131,092,784)"
+4919,Setiabudi Dana Proteksi 6,Terproteksi (di luar cakupan)
+4922,Batavia Dana Kas Syariah Kelas A,"AUM < ambang IDR (1,925,833,154)"
+4924,Bahana Centrum Protected Fund 222,Terproteksi (di luar cakupan)
+4928,Anargya Supergrowth,"AUM < ambang IDR (5,862,494,953)"
+4933,Alpha Dana Ekuitas,AUM < ambang IDR (0)
+4934,BNI-AM Indeks IDX Growth30 Kelas I1,"AUM < ambang IDR (33,684,886,985)"
+4943,BNI-AM Proteksi Magnifera,Terproteksi (di luar cakupan)
+4947,Batavia Disruptive Equity,"AUM < ambang IDR (5,976,057,521)"
+4948,BNI-AM Indeks IDX Growth30 Kelas R1,"AUM < ambang IDR (1,858,176,901)"
+4949,Purwanto Campuran Dinamis,"AUM < ambang IDR (13,520,470,200)"
+4953,BNI-AM Proteksi Asoka,Terproteksi (di luar cakupan)
+4954,Syailendra Capital Protected Fund 47,Terproteksi (di luar cakupan)
+4955,Trimegah Terproteksi 23,Terproteksi (di luar cakupan)
+4965,Bahana Indeks IDX30 Kelas G,"AUM < ambang IDR (35,557,613,885)"
+4966,RD Syariah Anargya Pasar Uang Supernova,"AUM < ambang IDR (1,188,711,109)"
+4967,Setiabudi Dana Kombinasi Optima,"AUM < ambang IDR (8,835,532,636)"
+4971,Premier Obligasi II,"AUM < ambang IDR (29,458,570,833)"
+4972,Purwanto Likuid Plus,"AUM < ambang IDR (19,837,759,088)"
+4973,Syailendra Capital Protected Fund 46,Terproteksi (di luar cakupan)
+4977,Manulife Dana Kas II Kelas D1,"AUM < ambang IDR (2,676,299,270)"
+4985,UOBAM Sustainable Equity Indonesia D,"AUM < ambang IDR (45,097,649,453)"
+4986,BNI-AM Short Duration Bonds Index Kelas I1,"AUM < ambang IDR (28,596,898,412)"
+4989,Bahana Mes Syariah Fund Kelas A,"AUM < ambang IDR (555,391,874)"
+4990,Manulife Obligasi Negara Indonesia II Kelas D1,"AUM < ambang IDR (1,590,818,310)"
+4991,BNI-AM Proteksi Peterseli (Restrukturisasi),Terproteksi (di luar cakupan)
+4994,Simas Kas Syariah,"AUM < ambang IDR (10,872,436,949)"
+4999,Manulife USD Proteksi Brilian,Terproteksi (di luar cakupan)
+5002,Syailendra Capital Protected Fund 52,Terproteksi (di luar cakupan)
+5008,Anargya Superfund Equity Growth,"AUM < ambang IDR (15,658,840,335)"
+5009,BNI-AM Proteksi Rasamala,Terproteksi (di luar cakupan)
+5018,Panin 26,Terproteksi (di luar cakupan)
+5020,SAM Dana Saham Nusantara Kelas A,"AUM < ambang IDR (5,351,822,651)"
+5021,Allianz Capital Protected Fund 60,Terproteksi (di luar cakupan)
+5023,SYAILENDRA AJAIB MONEY MARKET FUND,"AUM < ambang IDR (10,278,377,056)"
+5024,Capital ETF IDX ESG Leaders,"AUM < ambang IDR (8,212,780,466)"
+5026,Mandiri Indeks FTSE Indonesia ESG Kelas A,"AUM < ambang IDR (41,476,746,128)"
+5028,BNI-AM Proteksi Sakura,Terproteksi (di luar cakupan)
+5029,BRI Proteksi 81,Terproteksi (di luar cakupan)
+5030,Trimegah Terproteksi 26,Terproteksi (di luar cakupan)
+5031,Bahana Mes Syariah Fund Kelas T,"AUM < ambang IDR (10,075,529,074)"
+5034,Syailendra Capital Protected Fund 53,Terproteksi (di luar cakupan)
+5035,Manulife Proteksi Dana Utama III,Terproteksi (di luar cakupan)
+5041,BNP Paribas Brilian Proteksi Rupiah,Terproteksi (di luar cakupan)
+5042,BNI-AM Proteksi Orchid,Terproteksi (di luar cakupan)
+5046,Trimegah Terproteksi 24,Terproteksi (di luar cakupan)
+5050,BRI MSCI Indonesia ESG Screened Kelas B,"AUM < ambang IDR (25,387,799,646)"
+5051,Bahana Global Healthcare Sharia USD Equity Fund,"AUM < ambang USD (2,310,011)"
+5054,Mandiri Asia Sharia Equity Dollar Kelas B,"AUM < ambang USD (397,205)"
+5055,PNM Terproteksi Investa 41,Terproteksi (di luar cakupan)
+5059,Mandiri Indeks FTSE Indonesia ESG Kelas B,"AUM < ambang IDR (13,322,275,210)"
+5066,KIM Liquid Money Market Fund,"AUM < ambang IDR (1,007,044)"
+5080,Victoria Fixed Income,"AUM < ambang IDR (30,124,564,883)"
+5091,SAM Dana Saham Nusantara Kelas S,"AUM < ambang IDR (19,571,211,169)"
+5093,KIM Balanced Fund,"AUM < ambang IDR (19,840,339,441)"
+5101,BNI-AM Proteksi Carnation,Terproteksi (di luar cakupan)
+5104,Batavia Proteksi Maxima 37,Terproteksi (di luar cakupan)
+5105,Manulife Indonesia Money Market Fund Kelas D1,"AUM < ambang IDR (4,487,029,842)"
+5107,BNI-AM Proteksi Bohemian,Terproteksi (di luar cakupan)
+5111,BNI-AM Proteksi Alamanda,Terproteksi (di luar cakupan)
+5112,BNI-AM Proteksi Moringa,Terproteksi (di luar cakupan)
+5115,Simpan Cash Fund,"AUM < ambang IDR (28,959,327,937)"
+5116,Alpha Pasar Uang,"AUM < ambang IDR (8,726,694,743)"
+5117,Manulife Institutional Equity Fund Kelas A1,"AUM < ambang IDR (4,176,753,712)"
+5119,Semesta Dana Lancar,"AUM < ambang IDR (1,609,556)"
+5123,Syailendra Capital Protected Fund 51,Terproteksi (di luar cakupan)
+5129,Sucorinvest IDX30,"AUM < ambang IDR (26,987,413,285)"
+5132,BRI Proteksi 84,Terproteksi (di luar cakupan)
+5135,Allianz Capital Protected Fund 61,Terproteksi (di luar cakupan)
+5139,PNM Adhi Guna Putera,Penyertaan Terbatas (di luar cakupan)
+5140,Bahana Mes Syariah Fund Kelas I,"AUM < ambang IDR (5,403,830,787)"
+5143,Simas Kas Prima,"AUM < ambang IDR (12,950,119,554)"
+5145,Bahana USD Nadhira Sukuk Kelas G,"AUM < ambang USD (2,010,860)"
+5146,Trimegah Terproteksi 28,Terproteksi (di luar cakupan)
+5148,Batavia Proteksi Maxima 50,Terproteksi (di luar cakupan)
+5149,Eastspring Syariah Berkah Proteksi 1,Terproteksi (di luar cakupan)
+5150,Trimegah Terproteksi Dana Berkala 11,Terproteksi (di luar cakupan)
+5154,Ashmore Dana Terproteksi Nusantara III,Terproteksi (di luar cakupan)
+5155,BNI-AM Proteksi Amarilis,Terproteksi (di luar cakupan)
+5156,BRI Proteksi 85,Terproteksi (di luar cakupan)
+5157,KB Valbury Stable Growth Fund,"AUM < ambang IDR (21,260,314,750)"
+5160,Syailendra Capital Protected Fund 50,Terproteksi (di luar cakupan)
+5162,Manulife Proteksi Dana Utama V,Terproteksi (di luar cakupan)
+5164,Bahana Centrum Protected Fund 233,Terproteksi (di luar cakupan)
+5165,PNM Terproteksi Investa 44,Terproteksi (di luar cakupan)
+5167,Syailendra Capital Protected Fund 54,Terproteksi (di luar cakupan)
+5168,Mandiri ETF LQ45,"AUM < ambang IDR (7,711,064,696)"
+5169,Anargya Supergama,"AUM < ambang IDR (30,135,548)"
+5170,BNP Paribas Indonesia ESG Equity Kelas RK1,"AUM < ambang IDR (1,050,443,360)"
+5171,STAR Obligasi Negara Prima,"AUM < ambang IDR (32,588,386,275)"
+5173,BNP Paribas Prima II Kelas DR1,"AUM < ambang IDR (4,398,283)"
+5174,Bahana Himaya Syariah 2,Terproteksi (di luar cakupan)
+5180,BNP Paribas Indonesia ESG Equity Kelas IK1,"AUM < ambang IDR (10,293,187,860)"
+5186,KB Valbury Prime Dynamic Equity,"AUM < ambang IDR (16,217,056,961)"
+5187,Principal Islamic Asean Equity Syariah USD,"AUM < ambang USD (2,140,941)"
+5190,BRI Proteksi 88,Terproteksi (di luar cakupan)
+5191,Sucorinvest Sharia Sustainability Equity Fund,"AUM < ambang IDR (36,742,940,582)"
+5195,Terproteksi Mandiri Investa 2,Terproteksi (di luar cakupan)
+5198,Bahana Centrum Protected Fund 232,Terproteksi (di luar cakupan)
+5201,Mandiri Investa Atraktif Kelas B,"AUM < ambang IDR (5,834,398,412)"
+5203,Mandiri Investa Cerdas Bangsa Kelas B,"AUM < ambang IDR (17,408,184,732)"
+5204,BNP Paribas Sukuk Negara Kelas DR 1,"AUM < ambang IDR (2,094,064,265)"
+5205,Batavia Proteksi Maxima 51,Terproteksi (di luar cakupan)
+5208,Trimegah Pendapatan Tetap Hijau Inklusif,"AUM < ambang IDR (17,401,254,836)"
+5209,BRI Proteksi 86,Terproteksi (di luar cakupan)
+5211,Manulife Dana Ekuitas Utama Kelas A1,"AUM < ambang IDR (249,980,386)"
+5212,Manulife Dana Saham Utama Kelas A1,"AUM < ambang IDR (5,475,937)"
+5215,Trimegah Terproteksi Syariah,Terproteksi (di luar cakupan)
+5220,Victoria Pasar Uang Orion,"AUM < ambang IDR (847,149)"
+5221,PNM Indeks Infobank15,"AUM < ambang IDR (10,340,494,220)"
+5228,BNP Paribas IDX30 Kelas RK1,"AUM < ambang IDR (9,260,695)"
+5230,Batavia Infrastruktur 6,Penyertaan Terbatas (di luar cakupan)
+5232,STAR Money Market Kelas Dana,"AUM < ambang IDR (8,042,493,175)"
+5240,Manulife Dana Campuran Utama Kelas A1,"AUM < ambang IDR (18,572,553)"
+5241,Bahana Quantum Protected Fund 230,Terproteksi (di luar cakupan)
+5242,Manulife Proteksi Dana Utama VI,Terproteksi (di luar cakupan)
+5246,Bahana Centrum Protected Fund 227,Terproteksi (di luar cakupan)
+5248,Star Infobank 15 Kelas Utama,"AUM < ambang IDR (34,867,094,380)"
+5254,Trimegah Dana Tetap Syariah 2,"AUM < ambang IDR (20,691,292,872)"
+5256,STAR Money Market Kelas Dana Plus,"AUM < ambang IDR (40,965,653,301)"
+5259,Premier Campuran Dinamis Kelas B,"AUM < ambang IDR (49,781,619)"
+5260,Batavia Obligasi Berkembang,"AUM < ambang IDR (4,899,793,956)"
+5263,Sam Obligasi Optima Kelas S,"AUM < ambang IDR (28,601,119,591)"
+5267,Net Dana Prima,"AUM < ambang IDR (12,127,778,008)"
+5270,Sam Obligasi Optima Kelas A,"AUM < ambang IDR (15,925,266,288)"
+5283,BNI AM Proteksi Kamelia,Terproteksi (di luar cakupan)
+5284,BRI Proteksi 90,Terproteksi (di luar cakupan)
+5286,RDPT Gemilang Ekuitas Digital,Penyertaan Terbatas (di luar cakupan)
+5292,Eastspring Bakti Proteksi 1,Terproteksi (di luar cakupan)
+5293,RDT Mandiri Investa 3,Terproteksi (di luar cakupan)
+5295,Cipta Proteksi XXVI,Terproteksi (di luar cakupan)
+5297,Manulife Dana Tetap Stabil Kelas M1,"AUM < ambang IDR (9,994,062,253)"
+5298,BNI AM Proteksi Marigold,Terproteksi (di luar cakupan)
+5305,Bahana Sinergi Pasar Uang Kelas I,"AUM < ambang IDR (11,588,742,909)"
+5307,Trimegah Terproteksi Dana Berkala 12,Terproteksi (di luar cakupan)
+5308,Manulife Saham Syariah ESG Transisi Global Dolar AS Kelas A1,"AUM < ambang USD (2,525,626)"
+5309,BRI Proteksi 93,Terproteksi (di luar cakupan)
+5310,Insight Terproteksi Syariah VIII,Terproteksi (di luar cakupan)
+5332,REKSA DANA PENYERTAAN TERBATAS BRI MANUFAKTUR 1,Penyertaan Terbatas (di luar cakupan)
+5333,Indeks Kisi IDX30 ETF,"AUM < ambang IDR (8,195,057,594)"
+5335,Ashmore Dana Terproteksi Nusantara IV,Terproteksi (di luar cakupan)
+5337,Schroder IDR Income Plan VII,Terproteksi (di luar cakupan)
+5339,Allianz Capital Protected Fund 62,Terproteksi (di luar cakupan)
+5340,BNP Paribas Lumina Proteksi Rupiah,Terproteksi (di luar cakupan)
+5341,Premier Proteksi XII,Terproteksi (di luar cakupan)
+5343,Avrist Protected Fund 4,Terproteksi (di luar cakupan)
+5346,PNM Dana Surat Berharga Negara II Kelas D,"AUM < ambang IDR (26,274,009,353)"
+5347,Trimegah Terproteksi Lestari 29,Terproteksi (di luar cakupan)
+5348,Bahana Money Market Endowment Fund,"AUM < ambang IDR (47,801,760,595)"
+5349,Syailendra MSCI Indonesia ESG Universal Index Kelas A,"AUM < ambang IDR (12,149,711,019)"
+5351,Manulife Syariah Proteksi Utama I,Terproteksi (di luar cakupan)
+5352,Terproteksi Panin 35,Terproteksi (di luar cakupan)
+5353,Sam Dana Obligasi Terproteksi 10,Terproteksi (di luar cakupan)
+5357,PNM Amanah Syariah Kelas D,"AUM < ambang IDR (14,476,108,866)"
+5359,Bahana USD Fixed Income Kelas I,"AUM < ambang USD (1,638,088)"
+5360,Batavia Proteksi Maxima 53,Terproteksi (di luar cakupan)
+5361,Manulife Saham Syariah ESG Transisi Global Dolar AS Kelas A2,"AUM < ambang USD (2,697,322)"
+5366,Pinnacle Winner Balanced Fund,"AUM < ambang IDR (18,947,979,609)"
+5369,BRI Proteksi 94,Terproteksi (di luar cakupan)
+5370,Sucorinvest Global Equity Sharia USD,"AUM < ambang USD (2,442,937)"
+5373,Prospera Bebas Finansial,"AUM < ambang IDR (15,521,631,762)"
+5374,HPAM Balanced Fund Kelas C,AUM < ambang IDR (0)
+5378,BNI AM IDX Pefindo Prime Bank Kelas I2,"AUM < ambang IDR (28,690,878,973)"
+5379,BRI Proteksi 95,Terproteksi (di luar cakupan)
+5380,Terproteksi Panin 36,Terproteksi (di luar cakupan)
+5381,BRI Proteksi 96,Terproteksi (di luar cakupan)
+5382,Batavia Proteksi Syariah Maxima 2,Terproteksi (di luar cakupan)
+5383,Eastspring Syariah Berkah Proteksi 2,Terproteksi (di luar cakupan)
+5384,BNI AM Pefindo I Grade Kelas I2,"AUM < ambang IDR (12,103,817,305)"
+5386,Sea Dana Pasar Uang,"AUM < ambang IDR (15,000,971,097)"
+5387,Avrist Protected Fund 3,Terproteksi (di luar cakupan)
+5391,BNI AM Pefindo I Grade Kelas R1,"AUM < ambang IDR (1,913,390,532)"
+5393,BNP Paribas Sukuk Negara Kelas RK1,"AUM < ambang IDR (5,125,626,570)"
+5394,Manulife Dana Tetap Stabil Kelas M5,"AUM < ambang IDR (3,124,149,281)"
+5396,Setiabudi USD Bond Fund,"AUM < ambang USD (1,224,063)"
+5397,BNI AM Proteksi Geranium,Terproteksi (di luar cakupan)
+5400,Avrist Ada Saham Blue Safir Kelas D,"AUM < ambang IDR (1,095,797,498)"
+5401,Sequis Equity IDX30,"AUM < ambang IDR (8,705,614,403)"
+5402,BRI MI Proteksi 97,Terproteksi (di luar cakupan)
+5404,Trimegah Terproteksi Syariah 2,Terproteksi (di luar cakupan)
+5406,Mega Asset Terproteksi 26,Terproteksi (di luar cakupan)
+5407,Trimegah Terproteksi 29,Terproteksi (di luar cakupan)
+5408,Purwanto Dana Stabil Plus,"AUM < ambang IDR (11,302,581,244)"
+5412,Trimegah Terproteksi Syariah 3,Terproteksi (di luar cakupan)
+5415,Simpan Bond Fund Kelas A,"AUM < ambang IDR (10,929,651,276)"
+5417,Syailendra Capital Protected Fund 58,Terproteksi (di luar cakupan)
+5427,BNI AM Proteksi Azalea,Terproteksi (di luar cakupan)
+5428,Simpan Sustainable Equity Fund,"AUM < ambang IDR (36,187,713,379)"
+5429,Mandiri Investa Dana Utama Kelas D,"AUM < ambang IDR (745,784,593)"
+5430,Grow Saham Indonesia Plus Kelas O,"AUM < ambang IDR (27,163,944,516)"
+5432,Allianz Capital Protected Fund 63,Terproteksi (di luar cakupan)
+5434,Mega Asset Terproteksi 28,Terproteksi (di luar cakupan)
+5435,Sucorinvest Syariah Proteksi 1,Terproteksi (di luar cakupan)
+5436,Syailendra Capital Protected Fund 59,Terproteksi (di luar cakupan)
+5437,Trimegah Terproteksi Lestari 30,Terproteksi (di luar cakupan)
+5438,Syailendra Equity Platinum Fund Kelas B,"AUM < ambang IDR (365,820,270)"
+5439,Trimegah Balanced Absolute Strategy Kelas B,AUM < ambang IDR (0)
+5440,BNI-AM Dana Pendapatan Tetap Manggala Kelas I1,"AUM < ambang IDR (49,696,108,954)"
+5441,Batavia Proteksi Maxima 56,Terproteksi (di luar cakupan)
+5443,Avrist Protected Fund 5,Terproteksi (di luar cakupan)
+5444,Cipta Proteksi XXVII,Terproteksi (di luar cakupan)
+5445,Mandiri Investa Pasar Uang Kelas B,"AUM < ambang IDR (14,722,991,753)"
+5446,Mandiri ETF Sri-kehati,"AUM < ambang IDR (44,638,190,960)"
+5449,Allianz Capital Protected Fund 64,Terproteksi (di luar cakupan)
+5450,Trimegah Bakti Ganesha Abadi Kelas A,"AUM < ambang IDR (10,652,546,912)"
+5451,Trimegah Bakti Ganesha Abadi Kelas B,"AUM < ambang IDR (3,768,745,355)"
+5454,Panin 37,Terproteksi (di luar cakupan)
+5455,Bahana Dana Likuid Kelas I,"AUM < ambang IDR (22,269,317,214)"
+5456,Star Value High Conviction Equity Fund Kelas Utama,"AUM < ambang IDR (22,828,545,346)"
+5457,Avrist Protected Fund 6,Terproteksi (di luar cakupan)
+5461,HPAM Proteksi Prima Syariah III,Terproteksi (di luar cakupan)
+5463,Manulife Proteksi Dana Utama VII,Terproteksi (di luar cakupan)
+5464,Mega Asset Terproteksi 27,Terproteksi (di luar cakupan)
+5465,Star Infobank 15 Kelas Profesional,"AUM < ambang IDR (48,115,673,483)"
+5471,Avrist Sukuk Berkah 7,Terproteksi (di luar cakupan)
+5473,BRI MI Proteksi 98,Terproteksi (di luar cakupan)
+5474,Allianz Capital Protected Fund 65,Terproteksi (di luar cakupan)
+5475,RDT Panin 38,Terproteksi (di luar cakupan)
+5476,Syailendra Balanced Sinai Optima Fund Kelas A,"AUM < ambang IDR (32,676,907,142)"
+5477,Syailendra Dana Kas Optima,"AUM < ambang IDR (1,010,004)"
+5478,BRI MI Proteksi 101,Terproteksi (di luar cakupan)
+5479,Batavia Proteksi Maxima USD 1,Terproteksi (di luar cakupan)
+5482,Batavia Proteksi Maxima 57,Terproteksi (di luar cakupan)
+5483,PNM Terproteksi Investa 48,Terproteksi (di luar cakupan)
+5484,Penyertaan Terbatas Bahana Infrastructure Fund II,Penyertaan Terbatas (di luar cakupan)
+5485,Simpan Cash Syariah Fund Kelas A,"AUM < ambang IDR (3,575,639,758)"
+5489,Grow Obligasi Optima Dinamis Kelas Q,"AUM < ambang IDR (2,371,255,148)"
+5491,Cipta Proteksi XXVIII,Terproteksi (di luar cakupan)
+5492,Semesta Proteksi 2,Terproteksi (di luar cakupan)
+5493,Premier Proteksi XVI,Terproteksi (di luar cakupan)
+5496,PNM Pembiayaan Mikro BUMN Seri XIII,Penyertaan Terbatas (di luar cakupan)
+5497,BNI AM Sri Kehati Kelas I2,"AUM < ambang IDR (18,918,222,808)"
+5498,Prospera Proteksi VIII,Terproteksi (di luar cakupan)
+5499,Sucorinvest Proteksi 48,Terproteksi (di luar cakupan)
+5500,Sucorinvest Aggressive Balanced AI Fund,"AUM < ambang IDR (8,516,401,206)"
+5501,Syailendra Capital Protected Fund Syariah 4,Terproteksi (di luar cakupan)
+5503,Panin 39,Terproteksi (di luar cakupan)
+5504,Trimegah Terproteksi Dana Berkala 16,Terproteksi (di luar cakupan)
+5506,Batavia Dana Kas Syariah Kelas C,"AUM < ambang IDR (506,994,291)"
+5507,Eastspring Syariah Berkah Proteksi 3,Terproteksi (di luar cakupan)
+5508,STAR Fixed Income 4 Kelas Dana,"AUM < ambang IDR (11,707,598,062)"
+5509,Trimegah Equity Focus 2 Kelas A,"AUM < ambang IDR (26,913,396,445)"
+5510,Trimegah Terproteksi Optima 2,Terproteksi (di luar cakupan)
+5511,Lif Balanced Optima,"AUM < ambang IDR (23,657,875,980)"
+5512,Lif Money Market,"AUM < ambang IDR (11,588,368,474)"
+5513,Trimegah Terproteksi Prima Syariah 3,Terproteksi (di luar cakupan)
+5514,BRI MI Proteksi 99,Terproteksi (di luar cakupan)
+5515,Sucorinvest Proteksi 49,Terproteksi (di luar cakupan)
+5517,Capital Regular Income Fund,"AUM < ambang IDR (10,243,950,899)"
+5519,KISI Global Sharia Transformative Technology Equity Fund USD,"AUM < ambang USD (553,090)"
+5520,Bahana Sinergi Pasar Uang Kelas Dana Abadi Pundi Pundi PL,"AUM < ambang IDR (5,650,410,195)"
+5521,BRI MI Proteksi 103,Terproteksi (di luar cakupan)
+5523,Manulife Dana Tetap Stabil Kelas M3,"AUM < ambang IDR (8,001,411,801)"
+5524,Eastspring ESGQ45 IDX Kehati Kelas C,"AUM < ambang IDR (39,506,245,009)"
+5526,PNM Pembiayaan Mikro BUMN Seri XIV,Penyertaan Terbatas (di luar cakupan)
+5527,Setiabudi Indeks Infobank15,"AUM < ambang IDR (7,665,304,046)"
+5528,Batavia Proteksi Maxima 58,Terproteksi (di luar cakupan)
+5529,Batavia Proteksi Syariah Maxima 3,Terproteksi (di luar cakupan)
+5530,Insight Terproteksi 64,Terproteksi (di luar cakupan)
+5532,Panin 41,Terproteksi (di luar cakupan)
+5533,Sucorinvest Syariah Proteksi 3,Terproteksi (di luar cakupan)
+5534,Trimegah Terproteksi Optima 5,Terproteksi (di luar cakupan)
+5535,Investa Dana Dollar Mandiri Kelas D,"AUM < ambang USD (676,346)"
+5536,Batavia Campuran Cemerlang Kelas A,"AUM < ambang IDR (37,561,727)"
+5538,PNM Venture Capital II,Penyertaan Terbatas (di luar cakupan)
+5540,Mandiri Investa Dana Obligasi Seri II Kelas B,"AUM < ambang IDR (23,404,966,228)"
+5542,BRI MI Proteksi 100,Terproteksi (di luar cakupan)
+5543,Insight Terproteksi Syariah IX,Terproteksi (di luar cakupan)
+5544,PNM Amanah Syariah Kelas B,"AUM < ambang IDR (13,060,192)"
+5545,PNM Dana Surat Berharga Negara II Kelas B,"AUM < ambang IDR (25,145,608)"
+5549,Star Infobank 15 Kelas Dana,"AUM < ambang IDR (1,386,509,115)"
+5551,BNI AM Proteksi Alocasia,Terproteksi (di luar cakupan)
+5552,BNP Paribas Kemilau Proteksi Rupiah,Terproteksi (di luar cakupan)
+5553,Manulife Dana Tetap Stabil Kelas M2,"AUM < ambang IDR (1,184,356,628)"
+5554,Sequis Proteksi Ruby 1,Terproteksi (di luar cakupan)
+5555,Grow Obligasi Optima Dinamis Kelas M,"AUM < ambang IDR (1,958,604)"
+5556,BNI AM Teakwood Kelas Unpad Idaman,"AUM < ambang IDR (9,763,452,357)"
+5557,Sucorinvest Proteksi 50,Terproteksi (di luar cakupan)
+5558,Insight Trim Golf Pro Acceleration Fund I Golf Kelas A,"AUM < ambang IDR (97,415,556)"
+5559,Insight Trim Golf Pro Acceleration Fund I Golf Kelas B,"AUM < ambang IDR (11,368,167,752)"
+5562,Trimegah Terproteksi Lestari 31,Terproteksi (di luar cakupan)
+5563,RDT Mandiri Investa 7,Terproteksi (di luar cakupan)
+5564,DIRE Bowsprit Industrial Infrastructure,DIRE/DINFRA (di luar cakupan)
+5567,Trimegah Sepak Bola Merah Putih Kelas A,AUM < ambang IDR (0)
+5569,Trimegah Sepak Bola Merah Putih Kelas B,"AUM < ambang IDR (13,695,799,270)"
+5570,RDT Henan Smart Growth Protected Fund,Terproteksi (di luar cakupan)
+5571,Trimegah Terproteksi Prima Syariah 2,Terproteksi (di luar cakupan)
+5572,RDT Batavia Proteksi Maxima 60,Terproteksi (di luar cakupan)
+5577,RDT Capital Optimal Protected Fund 12,Terproteksi (di luar cakupan)
+5578,BRI Balanced Regular Income Fund Kelas B,"AUM < ambang IDR (28,978,431,941)"
+5580,Premier ETF IDX PEFINDO Prime Bank,"AUM < ambang IDR (24,200,848,373)"
+5581,Mega Asset Terproteksi 29,Terproteksi (di luar cakupan)
+5582,DIRE BOWSPRIT COMMERCIAL AND INFRASTRUCTURE,DIRE/DINFRA (di luar cakupan)
+5583,DIRE SIMAS PLAZA INDONESIA,DIRE/DINFRA (di luar cakupan)
+5586,Insight Terproteksi Syariah X,Terproteksi (di luar cakupan)
+5588,Bahana ETF Pefindo I-GRADE,"AUM < ambang IDR (6,972,769,846)"
+5589,RDS SBSN Anargya Superoptima,"AUM < ambang IDR (5,441,034,411)"
+5594,Maybank Financial INFOBANK15 Index Fund Kelas C,"AUM < ambang IDR (3,807,860,656)"
+5597,Prospera Proteksi IX,Terproteksi (di luar cakupan)
+5600,BRI MI Proteksi 105,Terproteksi (di luar cakupan)
+5601,Panin Prioritas Sehat Kelas A,"AUM < ambang IDR (9,290,941,329)"
+5602,Panin Prioritas Sehat Kelas B,"AUM < ambang IDR (575,546,514)"
+5603,Sucorinvest Dana Prioritas Sehat Kelas A,"AUM < ambang IDR (9,943,546,821)"
+5604,Sucorinvest Dana Prioritas Sehat Kelas C,"AUM < ambang IDR (38,636,038)"
+5605,HPAM Flexi Indonesia Sehat Kelas E,"AUM < ambang IDR (9,060,432,355)"
+5606,Trimegah Terproteksi 31,Terproteksi (di luar cakupan)
+5607,Foster Balanced Fund,"AUM < ambang IDR (11,130,269,419)"
+5608,Cipta Proteksi XXIX,Terproteksi (di luar cakupan)
+5610,BRI MI Proteksi 104,Terproteksi (di luar cakupan)
+5611,Syailendra Capital Protected Fund Syariah 6,Terproteksi (di luar cakupan)
+5616,Trimegah Terproteksi Syariah 5,Terproteksi (di luar cakupan)
+5617,Eastspring ESGQ45 IDX Kehati Kelas A,"AUM < ambang IDR (114,762,104)"
+5618,BRI MI Proteksi 106,Terproteksi (di luar cakupan)
+5619,Mandiri Investa 10,Terproteksi (di luar cakupan)
+5620,RDT Avrist Sukuk Berkah 8,Terproteksi (di luar cakupan)
+5624,Manulife Liquid Fund USD Kelas I,"AUM < ambang USD (629,970)"
+5629,HPAM Flexi Indonesia Sehat Kelas B,"AUM < ambang IDR (1,909,572,518)"
+5631,UOBAM Proteksi I,Terproteksi (di luar cakupan)
+5633,BRI MI Proteksi 20 Dollar,Terproteksi (di luar cakupan)
+5634,Sucorinvest Phei AAA Corporate Bond Fund,"AUM < ambang IDR (19,196,203,805)"
+5638,RDST HPAM Proteksi Prima Syariah IV,Terproteksi (di luar cakupan)
+5639,Bahana Balance Flexi Yield Fund Kelas G,"AUM < ambang IDR (43,028,535,696)"
+5647,Trimegah FTSE4GOOD Indonesia Index Kelas M,"AUM < ambang IDR (5,660,121,989)"
+5648,PNM Cinta Anak Bangsa Kelas Gold,"AUM < ambang IDR (9,997,304,229)"
+5650,PNM Cinta Anak Bangsa Kelas Diamond,"AUM < ambang IDR (999,208,605)"
+5652,Syailendra Capital Protected Fund 64,Terproteksi (di luar cakupan)
+5653,Trimegah Balanced Absolute Strategy Kelas P,"AUM < ambang IDR (33,675,155,181)"
+5655,Panin 40,Terproteksi (di luar cakupan)
+5658,Sucorinvest Proteksi 51,Terproteksi (di luar cakupan)
+5659,Allianz Indo Asia Equity Fund Kelas B1,"AUM < ambang IDR (39,444,506,080)"
+5660,RDT Panin Sustainable Development Goals 1,Terproteksi (di luar cakupan)
+5661,Indo Arthabuana Golden Compass,"AUM < ambang IDR (6,823,089,015)"
+5662,RDST Eastspring Syariah Berkah Proteksi 4,Terproteksi (di luar cakupan)
+5663,BNI AM Proteksi Lily,Terproteksi (di luar cakupan)
+5664,Trimegah Terproteksi Optima 6,Terproteksi (di luar cakupan)
+5666,RDT Sucorinvest Proteksi 52,Terproteksi (di luar cakupan)
+5675,STAR Money Market II Kelas Dana Plus,"AUM < ambang IDR (23,975,136,219)"
+5676,RDT Panin 43,Terproteksi (di luar cakupan)
+5678,RDT BRI MI Proteksi 107,Terproteksi (di luar cakupan)
+5683,UOBAM PROTECTED I USD,Terproteksi (di luar cakupan)
+5686,STAR USD Sukuk Menuju Haji,"AUM < ambang USD (196,370)"
+5688,Trimegah Terproteksi Prima Syariah 4,Terproteksi (di luar cakupan)
+5689,Capital Optimal Protected Fund 15,Terproteksi (di luar cakupan)
+5692,Eastspring Syariah Mixed Asset Fund Kelas A,"AUM < ambang IDR (10,226,799,236)"
+5696,Recapital Proteksi Cluster I,Terproteksi (di luar cakupan)
+5697,Recapital Money Market Liquid,"AUM < ambang IDR (33,447,240,222)"
+5698,Mandiri Investa 12,Terproteksi (di luar cakupan)
+5704,Sucorinvest Syariah Proteksi 5,Terproteksi (di luar cakupan)
+5714,Avrist Protected Fund 7,Terproteksi (di luar cakupan)
+5715,Bahana Amanah Proteksi Syariah 7,Terproteksi (di luar cakupan)
+5717,STAR Stable Income Fund Kelas Bagi Hasil,"AUM < ambang IDR (20,086,113)"
+5720,Mandiri Investa Indeks Obligasi Negara Kelas A,"AUM < ambang IDR (189,696,566)"
+5722,Mandiri Investa Indeks Obligasi Negara Kelas B,"AUM < ambang IDR (9,256,954,420)"
+5726,Recapital Pendapatan Tetap Dana Gemilang,"AUM < ambang IDR (18,376,790,303)"
+5727,Syailendra Capital Protected Fund 63,Terproteksi (di luar cakupan)
+5729,Panin 42,Terproteksi (di luar cakupan)
+5735,BNP Paribas Lumina Proteksi Rupiah 2,Terproteksi (di luar cakupan)
+5740,Syailendra Progressive Balanced Fund Kelas A,"AUM < ambang IDR (1,041,148)"
+5744,Manulife Proteksi Dana Utama IX,Terproteksi (di luar cakupan)
+5749,Syailendra Equity Platinum Fund Kelas C,"AUM < ambang IDR (39,923,044,803)"
+5751,BNI AM Proteksi Vanilla,Terproteksi (di luar cakupan)
+5752,Trimegah Terproteksi Dana Berkala 17,Terproteksi (di luar cakupan)
+5756,BRI MI Proteksi 108,Terproteksi (di luar cakupan)
+5757,Sequis Proteksi Berlian,Terproteksi (di luar cakupan)
+5758,REKSA DANA PENYERTAAN TERBATAS BAHANA CONSTRUCTION FUND II,Penyertaan Terbatas (di luar cakupan)
+5759,BNI AM Proteksi Wijayakusuma,Terproteksi (di luar cakupan)
+5762,RDT Mandiri Investa 15,Terproteksi (di luar cakupan)
+5764,Eastspring Investments IDR High Grade Kelas C,"AUM < ambang IDR (4,513,538,363)"
+5767,Manulife Proteksi Dana Utama VIII,Terproteksi (di luar cakupan)
+5768,Allianz USD Fixed Income Fund Kelas B2,"AUM < ambang USD (430,615)"
+5769,Batavia Proteksi Maxima 63,Terproteksi (di luar cakupan)
+5773,STAR Money Market Bersinar Kelas Utama,"AUM < ambang IDR (31,283,217,576)"
+5774,Allianz Capital Protected Fund 66,Terproteksi (di luar cakupan)
+5775,REKSA DANA TERPROTEKSI TRIMEGAH TERPROTEKSI 33,Terproteksi (di luar cakupan)
+5777,KIM SYARIAH SUKUK FUND,"AUM < ambang IDR (1,842,174)"
+5785,Simas Pefindo IGRADE,"AUM < ambang IDR (9,927,652,927)"
+5786,Bahana Progressive Income Fund Kelas Dana Abadi Pundi Pundi PL,"AUM < ambang IDR (1,146,730,702)"
+5790,Sucorinvest Premium Sovereign Balanced Fund Kelas B,"AUM < ambang IDR (554,671,566)"
+5793,Sucorinvest Proteksi 53,Terproteksi (di luar cakupan)
+5796,Manulife Proteksi Dana Utama X,Terproteksi (di luar cakupan)
+5798,RDSPT PNM PEMBIAYAAN MIKRO BUMN SERI XX,Penyertaan Terbatas (di luar cakupan)
+5800,Prospera Proteksi X,Terproteksi (di luar cakupan)
+5801,ALLIANZ CAPITAL PROTECTED FUND 67,Terproteksi (di luar cakupan)
+5802,Juara Sinai Balanced Fund Kelas A,"AUM < ambang IDR (822,863,915)"
+5804,Prospera USD Bonds,"AUM < ambang USD (827,605)"
+5805,MANDIRI INVESTA 16,Terproteksi (di luar cakupan)
+5806,PNM Cinta Anak Bangsa Kelas Platinum,"AUM < ambang IDR (100,271)"
+5809,SAM Dana Obligasi Terproteksi 11,Terproteksi (di luar cakupan)
+5810,AVRIST SUKUK BERKAH 9,Terproteksi (di luar cakupan)
+5812,Bahana Pendapatan Tetap Syariah Generasi Gemilang Kelas I,"AUM < ambang IDR (48,849,462,608)"
+5820,BNI AM Proteksi Gardenia,Terproteksi (di luar cakupan)
+5821,Sucorinvest Proteksi 54,Terproteksi (di luar cakupan)
+5826,Bahana Explorer Equity Fund Kelas G,"AUM < ambang IDR (854,464,315)"
+5827,Bahana Centrum Protected Fund 243,Terproteksi (di luar cakupan)
+5828,Star Fixed Income Neo AI Dollar,"AUM < ambang USD (1,871,578)"
+5829,Anargya Persija Supergoal,"AUM < ambang IDR (18,823,541)"
+5830,Kiwoom Indonesia Stable Cash Plus,"AUM < ambang IDR (5,984,997,163)"
+5832,Sequis Liquid Prima III,"AUM < ambang IDR (6,264,913)"
+5834,Mandiri Investa 17,Terproteksi (di luar cakupan)
+5835,HPAM Balanced Fund Kelas D,"AUM < ambang IDR (6,270,212,317)"
+5837,Batavia Proteksi Maxima 65,Terproteksi (di luar cakupan)
+5838,BNP Paribas Lumina Proteksi Rupiah 3,Terproteksi (di luar cakupan)
+5839,Batavia Campuran Nusantara Kelas A,"AUM < ambang IDR (201,316,471)"
+5842,HENAN PROTEKSI PRIMA SYARIAH V,Terproteksi (di luar cakupan)
+5844,Reksa Dana Terproteksi Panin 44,Terproteksi (di luar cakupan)
+5845,Maybank High Dividend Equity Fund,"AUM < ambang IDR (10,917,935,483)"
+5846,Maybank Global Equity Technology Syariah USD,"AUM < ambang USD (1,578,111)"
+5847,Maybank Money Market USD,"AUM < ambang USD (846,831)"
+5852,Bahana Sukuk Syariah Kelas D,"AUM < ambang IDR (17,799,598,054)"
+5855,PREMIER PROTEKSI XVII,Terproteksi (di luar cakupan)
+5858,SYAILENDRA CAPITAL PROTECTED FUND 69,Terproteksi (di luar cakupan)
+5859,PREMIER PROTEKSI XV,Terproteksi (di luar cakupan)
+5861,Juara Sinai Balanced Fund Kelas B,"AUM < ambang IDR (9,393,338,990)"
+5862,Batavia Proteksi Maxima 66,Terproteksi (di luar cakupan)
+5863,STAR Sukuk Nuo Abadi Syariah,"AUM < ambang IDR (10,101,533,758)"
+5864,RDSPT PNM PEMBIAYAAN MIKRO BUMN SERI XXI,Penyertaan Terbatas (di luar cakupan)
+5865,Simas Gemilang 24,Terproteksi (di luar cakupan)
+5870,BNI AM Proteksi Dahlia,Terproteksi (di luar cakupan)
+5876,TRIMEGAH TERPROTEKSI DANA BERKALA 18,Terproteksi (di luar cakupan)
+5878,Bahana Ovantis Protected Fund 244,Terproteksi (di luar cakupan)
+5880,Avrist Ada Sukuk Berkah Syariah Kelas B,"AUM < ambang IDR (2,101,840,260)"
+5884,SIMAS GLOBAL EQUITY SNP 500 ESG SHARIAH USD,"AUM < ambang USD (954,142)"
+5885,EASTSPRING SYARIAH BERKAH PROTEKSI 5,Terproteksi (di luar cakupan)
+5886,Setiabudi Dana Proteksi 10,Terproteksi (di luar cakupan)
+5887,SYAILENDRA CAPITAL PROTECTED FUND 66,Terproteksi (di luar cakupan)
+5891,BNI AM Proteksi Cananga,Terproteksi (di luar cakupan)
+5892,BATAVIA PROTEKSI MAXIMA 68,Terproteksi (di luar cakupan)
+5893,BNI AM PROTEKSI RAFLESIA,Terproteksi (di luar cakupan)
+5894,Sequis Proteksi Harmonis,Terproteksi (di luar cakupan)
+5895,BATAVIA PROTEKSI MAXIMA 67,Terproteksi (di luar cakupan)
+5900,Syailendra Capital Protected Fund Syariah 7,Terproteksi (di luar cakupan)
+5902,MANDIRI INVESTA 18,Terproteksi (di luar cakupan)
+5903,TRIMEGAH TERPROTEKSI 36,Terproteksi (di luar cakupan)
+5904,Panin 45,Terproteksi (di luar cakupan)
+5905,Grow USD Liquid Fund,"AUM < ambang USD (1,778,206)"
+5906,Bahana Progressive Income Fund Kelas Humanusia,"AUM < ambang IDR (993,587,459)"
+5907,Sucorinvest Monthly Income Fund Kelas B,"AUM < ambang IDR (4,537,749,895)"
+5908,Batavia Proteksi Maxima 69,Terproteksi (di luar cakupan)
+5915,Pinnacle Dana Obligasi Unggulan Kelas B,"AUM < ambang IDR (650,705,800)"
+5916,Simpan Dollar Bond Fund,"AUM < ambang USD (1,449,732)"
+5917,Grow Absolute Mixed Alpha Kelas O,"AUM < ambang IDR (4,842,101,134)"
+5919,Grow Absolute Mixed Alpha Kelas P,"AUM < ambang IDR (19,860,172,317)"
+5922,KIM Protected Sharia Fund,Terproteksi (di luar cakupan)
+5925,Henan Pasar Uang Syariah Kelas Utama,"AUM < ambang IDR (229,179,499)"
+5927,Bahana Amanah Proteksi Syariah 8,Terproteksi (di luar cakupan)
+5928,Trimegah Terproteksi Dana Berkala 19,Terproteksi (di luar cakupan)
+5929,Manulife Capital Protected Fund 1,Terproteksi (di luar cakupan)
+5930,Trimegah Terproteksi 35,Terproteksi (di luar cakupan)
+5931,Henan Smart Growth Protected Fund II,Terproteksi (di luar cakupan)
+5932,Batavia Proteksi Maxima 71,Terproteksi (di luar cakupan)
+5934,Bahana Stellar Equity Fund Kelas G,"AUM < ambang IDR (23,890,944,497)"
+5936,Bahana Centrum Protected Fund 245,Terproteksi (di luar cakupan)
+5937,Maybank Proteksi XIX,Terproteksi (di luar cakupan)
+5938,Simpan Cash Syariah Fund Kelas Dana Abadi Istiqlal,"AUM < ambang IDR (230,802,279)"
+5939,BNP Paribas Kencana Balanced Kelas A,"AUM < ambang IDR (3,194,472)"
+5941,Manulife Global Sharia Mixed Asset Dollar Return Kelas A1,"AUM < ambang USD (704,305)"
+5946,Syailendra Capital Protected Fund 68,Terproteksi (di luar cakupan)
+5947,Sucorinvest Proteksi 55,Terproteksi (di luar cakupan)
+5950,Batavia Index IDX Pefindo Prime Bank Kelas D,"AUM < ambang IDR (921,202)"
+5951,Panin 46,Terproteksi (di luar cakupan)
+5954,Avrist Sukuk Berkah 10,Terproteksi (di luar cakupan)
+5956,KIM Protected Sharia Fund II,Terproteksi (di luar cakupan)
+5957,Manulife Capital Protected Fund 5,Terproteksi (di luar cakupan)
+5958,Panin 47,Terproteksi (di luar cakupan)
+5959,Grow Obligasi Republik Indonesia Kelas M,"AUM < ambang IDR (15,029,041,510)"
+5961,Grow Obligasi Republik Indonesia Kelas O,"AUM < ambang IDR (20,282,662,216)"
+5962,Grow Obligasi Republik Indonesia Kelas Q,"AUM < ambang IDR (15,163,600,577)"
+5963,Grow Saham Indonesia,"AUM < ambang IDR (12,984,143,664)"
+5964,Prospera Generasi Cerdas Kelas Kanisius,"AUM < ambang IDR (115,355,458)"
+5965,Prospera Generasi Cerdas Kelas Pangudi Luhur,"AUM < ambang IDR (101,793,102)"
+5966,Prospera Generasi Cerdas Kelas Perkumpulan Dharmaputri,"AUM < ambang IDR (108,088,985)"
+5967,Prospera Generasi Cerdas Kelas Platinum,"AUM < ambang IDR (10,656,323,906)"
+5968,Mandiri Investa 23,Terproteksi (di luar cakupan)
+5973,EAM Obligasi Dinamis,"AUM < ambang IDR (7,967,313,314)"
+5974,EAM Pasar Uang,"AUM < ambang IDR (19,949,062,531)"
+5975,Allianz Capital Protected Fund 70,Terproteksi (di luar cakupan)
+5978,Trimegah Syariah ETF Emas,ETF komoditas/emas (di luar cakupan)
+5979,Premier ETF Gold Sharia Indonesia,ETF komoditas/emas (di luar cakupan)
+5980,Syariah Mandiri ETF Emas,ETF komoditas/emas (di luar cakupan)
+5981,BRI MI Gold ETF Syariah,ETF komoditas/emas (di luar cakupan)
+5982,Syailendra ETF Sharia Gold,ETF komoditas/emas (di luar cakupan)
+5983,Batavia Gold Sharia ETF,ETF komoditas/emas (di luar cakupan)
+5985,BRI MI Proteksi 109,Terproteksi (di luar cakupan)
+5986,BRI MI Proteksi 110,Terproteksi (di luar cakupan)
+5987,Mandiri Investa Dana Syariah Kelas B,"AUM < ambang IDR (9,861,960,377)"
+5988,Cipta Strategic Fixed Income,"AUM < ambang IDR (21,227,557,410)"
+5989,Anargya Superwakey Growth Fund,"AUM < ambang IDR (12,671,615,300)"
+5991,Syailendra Sharia Strategic Fixed Income Fund Kelas A,"AUM < ambang IDR (39,784,594,184)"
+5992,Premier Alpha Strategic Equity Fund,"AUM < ambang IDR (9,890,701,404)"
+5993,Simas Gemilang 27,Terproteksi (di luar cakupan)
+5994,Panin 49,Terproteksi (di luar cakupan)
+5995,Trimegah Terproteksi 37,Terproteksi (di luar cakupan)
+5997,Trimegah FT4SEGOOD Indonesia Index Kelas A,"AUM < ambang IDR (2,641,158,688)"
+5999,BRI MI Proteksi 112,Terproteksi (di luar cakupan)
+6000,KIM Gold ETF Sharia,ETF komoditas/emas (di luar cakupan)
+6001,Syariah Terproteksi Recapital Cluster I,Terproteksi (di luar cakupan)
+6002,Mandiri Investa Syariah Berimbang Kelas B,"AUM < ambang IDR (3,454,923,938)"
+6003,Recapital Tactical Liquidity,"AUM < ambang IDR (1,722,647)"
+6006,Recapital Alpha Rotation,"AUM < ambang IDR (9,926,009,250)"
+6007,Syariah Panin Cahaya Amanah 1,Terproteksi (di luar cakupan)
+6008,Sequis Equity Indonesia Kelas B,"AUM < ambang IDR (27,819,404,880)"
+6009,Sequis Equity Indonesia Kelas C,"AUM < ambang IDR (33,998,161,410)"
+6010,Ashmore Dana Terproteksi Nusantara VI,Terproteksi (di luar cakupan)
+6011,Mandiri Investa 21,Terproteksi (di luar cakupan)
+6012,KIM Protected Sharia Fund III,Terproteksi (di luar cakupan)
+6013,Syailendra Sharia Strategic Balanced Fund Kelas A,"AUM < ambang IDR (10,003,698,343)"
+6014,Sucorinvest Proteksi 56,Terproteksi (di luar cakupan)
+6015,Henan Proteksi Prima Syariah VI,Terproteksi (di luar cakupan)
+6016,BNP Paribas Pasar Uang Sarana Kelas B,"AUM < ambang IDR (10,002,150,594)"
+6017,Juara Providentia Balanced Fund Kelas S,"AUM < ambang IDR (950,845)"
+6020,Syailendra Pendapatan Total Return Kelas D,"AUM < ambang IDR (73,645,833)"
+6021,Setiabudi Dana Proteksi 11,Terproteksi (di luar cakupan)
+6026,SAM Aset Strategis,Penyertaan Terbatas (di luar cakupan)
+6027,Panin 48,Terproteksi (di luar cakupan)
+6028,Manulife Capital Protected Fund 6,Terproteksi (di luar cakupan)
