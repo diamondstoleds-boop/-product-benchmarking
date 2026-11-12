@@ -29,9 +29,11 @@ scripts/
   score.py            # hitung metrik, percentile, quartile, skor, bintang -> data/YYYY-MM/scores.csv
   report.py           # susun reports/YYYY-MM.md (+ bandingkan dengan bulan lalu)
   dashboard.py        # reports/YYYY-MM.html: dashboard interaktif (template: dashboard_template.html)
+  factsheet_server.py # server lokal dashboard + uploader fact sheet (OCR LLM, key di .env) -> factsheet.csv
   run_pipeline.sh     # collect -> build_universe -> fetch_mi_nav -> fetch_market -> collect -> clean -> score -> report -> dashboard
 tests/
   test_pipeline.py    # uji end-to-end dengan data sintetis (folder sementara)
+  test_factsheet_server.py # uji uploader: simpan, validasi, gateway LLM palsu (tanpa panggilan API)
 data/
   raw/YYYY-MM/        # file mentah apa adanya + manifest.csv (url, waktu unduh, hash)
     nav/*.csv         # INPUT: NAB historis (fund_id,date,nav,source_url) dari sumber berlisensi/MI
@@ -46,6 +48,11 @@ reports/
   YYYY-MM.md
   YYYY-MM.html        # dashboard interaktif satu file (buka langsung di browser, offline)
 ```
+Uploader fact sheet: `python scripts/factsheet_server.py --period 2026-10` lalu buka http://127.0.0.1:8765/
+(`.env`: `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`, `LLM_API_FORMAT`, `LLM_PDF_MODE`; contoh di `.env.example`).
+Hasil OCR hanya usulan — baru masuk `factsheet.csv` setelah dicek & disimpan. File asli disimpan dengan nama aslinya
+(+ keluaran LLM `<nama file>.ocr.json`) di `data/raw/YYYY-MM/factsheet_uploads/`; baris yang disimpan memakai
+`source_url = upload:<nama file>` (lihat Aturan data no. 2 & 5).
 Pipeline dijalankan per periode: `bash scripts/run_pipeline.sh 2026-10`
 (atau per tahap: `python scripts/<step>.py --period 2026-10`). Uji: `python -m unittest discover -s tests`.
 Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
@@ -70,7 +77,9 @@ Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
 1. **Jangan mengarang angka.** Data yang tidak tersedia = `NA` dan dicatat di `data_gaps.csv`
    (fund_id, field, alasan, sumber yang dicoba).
 2. **Setiap angka wajib punya `source_url` dan `as_of_date`** (di `sources.csv`; angka hasil hitung
-   merujuk ke sumber NAB-nya + nama script).
+   merujuk ke sumber NAB-nya + nama script). Fact sheet yang diunggah lewat dashboard memakai
+   `source_url = upload:<nama file>`, merujuk file asli di `data/raw/YYYY-MM/factsheet_uploads/`
+   (diperlakukan sebagai fact sheet MI; baris ditolak bila file-nya tidak ada).
 3. Prioritas sumber: **fund fact sheet MI → OJK / prospektus → Bareksa / Pasardana**.
    Jika sumber berbeda nilainya, pakai prioritas tertinggi dan catat selisihnya bila > 5%.
 4. Return, volatilitas, drawdown, downside deviation, Sharpe, Sortino, beta, konsistensi
@@ -78,6 +87,8 @@ Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
    Angka fact sheet hanya dipakai untuk rekonsiliasi (selisih besar → data gap).
 5. Jika domain diblokir jaringan, **laporkan host-nya** di Data gaps; jangan beralih ke sumber
    yang tidak jelas. Domain yang diizinkan: lihat `config/scoring.yaml → sources.allowed_domains`.
+   Pengecualian (keputusan tim WMA, 2026-11-12): fact sheet unggahan (`upload:<nama file>`) tidak perlu URL/allowlist.
+   NAB historis dan data market tetap wajib dari domain allowlist.
 6. Data mentah disimpan apa adanya di `data/raw/` agar bisa diaudit ulang.
 7. NAB historis **tidak** diambil dari API data berbayar tanpa lisensi; diisi lewat `nav/*.csv`.
    Snapshot publik Pasardana hanya untuk screening universe, AUM/unit terkini, fee maksimum,

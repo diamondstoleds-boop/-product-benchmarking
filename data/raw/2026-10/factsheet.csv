@@ -1,1 +1,5 @@
 fund_id,field,value,source_url,as_of_date
+PD1245,mgmt_fee,2.5,upload:MGIF-factsheet.pdf,2026-10-31
+PD1245,redemption_fee,2,upload:MGIF-factsheet.pdf,2026-10-31
+PD1245,aum,20331408.11,upload:MGIF-factsheet.pdf,2026-10-31
+PD1245,equity_alloc,89.82,upload:MGIF-factsheet.pdf,2026-10-31

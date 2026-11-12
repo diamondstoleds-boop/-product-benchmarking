@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 
 from build_universe import CURRENCY_MAP, EXCLUDED_TYPES, TYPE_MAP, classify_offshore, split_class
-from common import (ROOT, Ledger, clean_dir, domain_allowed, load_cfg, period_end, raw_dir, read_csv_if,
+from common import (ROOT, Ledger, clean_dir, domain_allowed, factsheet_source_ok, load_cfg, period_end, raw_dir, read_csv_if,
                     read_funds, read_market, source_type_of)
 
 SNAPSHOT_FILE = "pasardana_fundsearch_getall.json"
@@ -78,12 +78,12 @@ def snapshot_obs(period_dir, cfg):
 
 
 def factsheet_obs(period, cfg):
-    """Hanya baris valid: source_url di allowlist (baris ditolak sudah dicatat oleh collect)."""
+    """Hanya baris valid: source_url di allowlist atau file unggahan (baris ditolak sudah dicatat oleh collect)."""
     fs = read_csv_if(raw_dir(period) / "factsheet.csv", dtype=str)
     if fs is None:
         return pd.DataFrame(columns=["fund_id", "field", "value", "source_url", "as_of_date"])
     fs = fs[["fund_id", "field", "value", "source_url", "as_of_date"]].dropna()
-    return fs[fs["source_url"].map(lambda u: domain_allowed(u, cfg))]
+    return fs[fs["source_url"].map(lambda u: factsheet_source_ok(u, cfg, period))]
 
 
 def resolve(obs, cfg, period, ledger):

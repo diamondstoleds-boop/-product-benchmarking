@@ -1,7 +1,6 @@
 fund_id,field,reason,sources_tried,stage
 *,RF_IDR,Seri tidak tersedia di market.csv / market/*.csv,market.csv,collect
 *,IHSG,Seri tidak tersedia di market.csv / market/*.csv,market.csv,collect
-*,factsheet,"factsheet.csv kosong — fee aktual, YTM, durasi, rating, alokasi, konsentrasi, benchmark & event NA",factsheet.csv,collect
 *,network,Host diblokir jaringan: djppr.kemenkeu.go.id (yield SPN (risk-free IDR)),cek 2026-11-12,collect
 *,network,Host diblokir jaringan: bi.go.id (suku bunga/yield (risk-free IDR alternatif)),cek 2026-11-12,collect
 *,network,Host diblokir jaringan: msci.com (indeks MSCI (beta & benchmark Saham-USD)),cek 2026-11-12,collect
@@ -34,7 +33,6 @@ PD1232,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana
 PD1234,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD1235,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD1241,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
-PD1245,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD1248,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD1251,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD1252,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean

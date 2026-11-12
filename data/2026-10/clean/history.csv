@@ -53,7 +53,8 @@ PD1241,units,2026-10,45807456.29,https://pasardana.id/api/FundSearchResult/GetAl
 PD1243,aum,2026-10,4259435067777.0,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30
 PD1243,nav_last,2026-10,2183.71,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30
 PD1243,units,2026-10,1933881153.88,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30
-PD1245,aum,2026-10,20342623.58226,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30
+PD1245,aum,2026-10,20331408.11,upload:MGIF-factsheet.pdf,2026-10-31
+PD1245,equity_alloc,2026-10,89.82,upload:MGIF-factsheet.pdf,2026-10-31
 PD1245,nav_last,2026-10,0.6782,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30
 PD1245,units,2026-10,30571870.09,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30
 PD1248,aum,2026-10,1600475361832.67,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30

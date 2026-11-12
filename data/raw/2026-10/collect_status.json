@@ -7,5 +7,7 @@
   "market_rows_rejected": 0,
   "market_series": [
     "RF_USD"
-  ]
+  ],
+  "factsheet_rows_valid": 4,
+  "factsheet_rows_rejected": 0
 }

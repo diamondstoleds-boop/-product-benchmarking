@@ -88,7 +88,11 @@ class PipelineTest(unittest.TestCase):
               ("PD3", "event_fee_change", "Y: fee turun dari 2% ke 1.5%", URL_MI, "2030-12-31"),
               ("PD20", "benchmark_series", "MSCI_TEST", URL_MI, "2030-12-31"),
               ("PD99", "mgmt_fee", "1.0", URL_MI, "2030-12-31"),                   # fund_id tak dikenal
-              ("PD4", "mgmt_fee", "1.0", "https://contoh-tidak-jelas.com/x", "2030-12-31")]  # domain ditolak
+              ("PD4", "mgmt_fee", "1.0", "https://contoh-tidak-jelas.com/x", "2030-12-31"),  # domain ditolak
+              ("PD5", "mgmt_fee", "1.25", "upload:FFS PD5 Des.pdf", "2030-12-31"),   # file unggahan dashboard
+              ("PD6", "mgmt_fee", "1.0", "upload:tidak-ada.pdf", "2030-12-31")]      # file unggahan tak ada -> ditolak
+        (raw / "factsheet_uploads").mkdir()
+        (raw / "factsheet_uploads" / "FFS PD5 Des.pdf").write_bytes(b"%PDF-1.4 test")
         pd.DataFrame(fs, columns=["fund_id", "field", "value", "source_url", "as_of_date"]).to_csv(
             raw / "factsheet.csv", index=False)
 
@@ -169,6 +173,8 @@ class PipelineTest(unittest.TestCase):
         fee = self.fields[self.fields["field"] == "mgmt_fee"].set_index("fund_id")["value"].astype(float)
         self.assertEqual(fee["PD3"], 1.5)    # fact sheet MI mengalahkan Pasardana
         self.assertEqual(fee["PD4"], 2.0)    # domain tak jelas ditolak -> Pasardana
+        self.assertEqual(fee["PD5"], 1.25)   # fact sheet unggahan (upload:<nama file>) diterima & diprioritaskan
+        self.assertEqual(fee["PD6"], 2.0)    # rujukan unggahan tanpa file -> ditolak
         self.assertTrue((self.gaps["reason"].str.contains("di luar allowlist")).any())
 
     def test_every_number_has_source(self):

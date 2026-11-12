@@ -28,7 +28,7 @@ from urllib.parse import urlparse
 
 import pandas as pd
 
-from common import (Ledger, domain_allowed, load_cfg, raw_dir, read_csv_if, read_funds, read_market,
+from common import (Ledger, domain_allowed, factsheet_source_ok, load_cfg, raw_dir, read_csv_if, read_funds, read_market,
                     write_json, write_template)
 
 SNAPSHOT_URL = "https://pasardana.id/api/FundSearchResult/GetAll"
@@ -133,9 +133,9 @@ def validate(period: str, cfg: dict, ledger: Ledger, status: dict):
     d = raw_dir(period)
     funds = set(read_funds().fund_id)
 
-    def check(df: pd.DataFrame, name: str, date_col: str, id_col: str | None):
+    def check(df: pd.DataFrame, name: str, date_col: str, id_col: str | None, ok=lambda u: domain_allowed(u, cfg)):
         bad = df["source_url"].isna() | df[date_col].isna()
-        bad |= ~df["source_url"].fillna("").map(lambda u: domain_allowed(u, cfg))
+        bad |= ~df["source_url"].fillna("").map(ok)
         if id_col:
             unknown = ~df[id_col].isin(funds)
             for fid in sorted(set(df.loc[unknown, id_col])):
@@ -180,7 +180,7 @@ def validate(period: str, cfg: dict, ledger: Ledger, status: dict):
         for u in unknown:
             ledger.gap("*", u, "Field factsheet tidak dikenali")
         status["factsheet_rows_valid"], status["factsheet_rows_rejected"] = check(
-            fs, "factsheet", "as_of_date", "fund_id")
+            fs, "factsheet", "as_of_date", "fund_id", ok=lambda u: factsheet_source_ok(u, cfg, period))
     else:
         ledger.gap("*", "factsheet", "factsheet.csv kosong — fee aktual, YTM, durasi, rating, "
                    "alokasi, konsentrasi, benchmark & event NA", "factsheet.csv")

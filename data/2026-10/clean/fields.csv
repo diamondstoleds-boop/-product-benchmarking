@@ -70,9 +70,11 @@ PD1241,units,45807456.29,https://pasardana.id/api/FundSearchResult/GetAll,2026-1
 PD1243,aum,4259435067777.0,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,pasardana
 PD1243,nav_last,2183.71,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,pasardana
 PD1243,units,1933881153.88,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,pasardana
-PD1245,aum,20342623.58226,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,pasardana
-PD1245,mgmt_fee,2.5,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,pasardana
+PD1245,aum,20331408.11,upload:MGIF-factsheet.pdf,2026-10-31,fact_sheet_mi
+PD1245,equity_alloc,89.82,upload:MGIF-factsheet.pdf,2026-10-31,fact_sheet_mi
+PD1245,mgmt_fee,2.5,upload:MGIF-factsheet.pdf,2026-10-31,fact_sheet_mi
 PD1245,nav_last,0.6782,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,pasardana
+PD1245,redemption_fee,2,upload:MGIF-factsheet.pdf,2026-10-31,fact_sheet_mi
 PD1245,units,30571870.09,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,pasardana
 PD1248,aum,1600475361832.67,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,pasardana
 PD1248,mgmt_fee,1.5,https://pasardana.id/api/FundSearchResult/GetAll,2026-10-30,pasardana

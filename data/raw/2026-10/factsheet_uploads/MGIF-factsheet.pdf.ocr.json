@@ -1,0 +1,80 @@
+{
+ "ocr_runs": [
+  {
+   "at": "2026-11-12T06:57:27+00:00",
+   "fund_name": "Reksa Dana Manulife Greater Indonesia Fund",
+   "fund_manager": "PT Manulife Aset Manajemen Indonesia",
+   "currency": "USD",
+   "as_of_date": "2026-10-31",
+   "notes": "Dokumen hanya mencantumkan Oktober 2026; tanggal posisi menggunakan hari terakhir bulan tersebut. Format angka mengikuti format Bahasa Inggris sebagaimana dinyatakan dalam dokumen. Biaya pembelian yang ditangguhkan dilaporkan sebagai redemption_fee untuk Tahun 1; tarif Tahun 2 sebesar 1.00% dan Tahun 3 sebesar 0.00%. Jumlah unit yang ditawarkan tidak dilaporkan sebagai unit beredar. Sepuluh bobot kepemilikan dicantumkan, tetapi total konsentrasinya tidak dicetak sehingga tidak dihitung.",
+   "fields": [
+    {
+     "field": "mgmt_fee",
+     "value": "2.50",
+     "confidence": "high",
+     "evidence": "Biaya manajemen : Maks. 2.50%"
+    },
+    {
+     "field": "redemption_fee",
+     "value": "2.00",
+     "confidence": "high",
+     "evidence": "Biaya Pembelian yang Ditangguhkan : Tahun 1 : 2.00%; Tahun 2 : 1.00%; Tahun 3 : 0.00%"
+    },
+    {
+     "field": "aum",
+     "value": "20331408.11",
+     "confidence": "high",
+     "evidence": "Total Nilai Aktiva Bersih : USD20,331,408.11"
+    },
+    {
+     "field": "equity_alloc",
+     "value": "89.82",
+     "confidence": "high",
+     "evidence": "% portfolio\nSaham : 89.82%"
+    }
+   ],
+   "_model": "gpt-6.1-sol",
+   "_request_id": null,
+   "_api": "anthropic",
+   "_input": "PDF dikirim sebagai 2 gambar halaman"
+  }
+ ],
+ "saves": [
+  {
+   "at": "2026-11-12T06:57:36+00:00",
+   "fund_id": "PD1245",
+   "source_url": "upload:MGIF-factsheet.pdf",
+   "as_of_date": "2026-10-31",
+   "rows": [
+    {
+     "fund_id": "PD1245",
+     "field": "mgmt_fee",
+     "value": "2.5",
+     "source_url": "upload:MGIF-factsheet.pdf",
+     "as_of_date": "2026-10-31"
+    },
+    {
+     "fund_id": "PD1245",
+     "field": "redemption_fee",
+     "value": "2",
+     "source_url": "upload:MGIF-factsheet.pdf",
+     "as_of_date": "2026-10-31"
+    },
+    {
+     "fund_id": "PD1245",
+     "field": "aum",
+     "value": "20331408.11",
+     "source_url": "upload:MGIF-factsheet.pdf",
+     "as_of_date": "2026-10-31"
+    },
+    {
+     "fund_id": "PD1245",
+     "field": "equity_alloc",
+     "value": "89.82",
+     "source_url": "upload:MGIF-factsheet.pdf",
+     "as_of_date": "2026-10-31"
+    }
+   ]
+  }
+ ]
+}

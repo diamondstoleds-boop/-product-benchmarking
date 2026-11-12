@@ -260,6 +260,49 @@ aside.drawer.open { transform: none; }
 #tip b { display: block; font-size: 12.5px; margin-bottom: 2px; }
 #tip .r { display: flex; justify-content: space-between; gap: 14px; opacity: .85; }
 
+/* ---------- uploader */
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: .55; cursor: progress; }
+pre.code { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); font-size: 12.5px; overflow-x: auto; }
+.drop { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 30px 16px; border: 1.5px dashed var(--line-strong); border-radius: 18px; background: var(--surface); color: var(--ink-2); cursor: pointer; transition: border-color .2s ease, background .2s ease; }
+.drop:hover, .drop:focus-visible, .drop.over { border-color: var(--accent); background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface)); outline: none; }
+.drop b { color: var(--ink); font-weight: 600; }
+.drop span { font-size: 12px; color: var(--ink-3); }
+.drop.busy { pointer-events: none; opacity: .7; }
+.up-msg { margin-top: 12px; padding: 10px 14px; border-radius: 12px; font-size: 13px; background: var(--surface-2); color: var(--ink-2); display: flex; gap: 10px; align-items: center; }
+.up-msg.err { background: color-mix(in srgb, var(--crit) 12%, var(--surface)); color: var(--ink); }
+.up-msg.ok { background: color-mix(in srgb, var(--good) 12%, var(--surface)); color: var(--ink); }
+.spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line-strong); border-top-color: var(--accent); animation: spin .8s linear infinite; flex: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.up-review { margin-top: 14px; }
+.up-preview #up-prev img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
+.up-preview #up-prev iframe { width: 100%; height: 72vh; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.up-form { display: grid; gap: 10px; }
+.up-form label { display: grid; gap: 4px; font-size: 12px; color: var(--ink-3); font-weight: 550; }
+.up-form input, .up-tbl input, .up-add select { border: 1px solid var(--line); background: var(--surface); border-radius: 9px; padding: 7px 10px; outline: none; width: 100%; min-width: 0; color: var(--ink); }
+.up-form input:focus, .up-tbl input:focus, .up-add select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.up-form small { font-weight: 450; color: var(--ink-3); }
+.up-form small button { border: 0; background: none; padding: 0; color: var(--accent); cursor: pointer; font-size: 12px; text-decoration: underline; }
+.up-tbl tbody tr { cursor: default; animation: none; }
+.up-tbl tbody tr:hover { background: transparent; }
+.up-tbl tbody tr.off td:not(:first-child) { opacity: .45; }
+.up-tbl td { vertical-align: top; }
+.up-tbl td:first-child { width: 28px; padding-top: 14px; }
+.up-tbl .fl { font-weight: 560; color: var(--ink); }
+.up-tbl .fl small, .up-tbl .ev { display: block; font-size: 11.5px; color: var(--ink-3); font-weight: 400; margin-top: 2px; }
+.up-tbl .ev { font-style: italic; overflow-wrap: anywhere; }
+.up-tbl td.val { min-width: 130px; }
+.conf { font-size: 11px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; display: inline-block; margin-top: 6px; }
+.conf.high { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
+.conf.medium { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
+.conf.manual { background: var(--surface-2); color: var(--ink-3); }
+.conf.low { background: color-mix(in srgb, var(--crit) 14%, transparent); color: var(--crit); }
+.up-add { margin-top: 10px; }
+.up-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.up-done { margin-top: 12px; font-size: 13px; color: var(--ink-2); }
+.up-done pre { max-height: 220px; overflow: auto; font-size: 11.5px; white-space: pre-wrap; }
+
 footer { padding-block: 36px 48px; color: var(--ink-3); font-size: 12px; }
 footer .disc { font-weight: 600; color: var(--ink-2); }
 
@@ -363,6 +406,44 @@ footer .disc { font-weight: 600; color: var(--ink-2); }
     <div class="grid-even">
       <div class="card"><h3>Watchlist produk OCBC</h3><p class="cap" id="wl-cap"></p><div class="list" id="wl"></div></div>
       <div class="card"><h3>Gap panel</h3><p class="cap">Peer group tanpa produk OCBC di Q1 skor total</p><div class="list" id="gap"></div></div>
+    </div>
+  </section>
+
+  <section id="sec-upload">
+    <div class="sec-head"><div><h2>Unggah fact sheet</h2><p>Gambar atau PDF fact sheet dibaca LLM, Anda cek angkanya, lalu disimpan ke <code>factsheet.csv</code> dengan nama file sebagai sumbernya.</p></div><span class="pill" id="up-status">Memeriksa server…</span></div>
+    <div class="card" id="up-offline" hidden>
+      <h3>Uploader belum aktif</h3>
+      <p class="cap" style="margin:4px 0 10px">Dashboard ini dibuka sebagai file. Uploader butuh server lokal (API key LLM disimpan di server, tidak di file ini).</p>
+      <pre class="code">python scripts/factsheet_server.py --period <span id="up-period"></span></pre>
+      <p class="cap" style="margin:10px 0 0">Lalu buka <code>http://127.0.0.1:8765/</code>. Isi <code>LLM_BASE_URL</code>, <code>LLM_API_KEY</code>, dan <code>LLM_MODEL</code> di <code>.env</code> di root repo (contoh: <code>.env.example</code>).</p>
+    </div>
+    <div id="up-app" hidden>
+      <label class="drop" id="drop" tabindex="0">
+        <input type="file" id="up-file" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf" hidden>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        <b>Tarik file ke sini, klik untuk memilih, atau tempel (Ctrl+V)</b>
+        <span>PNG · JPG · WEBP · PDF, maks 25 MB · satu produk per file</span>
+      </label>
+      <div class="up-msg" id="up-msg" hidden></div>
+      <div class="grid-2 up-review" id="up-review" hidden>
+        <div class="card up-preview"><h3 id="up-fname">Pratinjau</h3><p class="cap">Bandingkan angka di kanan dengan dokumen ini sebelum menyimpan.</p><div id="up-prev"></div></div>
+        <div class="card">
+          <h3>Cek &amp; simpan</h3>
+          <p class="cap" id="up-meta"></p>
+          <div class="up-form">
+            <label>Produk (fund_id)<input id="up-fund" list="up-funds" placeholder="Ketik nama produk…" autocomplete="off"><datalist id="up-funds"></datalist><small id="up-suggest"></small></label>
+            <label>Sumber<input id="up-src" readonly tabindex="-1"><small>Disimpan sebagai file asli di <code>factsheet_uploads/</code>; tidak perlu URL.</small></label>
+            <label>Tanggal posisi data (as_of_date)<input id="up-asof" type="date"></label>
+          </div>
+          <div class="tbl-wrap" style="margin-top:12px"><table class="up-tbl"><thead><tr><th></th><th>Field</th><th>Nilai</th><th>Yakin</th></tr></thead><tbody id="up-rows"></tbody></table></div>
+          <div class="up-add"><select id="up-addsel"><option value="">+ Tambah field manual…</option></select></div>
+          <div class="up-actions">
+            <button class="btn primary" id="up-save">Simpan ke factsheet.csv</button>
+            <button class="btn" id="up-reset">Batal</button>
+          </div>
+          <div class="up-done" id="up-done" hidden></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -892,13 +973,157 @@ function renderData() {
   reveal($("#cov-card")); reveal($("#gapf-card"));
 }
 
+// ---------- fact sheet uploader (aktif hanya bila dibuka lewat scripts/factsheet_server.py)
+const FL = {
+  mgmt_fee: "Management fee (% p.a.)", subscription_fee: "Subscription fee (%)", redemption_fee: "Redemption fee (%)",
+  total_expense: "Total expense / TER (% p.a.)", aum: "AUM (mata uang produk)", units: "Unit penyertaan beredar",
+  portfolio_ytm: "YTM portofolio (%)", modified_duration: "Modified duration (tahun)", avg_credit_rating: "Rating kredit rata-rata",
+  govt_share: "Obligasi pemerintah (%)", corp_share: "Obligasi korporasi (%)", equity_alloc: "Alokasi saham (%)",
+  bond_alloc: "Alokasi obligasi (%)", top5_placement_conc: "Konsentrasi top-5 penempatan (%)", top10_concentration: "Konsentrasi top-10 efek (%)",
+  benchmark_series: "Benchmark (nama seri di market.csv)", event_mi_change: "Event: MI berganti", event_fee_change: "Event: fee berubah",
+  event_policy_change: "Event: kebijakan investasi berubah",
+};
+const up = { cfg: null, file: null, url: null, uploadId: null, model: null, rows: [] };
+const fundLabel = (f) => `${f.name} · ${f.id}`;
+function upMsg(html, kind = "") { const el = $("#up-msg"); el.hidden = !html; el.className = "up-msg " + kind; el.innerHTML = html; }
+function fundIdFromInput() {
+  const v = $("#up-fund").value.trim(), m = v.match(/·\s*(\S+)$/);
+  const id = m ? m[1] : v;
+  return byId[id] ? id : null;
+}
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  const j = await r.json().catch(() => ({ error: `HTTP ${r.status}` }));
+  if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+  return j;
+}
+async function initUploader() {
+  $("#up-period").textContent = D.period;
+  if (!location.protocol.startsWith("http")) return upOffline();
+  try { up.cfg = await api("/api/health"); } catch (e) { return upOffline(); }
+  $("#up-app").hidden = false;
+  $("#up-status").textContent = up.cfg.llm_ready ? `LLM: ${up.cfg.model} @ ${up.cfg.endpoint.replace(/^https?:\/\//, "")}` : "LLM belum dikonfigurasi (.env)";
+  $("#up-status").style.color = up.cfg.llm_ready ? "" : "var(--crit)";
+  $("#up-funds").innerHTML = [...D.funds].sort((a, b) => b.ocbc - a.ocbc || a.name.localeCompare(b.name)).map((f) => `<option value="${esc(fundLabel(f))}">`).join("");
+  if (!up.cfg.llm_ready) upMsg("Isi <code>LLM_API_KEY</code> di <code>.env</code> di root repo, lalu jalankan ulang server. File tetap bisa dipilih, tetapi ekstraksi akan gagal.", "err");
+}
+function upOffline() { $("#up-offline").hidden = false; $("#up-status").textContent = "Mode file (offline)"; }
+
+const drop = $("#drop");
+drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("#up-file").click(); } });
+$("#up-file").addEventListener("change", (e) => { if (e.target.files[0]) handleFile(e.target.files[0]); e.target.value = ""; });
+["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", (e) => { const f = e.dataTransfer.files[0]; if (f) handleFile(f); });
+addEventListener("paste", (e) => {
+  if ($("#up-app").hidden || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
+  const f = [...(e.clipboardData?.files || [])][0]; if (f) handleFile(f);
+});
+
+const OK_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif", "application/pdf"];
+async function handleFile(file) {
+  if (!OK_TYPES.includes(file.type)) return upMsg(`Format <b>${esc(file.type || file.name)}</b> tidak didukung. Pakai PNG, JPG, WEBP, GIF, atau PDF.`, "err");
+  if (file.size > 25 * 1024 * 1024) return upMsg("File lebih dari 25 MB.", "err");
+  resetReview();
+  up.file = file; up.url = URL.createObjectURL(file);
+  drop.classList.add("busy");
+  upMsg(`<span class="spin"></span> Membaca <b>${esc(file.name)}</b> dengan ${esc(up.cfg.model)}… biasanya 10–60 detik.`);
+  try {
+    const b64 = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(file); });
+    const j = await api("/api/ocr", { period: D.period, media_type: file.type, data_b64: b64, filename: file.name });
+    up.uploadId = j.upload_id; up.model = j.ocr._model;
+    showReview(j.ocr, j.suggest || []);
+    upMsg("");
+  } catch (e) {
+    upMsg(`Ekstraksi gagal: ${esc(e.message)}`, "err");
+  } finally { drop.classList.remove("busy"); }
+}
+
+function showReview(o, suggest) {
+  $("#up-review").hidden = false;
+  $("#up-fname").textContent = up.file.name;
+  $("#up-src").value = "upload:" + up.uploadId;
+  $("#up-prev").innerHTML = up.file.type === "application/pdf" ? `<iframe src="${up.url}" title="Pratinjau PDF"></iframe>` : `<img src="${up.url}" alt="Pratinjau fact sheet">`;
+  const bits = [o.fund_name && `Terbaca: <b>${esc(o.fund_name)}</b>`, o.fund_manager && esc(o.fund_manager), o.currency].filter(Boolean);
+  $("#up-meta").innerHTML = bits.join(" · ") + (o.notes ? `<br><span style="color:var(--warn)">Catatan LLM: ${esc(o.notes)}</span>` : "");
+  const best = suggest[0];
+  if (best && byId[best.fund_id]) $("#up-fund").value = fundLabel(byId[best.fund_id]);
+  $("#up-suggest").innerHTML = suggest.length > 1
+    ? "Kandidat lain: " + suggest.slice(1).filter((s) => byId[s.fund_id]).map((s) => `<button type="button" data-fid="${esc(s.fund_id)}">${esc(byId[s.fund_id].name)}</button>`).join(" · ")
+    : suggest.length ? "Dicocokkan otomatis dari nama — pastikan kelas unitnya benar." : "Tidak ada produk yang cocok otomatis — pilih manual.";
+  $("#up-suggest").querySelectorAll("[data-fid]").forEach((b) => b.addEventListener("click", () => { $("#up-fund").value = fundLabel(byId[b.dataset.fid]); }));
+  $("#up-asof").value = /^\d{4}-\d{2}-\d{2}$/.test(o.as_of_date || "") ? o.as_of_date : "";
+  up.rows = (o.fields || []).map((f) => ({ ...f, on: f.confidence !== "low" }));
+  renderUpRows();
+}
+
+function renderUpRows() {
+  const have = new Set(up.rows.map((r) => r.field));
+  $("#up-rows").innerHTML = up.rows.length ? up.rows.map((r, i) => `<tr class="${r.on ? "" : "off"}">
+    <td><input type="checkbox" data-i="${i}" ${r.on ? "checked" : ""} aria-label="Simpan ${esc(r.field)}"></td>
+    <td class="fl">${esc(FL[r.field] || r.field)}<small>${esc(r.field)}</small>${r.evidence ? `<span class="ev">“${esc(r.evidence)}”</span>` : ""}</td>
+    <td class="val"><input data-v="${i}" value="${esc(r.value)}" aria-label="Nilai ${esc(r.field)}"></td>
+    <td><span class="conf ${esc(r.confidence)}">${{ high: "tinggi", medium: "sedang", low: "rendah", manual: "manual" }[r.confidence] || esc(r.confidence)}</span></td>
+  </tr>`).join("") : `<tr><td colspan="4"><div class="empty" style="min-height:80px">LLM tidak menemukan field yang dikenali. Tambahkan manual di bawah bila perlu.</div></td></tr>`;
+  $("#up-rows").querySelectorAll("[data-i]").forEach((c) => c.addEventListener("change", () => { up.rows[c.dataset.i].on = c.checked; c.closest("tr").classList.toggle("off", !c.checked); }));
+  $("#up-rows").querySelectorAll("[data-v]").forEach((c) => c.addEventListener("input", () => { up.rows[c.dataset.v].value = c.value; }));
+  const all = Object.keys(up.cfg.field_help);
+  $("#up-addsel").innerHTML = `<option value="">+ Tambah field manual…</option>` + all.filter((k) => !have.has(k)).map((k) => `<option value="${k}">${esc(FL[k] || k)}</option>`).join("");
+}
+$("#up-addsel").addEventListener("change", (e) => {
+  const k = e.target.value; if (!k) return;
+  up.rows.push({ field: k, value: "", confidence: "manual", evidence: up.cfg.field_help[k], on: true });
+  renderUpRows();
+  $(`[data-v="${up.rows.length - 1}"]`)?.focus();
+});
+
+function resetReview() {
+  if (up.url) URL.revokeObjectURL(up.url);
+  Object.assign(up, { file: null, url: null, uploadId: null, model: null, rows: [] });
+  $("#up-review").hidden = true; $("#up-done").hidden = true; $("#up-done").innerHTML = "";
+  $("#up-fund").value = ""; $("#up-src").value = ""; $("#up-asof").value = ""; $("#up-save").disabled = false;
+}
+$("#up-reset").addEventListener("click", () => { resetReview(); upMsg(""); });
+
+$("#up-save").addEventListener("click", async () => {
+  const fid = fundIdFromInput();
+  const rows = up.rows.filter((r) => r.on).map((r) => ({ field: r.field, value: String(r.value).trim() }));
+  const errs = [];
+  if (!fid) errs.push("pilih produk dari daftar");
+  if (!$("#up-asof").value) errs.push("isi tanggal posisi data");
+  if (!rows.length) errs.push("centang minimal satu field");
+  if (rows.some((r) => !r.value)) errs.push("ada field tercentang yang nilainya kosong");
+  if (errs.length) return upMsg("Belum bisa disimpan: " + errs.join("; ") + ".", "err");
+  $("#up-save").disabled = true;
+  try {
+    const j = await api("/api/factsheet/save", { period: D.period, upload_id: up.uploadId, fund_id: fid, as_of_date: $("#up-asof").value, rows, model: up.model });
+    upMsg(`Tersimpan: <b>${j.saved}</b> angka untuk <b>${esc(byId[fid].name)}</b> di <code>${esc(j.file)}</code> (sumber <code>${esc(j.source)}</code>)${j.replaced ? ` (${j.replaced} baris lama diganti)` : ""}.`, "ok");
+    $("#up-done").hidden = false;
+    $("#up-done").innerHTML = `Skor dan dashboard belum memakai angka baru. <button class="btn" id="up-rebuild">Hitung ulang skor &amp; dashboard</button> atau unggah fact sheet berikutnya.`;
+    $("#up-rebuild").addEventListener("click", runRebuild);
+  } catch (e) {
+    upMsg(`Gagal menyimpan: ${esc(e.message)}`, "err");
+    $("#up-save").disabled = false;
+  }
+});
+
+async function runRebuild() {
+  const b = $("#up-rebuild"); b.disabled = true;
+  upMsg(`<span class="spin"></span> Menjalankan collect → clean → score → report → dashboard…`);
+  try {
+    const j = await api("/api/rebuild", { period: D.period });
+    if (j.ok) { upMsg("Selesai. Memuat ulang dashboard…", "ok"); setTimeout(() => location.reload(), 600); }
+    else { upMsg(`Gagal di tahap <b>${esc(j.step)}</b>.`, "err"); $("#up-done").innerHTML = `<pre class="code">${esc(j.log)}</pre>`; }
+  } catch (e) { upMsg(`Gagal: ${esc(e.message)}`, "err"); b.disabled = false; }
+}
+
 // ---------- events
 $("#metric").addEventListener("change", (e) => { state.metric = e.target.value; state.sort = null; renderPg(false); });
 let qt; $("#q").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value; renderTable(); }, 120); });
 $("#only-ocbc").addEventListener("change", (e) => { state.only = e.target.checked; renderTable(); });
 let rt, lastW = innerWidth; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(innerWidth - lastW) > 40) { lastW = innerWidth; renderSwarm(true); } }, 200); });
 
-renderMap(); renderPg(true); renderWatch(); renderData();
+renderMap(); renderPg(true); renderWatch(); renderData(); initUploader();
 })();
 </script>
 </body>

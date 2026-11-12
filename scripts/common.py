@@ -64,7 +64,27 @@ def domain_allowed(url: str, cfg: dict) -> bool:
     return any(host == d or host.endswith("." + d) for d in allowed_domains(cfg))
 
 
+UPLOAD_PREFIX = "upload:"
+
+
+def upload_source_ok(url: str, period: str) -> bool:
+    """Sumber fact sheet hasil unggah dashboard: 'upload:<nama file>' yang ada di data/raw/<period>/factsheet_uploads/."""
+    if not isinstance(url, str) or not url.startswith(UPLOAD_PREFIX):
+        return False
+    name = url[len(UPLOAD_PREFIX):]
+    if not name or "/" in name or "\\" in name or name.startswith("."):
+        return False
+    return (raw_dir(period) / "factsheet_uploads" / name).is_file()
+
+
+def factsheet_source_ok(url: str, cfg: dict, period: str) -> bool:
+    """Baris factsheet valid bila source_url di allowlist ATAU merujuk file fact sheet yang diunggah."""
+    return domain_allowed(url, cfg) or upload_source_ok(url, period)
+
+
 def source_type_of(url: str) -> str:
+    if isinstance(url, str) and url.startswith(UPLOAD_PREFIX):
+        return "fact_sheet_mi"   # fact sheet MI yang diunggah lewat dashboard
     host = (urlparse(url).hostname or "").lower()
     if host.endswith("ojk.go.id"):
         return "ojk_prospektus"

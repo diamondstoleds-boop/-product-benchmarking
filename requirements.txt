@@ -2,3 +2,6 @@ pandas>=2.0
 pyyaml>=6.0
 numpy>=1.24
 xlrd>=2.0  # hanya untuk scripts/import_ocbc_list.py
+anthropic>=2.8  # hanya untuk scripts/factsheet_server.py (OCR fact sheet)
+pypdfium2>=4.30  # factsheet_server.py: PDF -> gambar untuk endpoint LLM tanpa dukungan PDF
+pillow>=10.0     # idem
