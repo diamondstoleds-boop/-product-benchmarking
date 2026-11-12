@@ -99,6 +99,7 @@ class PipelineTest(unittest.TestCase):
         cls.dashboard = (root / "reports" / f"{PERIOD}.html").read_text()
         cls.sources = pd.read_csv(root / "data" / PERIOD / "sources.csv")
         cls.gaps = pd.read_csv(root / "data" / PERIOD / "data_gaps.csv")
+        cls.fields = pd.read_csv(root / "data" / PERIOD / "clean" / "fields.csv", dtype={"fund_id": str})
         cls.funds = pd.read_csv(root / "config/funds.csv", dtype=str)
 
     @classmethod
@@ -165,8 +166,9 @@ class PipelineTest(unittest.TestCase):
         self.assertFalse(pd.isna(row["beta"]))  # beta vs benchmark_series MSCI_TEST
 
     def test_factsheet_priority_and_rejection(self):
-        self.assertEqual(self.s.loc["PD3", "mgmt_fee"], 1.5)    # fact sheet MI mengalahkan Pasardana
-        self.assertEqual(self.s.loc["PD4", "mgmt_fee"], 2.0)    # domain tak jelas ditolak -> Pasardana
+        fee = self.fields[self.fields["field"] == "mgmt_fee"].set_index("fund_id")["value"].astype(float)
+        self.assertEqual(fee["PD3"], 1.5)    # fact sheet MI mengalahkan Pasardana
+        self.assertEqual(fee["PD4"], 2.0)    # domain tak jelas ditolak -> Pasardana
         self.assertTrue((self.gaps["reason"].str.contains("di luar allowlist")).any())
 
     def test_every_number_has_source(self):
@@ -186,6 +188,10 @@ class PipelineTest(unittest.TestCase):
             self.assertIn(h, self.report)
         self.assertIn("🔷 **Saham Test 3**", self.report)
         self.assertIn("Perubahan fee", self.report)   # event watchlist dari fact sheet
+
+    def test_fee_not_scored(self):
+        self.assertNotIn("F_biaya", self.s.columns)
+        self.assertNotIn("mgmt_fee", self.s.columns)
 
     def test_dashboard_embeds_scores(self):
         self.assertNotIn("/*__DATA__*/null", self.dashboard)

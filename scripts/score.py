@@ -115,13 +115,15 @@ def annualize(total_return, years):
     return (1 + total_return) ** (1 / years) - 1
 
 
-def compute_metrics(D, row, ledger, r12_pct):
+def compute_metrics(D, row, ledger, r12_pct, configured):
     fid, ccy, cat = row["fund_id"], row["currency"], row["category"]
     m, why = {}, {}
     src = D.nav_src.get(fid, "")
     as_of = D.end.date().isoformat()
 
     def put(name, value, reason=None, url=None, asof=None):
+        if name not in configured:          # metrik tidak ada di scoring.yaml -> tidak dihitung/dicatat
+            return
         if value is None or (isinstance(value, float) and (math.isnan(value) or math.isinf(value))):
             m[name] = np.nan
             why[name] = reason or "tidak tersedia"
@@ -216,7 +218,7 @@ def compute_metrics(D, row, ledger, r12_pct):
     u12, _ = D.hist_num(fid, "units", shift_period(D.period, -12))
     put("unit_trend_1y", None if u0 is None or not u12 else u0 / u12 - 1, "Unit 12 bulan lalu tidak tersedia")
 
-    # F. Biaya
+    # Biaya (hanya bila metriknya terdaftar di scoring.yaml)
     for k in ("mgmt_fee", "subscription_fee", "redemption_fee", "total_expense"):
         v, r = D.num(fid, k)
         put(k, v, "Tidak tersedia di fact sheet/prospektus", r.source_url if r is not None else None,
@@ -359,9 +361,10 @@ def main():
     uni = D.uni.copy()
     r12_pct = rolling12_percentiles(D, uni, cfg)
 
+    configured = {m for cat in cfg["peer_groups"]["categories"] for ms in metric_spec(cfg, cat).values() for m in ms}
     recs, reasons = [], {}
     for _, row in uni.iterrows():
-        m, why = compute_metrics(D, row, ledger, r12_pct)
+        m, why = compute_metrics(D, row, ledger, r12_pct, configured)
         recs.append({"fund_id": row["fund_id"], **m})
         reasons[row["fund_id"]] = why
     met = pd.DataFrame(recs).set_index("fund_id")

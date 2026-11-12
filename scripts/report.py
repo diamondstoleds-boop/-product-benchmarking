@@ -84,8 +84,8 @@ def peer_group_section(g, cfg, metrics_order):
     if not has_total:
         lines += ["*Skor total belum dapat dihitung (cakupan data < ambang); urutan berdasarkan AUM.*", ""]
     rank_map = {fid: i + 1 for i, fid in enumerate(pool["fund_id"])} if has_total else {}
-    pcols = list(PILLAR_LABEL)
-    hdr = ["#", "Produk", "MI", "AUM", "Skor", "★", "Q", "Status"] + [PILLAR_LABEL[p].split()[0] for p in pcols]
+    pcols = list(cfg["pillars"])
+    hdr = ["#", "Produk", "MI", "AUM", "Skor", "★", "Q", "Status"] + [PILLAR_LABEL.get(p, p).split()[0] for p in pcols]
     lines.append("| " + " | ".join(hdr) + " |")
     lines.append("|" + "---|" * len(hdr))
     for _, r in show.iterrows():
@@ -219,9 +219,9 @@ def main():
         exec_pts.append(f"**Kekuatan:** {len(q1)} produk OCBC di Q1 skor total peer group-nya, mis. "
                         + ", ".join(q1.sort_values("total_score", ascending=False)["fund_name"].head(3)) + ".")
     else:
-        fee_q = oc["F_biaya"].notna().sum()
-        exec_pts.append(f"**Pilar yang sudah terbaca:** biaya (fee maksimum prospektus) untuk {fee_q} produk OCBC, "
-                        f"AUM & kualitas MI dari snapshot Pasardana; pilar kinerja/risiko/konsistensi menunggu NAB historis.")
+        read = [PILLAR_LABEL.get(k, k) for k in cfg["pillars"] if k in oc and oc[k].notna().any()]
+        exec_pts.append(f"**Pilar yang sudah terbaca:** {', '.join(read) or 'belum ada'} (dari snapshot Pasardana); "
+                        f"pilar kinerja/risiko/konsistensi menunggu NAB historis.")
     exec_pts.append(f"**Watchlist:** {len(wl)} pemicu pada produk OCBC"
                     + ("" if can_q4 else " (aturan Q4 3 bulan & turun bintang belum bisa dievaluasi: riwayat skor < 3 bulan)")
                     + ".")
@@ -239,8 +239,8 @@ def main():
 
     L += ["## 2. Ranking & quartile heatmap per peer group", "",
           f"Tabel menampilkan {TOP_N} teratas peer pool + semua produk OCBC. Flag: `S` syariah, `I` index fund, "
-          "`E` ETF. Kolom A–H = skor pilar (0–100, makin tinggi makin baik). "
-          "Singkatan metrik: " + ", ".join(f"{v}={k}" for k, v in METRIC_ABBR.items()) + ".", ""]
+          "`E` ETF. Kolom huruf = skor pilar (0–100, makin tinggi makin baik). "
+          "Singkatan metrik: " + ", ".join(f"{v}={k}" for k, v in METRIC_ABBR.items() if k in metrics_order) + ".", ""]
     for pg in order:
         g = s[s["peer_group"] == pg]
         if len(g):
