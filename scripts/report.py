@@ -109,6 +109,36 @@ def peer_group_section(g, cfg, metrics_order):
     return lines
 
 
+def compute_watchlist(P, cfg, oc, prev1, prev2):
+    """Pemicu watchlist produk OCBC (aturan di scoring.yaml) -> list (row, alasan, detail)."""
+    wl = []
+    wl_cfg = cfg["watchlist"]
+    can_q4 = prev1 is not None and prev2 is not None
+    can_star = prev1 is not None
+    for _, r in oc.iterrows():
+        fid = r["fund_id"]
+        if can_q4:
+            qs = [r["total_q"]] + [p.set_index("fund_id")["total_q"].get(fid, np.nan) for p in (prev1, prev2)]
+            if all(pd.notna(x) and int(x) == 4 for x in qs):
+                wl.append((r, "Q4 skor total 3 bulan berturut-turut", ""))
+        if can_star:
+            ps = prev1.set_index("fund_id")["stars"].get(fid, np.nan)
+            if pd.notna(ps) and pd.notna(r["stars"]) and ps - r["stars"] >= wl_cfg["star_drop_min"]:
+                wl.append((r, f"Turun {int(ps - r['stars'])} bintang", f"{stars(ps)} → {stars(r['stars'])}"))
+        if pd.notna(r["aum_change_6m"]) and r["aum_change_6m"] < -wl_cfg["aum_drop_pct_6m"] / 100:
+            wl.append((r, "AUM turun > 25% dalam 6 bulan", f"{r['aum_change_6m']:.1%}"))
+    fs = read_csv_if(raw_dir(P) / "factsheet.csv", dtype=str)
+    if fs is not None:
+        ev = fs[fs["field"].str.startswith("event_") & fs["value"].str.upper().str.startswith("Y")]
+        for _, e in ev.iterrows():
+            r = oc[oc["fund_id"] == e["fund_id"]]
+            if len(r):
+                wl.append((r.iloc[0], {"event_mi_change": "Perubahan MI", "event_fee_change": "Perubahan fee",
+                                       "event_policy_change": "Perubahan kebijakan"}.get(e["field"], e["field"]),
+                           f"{e['value']} ([sumber]({e['source_url']}), {e['as_of_date']})"))
+    return wl
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--period", required=True)
@@ -136,31 +166,11 @@ def main():
                     metrics_order.append(m)
 
     # ---------------- watchlist
-    wl = []
-    wl_cfg = cfg["watchlist"]
+    wl = compute_watchlist(P, cfg, oc, prev1, prev2)
     can_q4 = prev1 is not None and prev2 is not None
     can_star = prev1 is not None
-    for _, r in oc.iterrows():
-        fid = r["fund_id"]
-        if can_q4:
-            qs = [r["total_q"]] + [p.set_index("fund_id")["total_q"].get(fid, np.nan) for p in (prev1, prev2)]
-            if all(pd.notna(x) and int(x) == 4 for x in qs):
-                wl.append((r, "Q4 skor total 3 bulan berturut-turut", ""))
-        if can_star:
-            ps = prev1.set_index("fund_id")["stars"].get(fid, np.nan)
-            if pd.notna(ps) and pd.notna(r["stars"]) and ps - r["stars"] >= wl_cfg["star_drop_min"]:
-                wl.append((r, f"Turun {int(ps - r['stars'])} bintang", f"{stars(ps)} → {stars(r['stars'])}"))
-        if pd.notna(r["aum_change_6m"]) and r["aum_change_6m"] < -wl_cfg["aum_drop_pct_6m"] / 100:
-            wl.append((r, "AUM turun > 25% dalam 6 bulan", f"{r['aum_change_6m']:.1%}"))
+    wl_cfg = cfg["watchlist"]
     fs = read_csv_if(raw_dir(P) / "factsheet.csv", dtype=str)
-    if fs is not None:
-        ev = fs[fs["field"].str.startswith("event_") & fs["value"].str.upper().str.startswith("Y")]
-        for _, e in ev.iterrows():
-            r = oc[oc["fund_id"] == e["fund_id"]]
-            if len(r):
-                wl.append((r.iloc[0], {"event_mi_change": "Perubahan MI", "event_fee_change": "Perubahan fee",
-                                       "event_policy_change": "Perubahan kebijakan"}.get(e["field"], e["field"]),
-                           f"{e['value']} ([sumber]({e['source_url']}), {e['as_of_date']})"))
     aum6_ok = oc["aum_change_6m"].notna().sum()
 
     # ---------------- gap panel

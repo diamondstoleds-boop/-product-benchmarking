@@ -9,3 +9,4 @@ python3 collect.py --period "$P"      # validasi ulang input terhadap funds.csv 
 python3 clean.py --period "$P"
 python3 score.py --period "$P"
 python3 report.py --period "$P"
+python3 dashboard.py --period "$P"

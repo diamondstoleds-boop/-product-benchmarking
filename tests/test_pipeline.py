@@ -92,10 +92,11 @@ class PipelineTest(unittest.TestCase):
         pd.DataFrame(fs, columns=["fund_id", "field", "value", "source_url", "as_of_date"]).to_csv(
             raw / "factsheet.csv", index=False)
 
-        for step in ("build_universe.py", "collect.py", "clean.py", "score.py", "report.py"):
+        for step in ("build_universe.py", "collect.py", "clean.py", "score.py", "report.py", "dashboard.py"):
             run(step, root)
         cls.s = pd.read_csv(root / "data" / PERIOD / "scores.csv", dtype={"fund_id": str}).set_index("fund_id")
         cls.report = (root / "reports" / f"{PERIOD}.md").read_text()
+        cls.dashboard = (root / "reports" / f"{PERIOD}.html").read_text()
         cls.sources = pd.read_csv(root / "data" / PERIOD / "sources.csv")
         cls.gaps = pd.read_csv(root / "data" / PERIOD / "data_gaps.csv")
         cls.funds = pd.read_csv(root / "config/funds.csv", dtype=str)
@@ -185,6 +186,16 @@ class PipelineTest(unittest.TestCase):
             self.assertIn(h, self.report)
         self.assertIn("🔷 **Saham Test 3**", self.report)
         self.assertIn("Perubahan fee", self.report)   # event watchlist dari fact sheet
+
+    def test_dashboard_embeds_scores(self):
+        self.assertNotIn("/*__DATA__*/null", self.dashboard)
+        start = self.dashboard.index("const D = ") + len("const D = ")
+        data = json.JSONDecoder().raw_decode(self.dashboard[start:])[0]
+        f = {x["id"]: x for x in data["funds"]}
+        self.assertEqual(len(f), len(self.s))
+        self.assertEqual(f["PD3"]["ocbc"], 2)
+        self.assertAlmostEqual(f["PD5"]["m"]["ret_3y_ann"][0], self.s.loc["PD5", "ret_3y_ann"], places=4)
+        self.assertIn("Internal use only", self.dashboard)
 
 
 if __name__ == "__main__":

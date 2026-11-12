@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__TITLE__</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f5f4f0;
+  --surface: #fcfcfb;
+  --surface-2: #f0efec;
+  --line: #e4e2dc;
+  --line-strong: #cfcdc5;
+  --ink: #141413;
+  --ink-2: #52514e;
+  --ink-3: #85837c;
+  --accent: #2a78d6;
+  --accent-soft: #e3eefb;
+  --peer: #b4b2aa;
+  --peer-strong: #8d8b84;
+  --shadow: 0 1px 2px rgba(20,20,19,.04), 0 8px 24px -12px rgba(20,20,19,.10);
+  /* quartile: diverging biru <-> merah, median = batas */
+  --q1: #256abf; --q1t: #ffffff;
+  --q2: #b7d3f6; --q2t: #0d366b;
+  --q3: #f6c4bf; --q3t: #6b1d1d;
+  --q4: #c63d3d; --q4t: #ffffff;
+  --qband1: rgba(37,106,191,.07); --qband2: rgba(37,106,191,.03);
+  --qband3: rgba(198,61,61,.03); --qband4: rgba(198,61,61,.06);
+  /* heat: sekuensial biru, skor pilar 0–100 */
+  --h1: #e6eefa; --h1t: #3d4b5e;
+  --h2: #cde2fb; --h2t: #1f3550;
+  --h3: #86b6ef; --h3t: #0d2747;
+  --h4: #2a78d6; --h4t: #ffffff;
+  --h5: #184f95; --h5t: #ffffff;
+  --good: #0ca30c; --warn: #b77a00; --crit: #d03b3b;
+  --star: #e2a400;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121211; --surface: #1a1a19; --surface-2: #232322; --line: #2d2d2b; --line-strong: #3d3d3a;
+    --ink: #f0efec; --ink-2: #c3c2b7; --ink-3: #8d8c84;
+    --accent: #3987e5; --accent-soft: #1a2c44; --peer: #5c5b56; --peer-strong: #7d7c75;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+    --q1: #3987e5; --q1t: #ffffff; --q2: #1f3a5c; --q2t: #b7d3f6;
+    --q3: #4d2525; --q3t: #f6c4bf; --q4: #e66767; --q4t: #1a0b0b;
+    --qband1: rgba(57,135,229,.10); --qband2: rgba(57,135,229,.04);
+    --qband3: rgba(230,103,103,.04); --qband4: rgba(230,103,103,.09);
+    --h1: #202a37; --h1t: #9aa7b8; --h2: #1f3a5c; --h2t: #cde2fb; --h3: #22508a; --h3t: #e6eefa;
+    --h4: #3987e5; --h4t: #ffffff; --h5: #86b6ef; --h5t: #0d2747;
+    --good: #3cc23c; --warn: #fab219; --crit: #e66767; --star: #f2b92a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121211; --surface: #1a1a19; --surface-2: #232322; --line: #2d2d2b; --line-strong: #3d3d3a;
+  --ink: #f0efec; --ink-2: #c3c2b7; --ink-3: #8d8c84;
+  --accent: #3987e5; --accent-soft: #1a2c44; --peer: #5c5b56; --peer-strong: #7d7c75;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+  --q1: #3987e5; --q1t: #ffffff; --q2: #1f3a5c; --q2t: #b7d3f6;
+  --q3: #4d2525; --q3t: #f6c4bf; --q4: #e66767; --q4t: #1a0b0b;
+  --qband1: rgba(57,135,229,.10); --qband2: rgba(57,135,229,.04);
+  --qband3: rgba(230,103,103,.04); --qband4: rgba(230,103,103,.09);
+  --h1: #202a37; --h1t: #9aa7b8; --h2: #1f3a5c; --h2t: #cde2fb; --h3: #22508a; --h3t: #e6eefa;
+  --h4: #3987e5; --h4t: #ffffff; --h5: #86b6ef; --h5t: #0d2747;
+  --good: #3cc23c; --warn: #fab219; --crit: #e66767; --star: #f2b92a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select { font: inherit; color: inherit; }
+.wrap { max-width: 1280px; margin: 0 auto; padding-inline: clamp(16px, 3vw, 32px); }
+
+/* ---------- header */
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+header.top .wrap { display: flex; align-items: center; gap: 16px; min-height: 60px; flex-wrap: wrap; padding-block: 8px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -.01em; }
+.brand-mark { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #000)); display: grid; place-items: center; }
+.brand-mark svg { width: 14px; height: 14px; }
+.brand small { font-weight: 450; color: var(--ink-3); }
+.top-meta { margin-left: auto; display: flex; align-items: center; gap: 12px; color: var(--ink-2); font-size: 13px; flex-wrap: wrap; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+.icon-btn { border: 1px solid var(--line); background: var(--surface); width: 34px; height: 34px; border-radius: 10px; cursor: pointer; display: grid; place-items: center; }
+.icon-btn:hover { border-color: var(--line-strong); }
+
+/* ---------- hero */
+.hero { padding-block: 36px 8px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: 11px; font-weight: 600; color: var(--ink-3); }
+h1 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.1; letter-spacing: -.025em; margin: 8px 0 10px; font-weight: 680; }
+.lede { color: var(--ink-2); max-width: 720px; margin: 0; }
+.notice { margin-top: 16px; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); font-size: 13px; }
+.notice b { color: var(--ink); }
+.notice .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); margin-top: 6px; }
+
+/* ---------- KPI */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 24px 0 8px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.kpi .lbl { font-size: 12px; color: var(--ink-3); font-weight: 550; }
+.kpi .val { font-size: 30px; font-weight: 680; letter-spacing: -.03em; margin-top: 4px; line-height: 1.1; }
+.kpi .sub { font-size: 12px; color: var(--ink-2); margin-top: 4px; }
+.kpi .spark { position: absolute; right: 14px; top: 14px; width: 54px; height: 22px; }
+
+/* ---------- sections & cards */
+section { padding-block: 28px 4px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+h2 { font-size: 19px; letter-spacing: -.015em; margin: 0; font-weight: 650; }
+.sec-head p { margin: 2px 0 0; color: var(--ink-2); font-size: 13px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 18px 20px; min-width: 0; }
+.card h3 { font-size: 14px; margin: 0 0 2px; font-weight: 620; }
+.card .cap { font-size: 12px; color: var(--ink-3); margin: 0 0 12px; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; }
+.stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.grid-even { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 14px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- peer group map */
+.pg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 12px; }
+.pg-card { text-align: left; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 12px; box-shadow: var(--shadow); transition: transform .25s ease, border-color .2s ease, box-shadow .25s ease; }
+.pg-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+.pg-card.active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow); }
+.pg-card .row1 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.pg-card .nm { font-weight: 620; }
+.pg-card .ct { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.pg-card .mini { display: block; width: 100%; height: 36px; margin: 10px 0 6px; overflow: visible; }
+.pg-card .foot { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--ink-2); }
+.st { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; white-space: nowrap; }
+.st i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+/* ---------- tabs & controls */
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.tab { border: 1px solid var(--line); background: var(--surface); padding: 7px 13px; border-radius: 999px; cursor: pointer; font-size: 13px; color: var(--ink-2); transition: all .2s ease; }
+.tab:hover { border-color: var(--line-strong); color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.tab .n { opacity: .6; margin-left: 4px; }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.field { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0 10px; height: 36px; }
+.field label { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.field select, .field input { border: 0; background: transparent; outline: none; height: 34px; min-width: 0; }
+.field input { width: 180px; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; font-size: 13px; color: var(--ink-2); }
+.toggle input { appearance: none; width: 32px; height: 18px; border-radius: 999px; background: var(--line-strong); position: relative; cursor: pointer; transition: background .2s; margin: 0; }
+.toggle input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .2s ease; }
+.toggle input:checked { background: var(--accent); }
+.toggle input:checked::after { transform: translateX(14px); }
+.badge-small { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line); }
+.banner { font-size: 12px; color: var(--ink-2); background: var(--surface-2); border-radius: 10px; padding: 8px 12px; margin-bottom: 12px; }
+
+/* ---------- charts */
+svg text { fill: var(--ink-3); font-size: 11px; }
+.swarm-wrap { position: relative; }
+.swarm .dot { transition: transform .9s cubic-bezier(.2,.8,.2,1), opacity .5s ease, r .2s ease; cursor: pointer; }
+.swarm .dot.peer { fill: var(--peer); stroke: var(--surface); stroke-width: 1.5; }
+.swarm .dot.ocbc { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.swarm .dot.cand { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; }
+.swarm .dot.sel { stroke: var(--ink); stroke-width: 2.5; }
+.swarm .dot:hover { stroke: var(--ink); }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.bar-anim { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); transition: transform 1s cubic-bezier(.2,.8,.2,1); }
+.in .bar-anim { transform: scaleX(1); }
+.fade { opacity: 0; transition: opacity .6s ease .3s; }
+.in .fade { opacity: 1; }
+.empty { display: grid; place-items: center; text-align: center; color: var(--ink-3); font-size: 13px; padding: 28px 12px; min-height: 140px; }
+
+/* ---------- table */
+.tbl-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+thead th { position: sticky; top: 0; background: var(--surface-2); color: var(--ink-2); font-weight: 600; font-size: 12px; text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; cursor: pointer; user-select: none; }
+thead th.num, td.num { text-align: right; }
+thead th.c, td.c { text-align: center; }
+thead th .arr { opacity: .4; margin-left: 3px; font-size: 10px; }
+thead th.sorted .arr { opacity: 1; color: var(--accent); }
+tbody td.num { white-space: nowrap; }
+tbody td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tbody tr { cursor: pointer; transition: background .15s ease; animation: rowin .5s ease both; }
+tbody tr:hover { background: var(--surface-2); }
+tbody tr.oc { background: color-mix(in srgb, var(--accent-soft) 55%, transparent); }
+tbody tr.oc:hover { background: var(--accent-soft); }
+tbody tr:last-child td { border-bottom: 0; }
+@keyframes rowin { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.fname { font-weight: 560; display: flex; align-items: center; gap: 6px; min-width: 220px; }
+.oc .fname { font-weight: 680; }
+.fmi { font-size: 11.5px; color: var(--ink-3); }
+.mark { flex: none; width: 9px; height: 9px; border-radius: 3px; background: var(--accent); transform: rotate(45deg); }
+.mark.cand { background: transparent; border: 2px solid var(--accent); }
+.tag { font-size: 10px; font-weight: 650; border-radius: 5px; padding: 0 5px; border: 1px solid var(--line-strong); color: var(--ink-2); line-height: 16px; }
+.qchip { display: inline-grid; place-items: center; min-width: 30px; height: 22px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+.q1 { background: var(--q1); color: var(--q1t); } .q2 { background: var(--q2); color: var(--q2t); }
+.q3 { background: var(--q3); color: var(--q3t); } .q4 { background: var(--q4); color: var(--q4t); }
+.qna { background: transparent; color: var(--ink-3); border: 1px dashed var(--line-strong); }
+.heat { display: inline-grid; place-items: center; width: 34px; height: 24px; border-radius: 6px; font-size: 11px; font-weight: 650; }
+.h1 { background: var(--h1); color: var(--h1t); } .h2 { background: var(--h2); color: var(--h2t); }
+.h3 { background: var(--h3); color: var(--h3t); } .h4 { background: var(--h4); color: var(--h4t); }
+.h5 { background: var(--h5); color: var(--h5t); }
+.hna { color: var(--ink-3); background: transparent; border: 1px dashed var(--line); font-weight: 450; }
+.sbar { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.sbar .trk { width: 64px; height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.sbar .fil { height: 100%; border-radius: 999px; background: var(--accent); transform-origin: left; animation: grow 1s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.stars { color: var(--star); letter-spacing: 1px; white-space: nowrap; }
+.stars .off { color: var(--line-strong); }
+.muted { color: var(--ink-3); }
+.delta-up { color: var(--good); font-weight: 600; } .delta-dn { color: var(--crit); font-weight: 600; }
+.more { display: flex; justify-content: center; padding: 10px; }
+.btn { border: 1px solid var(--line); background: var(--surface); padding: 7px 14px; border-radius: 10px; cursor: pointer; font-size: 13px; }
+.btn:hover { border-color: var(--line-strong); }
+
+/* ---------- lists */
+.list { display: flex; flex-direction: column; }
+.list .it { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.list .it:last-child { border-bottom: 0; }
+.list .it .grow { flex: 1; min-width: 0; }
+.list .it .t { font-weight: 560; }
+.list .it .d { font-size: 12px; color: var(--ink-3); }
+.hbar { display: grid; grid-template-columns: minmax(110px, 160px) 1fr 48px; gap: 10px; align-items: center; font-size: 12.5px; padding: 5px 0; }
+.hbar .trk { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.hbar .fil { height: 100%; border-radius: 999px; background: var(--accent); }
+.hbar .v { text-align: right; color: var(--ink-2); }
+
+/* ---------- drawer */
+.scrim { position: fixed; inset: 0; background: rgba(10,10,10,.28); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 40; }
+.scrim.open { opacity: 1; pointer-events: auto; }
+aside.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); background: var(--surface); border-left: 1px solid var(--line); z-index: 50; transform: translateX(104%); transition: transform .45s cubic-bezier(.2,.8,.2,1); overflow-y: auto; box-shadow: -24px 0 48px -24px rgba(0,0,0,.25); padding: calc(20px + env(safe-area-inset-top, 0px)) 24px calc(24px + env(safe-area-inset-bottom, 0px)); }
+aside.drawer.open { transform: none; }
+.dr-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.dr-head h3 { font-size: 19px; letter-spacing: -.015em; margin: 4px 0 4px; }
+.dr-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.dr-score { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; margin: 18px 0 8px; }
+.ring text.big { font-size: 26px; font-weight: 700; fill: var(--ink); }
+.ring text.sm { font-size: 10px; fill: var(--ink-3); }
+.ring .arc { transition: stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1); }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 13px; }
+.kv dt { color: var(--ink-3); } .kv dd { margin: 0; }
+.dr-sec { margin-top: 22px; }
+.dr-sec h4 { margin: 0 0 8px; font-size: 13px; font-weight: 650; }
+.mrow { display: grid; grid-template-columns: minmax(0, 1.4fr) 84px minmax(60px, 1fr) 34px; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 12.5px; }
+.mrow:last-child { border-bottom: 0; }
+.mrow .pt { height: 6px; border-radius: 999px; background: var(--surface-2); position: relative; overflow: hidden; }
+.mrow .pt b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: var(--accent); transform-origin: left; animation: grow 1s cubic-bezier(.2,.8,.2,1) both; }
+.mrow .v { text-align: right; }
+.pgroup { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); font-weight: 650; margin: 14px 0 2px; display: flex; justify-content: space-between; }
+
+/* ---------- tooltip */
+#tip { position: fixed; z-index: 60; pointer-events: none; background: var(--ink); color: var(--surface); padding: 8px 10px; border-radius: 10px; font-size: 12px; max-width: 280px; opacity: 0; transform: translateY(4px); transition: opacity .12s ease, transform .12s ease; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+#tip.on { opacity: 1; transform: none; }
+#tip b { display: block; font-size: 12.5px; margin-bottom: 2px; }
+#tip .r { display: flex; justify-content: space-between; gap: 14px; opacity: .85; }
+
+footer { padding-block: 36px 48px; color: var(--ink-3); font-size: 12px; }
+footer .disc { font-weight: 600; color: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+}
+@media (max-width: 560px) {
+  .field input { width: 120px; }
+  .dr-score { grid-template-columns: 1fr; justify-items: start; }
+  .hbar { grid-template-columns: 100px 1fr 40px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M1 12 L5 7 L8 9 L13 2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      Product Benchmarking <small>· Reksa Dana · WMA</small>
+    </div>
+    <div class="top-meta">
+      <span class="pill" id="m-period"></span>
+      <span class="pill" id="m-asof"></span>
+      <button class="icon-btn" id="theme" title="Ganti tema" aria-label="Ganti tema terang/gelap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow" id="h-eyebrow"></div>
+    <h1 id="h-title"></h1>
+    <p class="lede">Posisi setiap produk distribusi OCBC terhadap seluruh peer-nya: percentile &amp; quartile per metrik, skor 8 pilar, dan rating bintang. Klik produk mana pun untuk melihat rincian.</p>
+    <div class="notice" id="h-notice" hidden><span class="dot"></span><div></div></div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+
+  <section id="sec-map">
+    <div class="sec-head">
+      <div><h2>Peta peer group</h2><p>Titik biru = produk OCBC, ditempatkan pada posisi percentile-nya di peer group (kanan = lebih baik).</p></div>
+    </div>
+    <div class="pg-grid" id="pg-grid"></div>
+  </section>
+
+  <section id="sec-pg">
+    <div class="sec-head">
+      <div><h2 id="pg-title">Peer group</h2><p id="pg-sub"></p></div>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="controls">
+      <div class="field"><label for="metric">Ranking</label><select id="metric"></select></div>
+      <div class="field"><label for="q">Cari</label><input id="q" type="search" placeholder="Produk atau MI…" autocomplete="off"></div>
+      <label class="toggle"><input type="checkbox" id="only-ocbc"> Hanya OCBC</label>
+    </div>
+    <div class="banner" id="pg-banner" hidden></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Posisi dalam peer group</h3>
+        <p class="cap" id="swarm-cap"></p>
+        <div class="swarm-wrap" id="swarm"></div>
+        <div class="legend">
+          <span><i style="background:var(--accent)"></i>OCBC</span>
+          <span><i style="border:2px solid var(--accent);background:var(--surface)"></i>OCBC – kandidat (belum terverifikasi)</span>
+          <span><i style="background:var(--peer)"></i>Peer</span>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <h3>Skor pilar: OCBC vs peer</h3>
+          <p class="cap">Median skor pilar (0–100, makin tinggi makin baik)</p>
+          <div id="dumbbell"></div>
+          <div class="legend">
+            <span><i style="background:var(--accent)"></i>Median OCBC</span>
+            <span><i style="background:var(--peer-strong)"></i>Median peer pool</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Distribusi bintang</h3>
+          <p class="cap">Produk dirating di peer group ini</p>
+          <div id="stars-chart"></div>
+        </div>
+      </div>
+    </div>
+    <div style="height:14px"></div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div style="padding:16px 20px 10px">
+        <h3>Ranking &amp; quartile heatmap</h3>
+        <p class="cap" style="margin:0">Kolom A–H = skor pilar (0–100). Q = quartile skor total (atau metrik terpilih). Klik judul kolom untuk mengurutkan, klik baris untuk rincian.</p>
+      </div>
+      <div class="tbl-wrap" style="border:0;border-top:1px solid var(--line);border-radius:0">
+        <table id="tbl"><thead></thead><tbody></tbody></table>
+      </div>
+      <div class="more" id="more"></div>
+    </div>
+  </section>
+
+  <section id="sec-watch">
+    <div class="sec-head"><div><h2>Watchlist &amp; gap rak produk</h2><p id="wl-sub"></p></div></div>
+    <div class="grid-even">
+      <div class="card"><h3>Watchlist produk OCBC</h3><p class="cap" id="wl-cap"></p><div class="list" id="wl"></div></div>
+      <div class="card"><h3>Gap panel</h3><p class="cap">Peer group tanpa produk OCBC di Q1 skor total</p><div class="list" id="gap"></div></div>
+    </div>
+  </section>
+
+  <section id="sec-data">
+    <div class="sec-head"><div><h2>Kualitas data</h2><p>Setiap angka berasal dari sumber yang tercatat di <code>sources.csv</code>; data yang tidak tersedia = NA dan tercatat di <code>data_gaps.csv</code>.</p></div></div>
+    <div class="grid-even">
+      <div class="card" id="cov-card"><h3>Cakupan skor pilar</h3><p class="cap">% produk yang skor pilarnya dapat dihitung</p><div id="cov"></div></div>
+      <div class="card" id="gapf-card"><h3>Field paling sering kosong</h3><p class="cap">Jumlah produk dengan data NA</p><div id="gapf"></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="disc" id="disc"></div>
+    <div id="foot-meta" style="margin-top:6px"></div>
+  </footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="Rincian produk"></aside>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const D = /*__DATA__*/null;
+(() => {
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const NS = "http://www.w3.org/2000/svg";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const nf1 = new Intl.NumberFormat("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const nf2 = new Intl.NumberFormat("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const nf0 = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 });
+const isNum = (v) => typeof v === "number" && isFinite(v);
+const PL = Object.fromEntries(D.pillars.map((p) => [p.key, p.label]));
+const PSHORT = Object.fromEntries(D.pillars.map((p) => [p.key, p.key[0]]));
+const NA3 = [null, null, null];
+const M = (f, k) => f.m[k] || NA3;
+const byId = Object.fromEntries(D.funds.map((f) => [f.id, f]));
+
+// ---------- theme
+try { const t = localStorage.getItem("wma-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+$("#theme").addEventListener("click", () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const nxt = cur === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = nxt;
+  try { localStorage.setItem("wma-theme", nxt); } catch (e) {}
+});
+
+// ---------- formatting
+function money(v, ccy) {
+  if (!isNum(v)) return "NA";
+  if (ccy === "USD") return v >= 1e9 ? "USD " + nf1.format(v / 1e9) + " mlr" : "USD " + nf1.format(v / 1e6) + " jt";
+  return v >= 1e12 ? "Rp " + nf1.format(v / 1e12) + " T" : "Rp " + nf0.format(v / 1e9) + " M";
+}
+function fmtMetric(key, v, ccy) {
+  if (!isNum(v)) return "NA";
+  const u = D.metricUnit[key];
+  if (u === "frac") return nf1.format(v * 100) + "%";
+  if (u === "pp") return nf2.format(v) + "%";
+  if (u === "money") return money(v, ccy);
+  if (key === "fund_age_years") return nf1.format(v) + " th";
+  if (key === "mi_products_in_category" || key === "negative_months_3y") return nf0.format(v);
+  return nf2.format(v);
+}
+const qOfPct = (p) => (!isNum(p) ? null : p <= 25 ? 1 : p <= 50 ? 2 : p <= 75 ? 3 : 4);
+const qChip = (q) => (q ? `<span class="qchip q${q}">Q${q}</span>` : `<span class="qchip qna">–</span>`);
+const heatCls = (s) => (!isNum(s) ? "hna" : s >= 80 ? "h5" : s >= 60 ? "h4" : s >= 40 ? "h3" : s >= 20 ? "h2" : "h1");
+const starHtml = (n) => (isNum(n) ? `<span class="stars" aria-label="${n} bintang">${"★".repeat(n)}<span class="off">${"★".repeat(5 - n)}</span></span>` : `<span class="muted">–</span>`);
+function tags(f) {
+  let t = "";
+  if (f.syariah) t += `<span class="tag" title="Syariah">S</span>`;
+  if (f.index) t += `<span class="tag" title="Index fund">I</span>`;
+  if (f.etf) t += `<span class="tag" title="ETF">E</span>`;
+  if (f.below) t += `<span class="tag" title="Di bawah ambang AUM — tidak ikut distribusi percentile">&lt;AUM</span>`;
+  return t;
+}
+const mark = (f) => (f.ocbc ? `<span class="mark${f.ocbc === 1 ? " cand" : ""}" title="${f.ocbc === 1 ? "OCBC – kandidat, belum terverifikasi" : "Produk OCBC"}"></span>` : "");
+const median = (a) => { const v = a.filter(isNum).sort((x, y) => x - y); if (!v.length) return null; const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+
+// ---------- metric selection: value on 1..100 scale where 100 = best
+function metricOptions(pg) {
+  const fs = D.funds.filter((f) => f.pg === pg);
+  const cat = fs[0].cat;
+  const opts = [{ id: "total", label: "Skor total", n: fs.filter((f) => isNum(f.pct)).length }];
+  D.pillars.forEach((p) => opts.push({ id: "P:" + p.key, label: "Pilar " + p.label, n: fs.filter((f) => isNum(f.pil[p.key])).length }));
+  D.metrics[cat].forEach((m) => opts.push({ id: "M:" + m.key, label: "· " + (D.metricLabel[m.key] || m.key), n: fs.filter((f) => isNum(M(f, m.key)[1])).length }));
+  return opts;
+}
+function defaultMetric(pg) {
+  const opts = metricOptions(pg);
+  if (opts[0].n > 0) return "total";
+  const p = opts.filter((o) => o.id.startsWith("P:")).sort((a, b) => b.n - a.n)[0];
+  return p && p.n ? p.id : "total";
+}
+function pos(f, mid) {
+  if (mid === "total") return { x: isNum(f.pct) ? 101 - f.pct : null, q: f.q, raw: isNum(f.score) ? nf1.format(f.score) : "NA", rawLbl: "Skor total" };
+  if (mid.startsWith("P:")) { const k = mid.slice(2), v = f.pil[k]; return { x: isNum(v) ? v : null, q: isNum(v) ? qOfPct(101 - v) : null, raw: isNum(v) ? nf1.format(v) : "NA", rawLbl: "Skor pilar" }; }
+  const k = mid.slice(2), [v, p, q] = M(f, k);
+  return { x: isNum(p) ? 101 - p : null, q: q, raw: fmtMetric(k, v, f.ccy), rawLbl: D.metricLabel[k] || k, pct: p };
+}
+const metricLabel = (mid) => (mid === "total" ? "Skor total" : mid.startsWith("P:") ? "Pilar " + PL[mid.slice(2)] : D.metricLabel[mid.slice(2)] || mid.slice(2));
+
+// ---------- tooltip
+const tip = $("#tip");
+function showTip(ev, html) {
+  tip.innerHTML = html; tip.classList.add("on");
+  const r = tip.getBoundingClientRect();
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+const hideTip = () => tip.classList.remove("on");
+function fundTip(f, mid) {
+  const p = pos(f, mid);
+  return `<b>${esc(f.name)}</b><div style="opacity:.7;margin-bottom:4px">${esc(f.mi)}</div>
+    <div class="r"><span>${esc(p.rawLbl)}</span><span>${p.raw}</span></div>
+    <div class="r"><span>Posisi percentile</span><span>${isNum(p.x) ? nf0.format(101 - p.x) : "NA"}${p.q ? " · Q" + p.q : ""}</span></div>
+    <div class="r"><span>AUM</span><span>${money(M(f, "aum_latest")[0], f.ccy)}</span></div>
+    ${f.ocbc ? `<div class="r"><span>OCBC</span><span>${f.ocbc === 2 ? "Ya" : "Kandidat"}</span></div>` : ""}`;
+}
+
+// ---------- reveal-on-scroll
+const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); e.target.dispatchEvent(new Event("reveal")); io.unobserve(e.target); } }), { threshold: 0.15 }) : null;
+function reveal(el) { if (io && !reduce) io.observe(el); else { el.classList.add("in"); el.dispatchEvent(new Event("reveal")); } }
+function countUp(el, to, fmt = (v) => nf0.format(v)) {
+  if (reduce || !isNum(to)) { el.textContent = isNum(to) ? fmt(to) : "–"; return; }
+  const t0 = performance.now(), dur = 1100;
+  const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+// ---------- hero + KPIs
+const oc = D.funds.filter((f) => f.ocbc);
+const rated = D.funds.filter((f) => isNum(f.stars));
+$("#m-period").textContent = "Periode " + D.periodLabel;
+$("#m-asof").textContent = "Posisi " + D.asOf;
+$("#h-eyebrow").textContent = "Laporan bulanan · " + D.periodLabel;
+$("#h-title").textContent = "Benchmark reksa dana OCBC vs peer";
+$("#disc").textContent = D.disclaimer;
+$("#foot-meta").textContent = `Dibuat ${D.generated} dari data/${D.period}/scores.csv · metodologi: config/scoring.yaml`;
+if (!rated.length) {
+  const n = $("#h-notice"); n.hidden = false;
+  n.lastElementChild.innerHTML = `<b>Belum ada produk yang dapat dirating bulan ini.</b> Skor total butuh cakupan data ≥ ${Math.round(D.minCov * 100)}% bobot pilar; NAB historis baru tersedia untuk ${D.navFunds} produk. Pilar yang sudah terbaca tetap diranking — pilih di menu <i>Ranking</i>.`;
+}
+const ocQ1 = oc.filter((f) => f.q === 1).length;
+const cand = oc.filter((f) => f.ocbc === 1).length;
+const kpis = [
+  { lbl: "Produk dibandingkan", val: D.funds.length, sub: `${D.funds.filter((f) => f.pool).length} di peer pool` },
+  { lbl: "Peer group", val: D.peerGroups.length, sub: "kategori × mata uang" },
+  { lbl: "Produk OCBC", val: oc.length, sub: cand ? `${cand} masih kandidat` : "semua terverifikasi" },
+  { lbl: "Dirating", val: rated.length, sub: `${oc.filter((f) => isNum(f.stars)).length} produk OCBC` },
+  { lbl: "OCBC di Q1", val: ocQ1, sub: "quartile skor total" },
+  { lbl: "Pemicu watchlist", val: D.watchlist.length, sub: "produk OCBC" },
+];
+const kWrap = $("#kpis");
+kpis.forEach((k) => {
+  const el = document.createElement("div"); el.className = "kpi";
+  el.innerHTML = `<div class="lbl">${esc(k.lbl)}</div><div class="val">0</div><div class="sub">${esc(k.sub)}</div>`;
+  kWrap.appendChild(el);
+  el.addEventListener("reveal", () => countUp($(".val", el), k.val), { once: true });
+  reveal(el);
+});
+
+// ---------- state
+const state = { pg: D.peerGroups.find((pg) => D.funds.some((f) => f.pg === pg && f.ocbc)) || D.peerGroups[0], metric: null, q: "", only: false, sort: null, all: false, sel: null };
+state.metric = defaultMetric(state.pg);
+
+// ---------- peer group map
+function pgStatus(pg) {
+  const o = D.funds.filter((f) => f.pg === pg && f.ocbc);
+  if (!o.length) return { c: "var(--ink-3)", t: "Tidak ada produk OCBC" };
+  if (o.some((f) => f.q === 1)) return { c: "var(--good)", t: "Ada OCBC di Q1" };
+  if (o.some((f) => isNum(f.q))) return { c: "var(--crit)", t: "OCBC belum di Q1" };
+  return { c: "var(--warn)", t: "Belum dapat dinilai" };
+}
+function renderMap() {
+  const g = $("#pg-grid"); g.innerHTML = "";
+  D.peerGroups.forEach((pg, i) => {
+    const fs = D.funds.filter((f) => f.pg === pg), o = fs.filter((f) => f.ocbc);
+    const mid = defaultMetric(pg), st = pgStatus(pg);
+    const small = fs.filter((f) => f.pool).length < D.smallN;
+    const b = document.createElement("button");
+    b.className = "pg-card" + (pg === state.pg ? " active" : "");
+    b.innerHTML = `<div class="row1"><span class="nm">${esc(pg)}</span><span class="ct">${fs.length} produk · ${o.length} OCBC</span></div>
+      <svg class="mini" viewBox="0 0 260 36" preserveAspectRatio="none" aria-label="Sebaran posisi ${esc(pg)}"></svg>
+      <div class="foot"><span class="st"><i style="background:${st.c}"></i>${st.t}</span><span class="muted">${esc(metricLabel(mid))}${small ? " · kecil" : ""}</span></div>`;
+    const svg = $("svg", b);
+    const X = (x) => 4 + ((x - 1) / 99) * 252;
+    [[1, 25.5, "--qband4"], [25.5, 50.5, "--qband3"], [50.5, 75.5, "--qband2"], [75.5, 100, "--qband1"]].forEach(([a, z, c]) => {
+      const r = document.createElementNS(NS, "rect"); r.setAttribute("x", X(a)); r.setAttribute("width", X(z) - X(a)); r.setAttribute("y", 6); r.setAttribute("height", 24); r.setAttribute("rx", 4); r.style.fill = `var(${c})`; svg.appendChild(r);
+    });
+    fs.filter((f) => !f.ocbc).forEach((f) => { const x = pos(f, mid).x; if (!isNum(x)) return; const l = document.createElementNS(NS, "line"); l.setAttribute("x1", X(x)); l.setAttribute("x2", X(x)); l.setAttribute("y1", 12); l.setAttribute("y2", 24); l.style.stroke = "var(--peer)"; l.setAttribute("stroke-width", 1); l.setAttribute("opacity", .7); svg.appendChild(l); });
+    o.forEach((f, j) => {
+      const x = pos(f, mid).x; if (!isNum(x)) return;
+      const c = document.createElementNS(NS, "circle"); c.setAttribute("r", 5); c.setAttribute("cy", 18); c.setAttribute("cx", 0);
+      c.style.fill = f.ocbc === 2 ? "var(--accent)" : "var(--surface)"; c.style.stroke = f.ocbc === 2 ? "var(--surface)" : "var(--accent)"; c.setAttribute("stroke-width", 2);
+      c.style.transition = `transform .9s cubic-bezier(.2,.8,.2,1) ${i * 60 + j * 40}ms`; c.style.transform = `translateX(${X(50)}px)`;
+      svg.appendChild(c);
+      b.addEventListener("reveal", () => requestAnimationFrame(() => { c.style.transform = `translateX(${X(x)}px)`; }), { once: true });
+    });
+    if (!fs.some((f) => isNum(pos(f, mid).x))) { const t = document.createElementNS(NS, "text"); t.setAttribute("x", 130); t.setAttribute("y", 22); t.setAttribute("text-anchor", "middle"); t.textContent = "belum ada data terskor"; svg.appendChild(t); }
+    b.addEventListener("click", () => { selectPg(pg); $("#sec-pg").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
+    g.appendChild(b); reveal(b);
+  });
+}
+function selectPg(pg) {
+  state.pg = pg; state.metric = defaultMetric(pg); state.sort = null; state.all = false; state.sel = null;
+  document.querySelectorAll(".pg-card").forEach((c, i) => c.classList.toggle("active", D.peerGroups[i] === pg));
+  renderPg(true);
+}
+
+// ---------- tabs
+function renderTabs() {
+  const t = $("#tabs"); t.innerHTML = "";
+  D.peerGroups.forEach((pg) => {
+    const n = D.funds.filter((f) => f.pg === pg && f.ocbc).length;
+    const b = document.createElement("button"); b.className = "tab"; b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", pg === state.pg); b.innerHTML = `${esc(pg)}<span class="n">${n}</span>`;
+    b.title = `${n} produk OCBC`;
+    b.addEventListener("click", () => selectPg(pg)); t.appendChild(b);
+  });
+}
+
+// ---------- peer group view
+function groupFunds() { return D.funds.filter((f) => f.pg === state.pg); }
+function renderPg(rebuild) {
+  renderTabs();
+  const fs = groupFunds(), pool = fs.filter((f) => f.pool), o = fs.filter((f) => f.ocbc);
+  $("#pg-title").textContent = state.pg;
+  $("#pg-sub").textContent = `Peer pool ${pool.length} produk · ${o.length} produk OCBC · bobot pilar kategori ${fs[0].cat}: ` + Object.entries(D.pillarWeights[fs[0].cat]).map(([k, v]) => `${k[0]} ${v}`).join(" · ");
+  const sel = $("#metric"); sel.innerHTML = "";
+  metricOptions(state.pg).forEach((op) => { const e = document.createElement("option"); e.value = op.id; e.textContent = `${op.label}${op.n ? "" : " (NA)"}`; e.disabled = !op.n && op.id !== "total"; if (op.id === state.metric) e.selected = true; sel.appendChild(e); });
+  const notes = [];
+  if (pool.length < D.smallN) notes.push(`<b>${esc(D.smallLabel)}</b> (${pool.length} produk di peer pool).`);
+  if (state.metric !== "total" && !fs.some((f) => isNum(f.pct))) notes.push(`Skor total belum dapat dihitung untuk peer group ini; ranking sementara memakai <b>${esc(metricLabel(state.metric))}</b>.`);
+  const bn = $("#pg-banner"); bn.hidden = !notes.length; bn.innerHTML = notes.join(" ");
+  renderSwarm(rebuild); renderDumbbell(); renderTable(); renderStars();
+}
+
+// ---------- beeswarm
+let swarmKey = null;
+function renderSwarm(rebuild) {
+  const host = $("#swarm"), mid = state.metric;
+  const W = Math.max(300, host.clientWidth || 700), H = 240, m = { l: 12, r: 12, t: 26, b: 30 };
+  const fs = groupFunds().map((f) => ({ f, p: pos(f, mid) })).filter((d) => isNum(d.p.x));
+  $("#swarm-cap").textContent = `${metricLabel(mid)} · ${fs.length} produk terplot · kanan = lebih baik`;
+  const X = (x) => m.l + ((x - 1) / 99) * (W - m.l - m.r);
+  const cy = m.t + (H - m.t - m.b) / 2;
+  // dodge
+  const pts = fs.map((d) => ({ ...d, px: X(d.p.x), r: d.f.ocbc ? 6.5 : 4.5 })).sort((a, b) => (a.f.ocbc - b.f.ocbc) || (a.px - b.px));
+  const placed = [];
+  pts.forEach((p) => {
+    for (let k = 0; k < 400; k++) {
+      const dy = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 3;
+      if (!placed.some((q) => (q.px - p.px) ** 2 + (q.dy - dy) ** 2 < (q.r + p.r + 1) ** 2)) { p.dy = dy; break; }
+      p.dy = dy;
+    }
+    placed.push(p);
+  });
+  const maxDy = Math.max(1, ...placed.map((p) => Math.abs(p.dy)));
+  const sc = Math.min(1, ((H - m.t - m.b) / 2 - 6) / maxDy);
+  const key = state.pg + "|" + W;
+  let svg = $("svg", host);
+  if (rebuild || swarmKey !== key || !svg) {
+    host.innerHTML = ""; swarmKey = key;
+    svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "swarm"); svg.setAttribute("width", "100%"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("role", "img");
+    const bands = [[1, 25.5, "--qband4", "Q4"], [25.5, 50.5, "--qband3", "Q3"], [50.5, 75.5, "--qband2", "Q2"], [75.5, 100, "--qband1", "Q1"]];
+    bands.forEach(([a, z, c, l], i) => {
+      const r = document.createElementNS(NS, "rect"); r.setAttribute("x", X(a)); r.setAttribute("y", m.t - 6); r.setAttribute("width", X(z) - X(a) - 2); r.setAttribute("height", H - m.t - m.b + 12); r.setAttribute("rx", 8); r.style.fill = `var(${c})`; svg.appendChild(r);
+      const t = document.createElementNS(NS, "text"); t.setAttribute("x", (X(a) + X(z)) / 2); t.setAttribute("y", 14); t.setAttribute("text-anchor", "middle"); t.style.fontWeight = 650; t.textContent = l + (i === 3 ? " · terbaik" : ""); svg.appendChild(t);
+    });
+    const ax = document.createElementNS(NS, "line"); ax.setAttribute("x1", m.l); ax.setAttribute("x2", W - m.r); ax.setAttribute("y1", H - m.b + 10); ax.setAttribute("y2", H - m.b + 10); ax.style.stroke = "var(--line)"; svg.appendChild(ax);
+    [["← lebih lemah", m.l, "start"], ["posisi percentile di peer group", W / 2, "middle"], ["lebih kuat →", W - m.r, "end"]].forEach(([s, x, a]) => { const t = document.createElementNS(NS, "text"); t.setAttribute("x", x); t.setAttribute("y", H - 4); t.setAttribute("text-anchor", a); t.textContent = s; svg.appendChild(t); });
+    const gd = document.createElementNS(NS, "g"); gd.setAttribute("class", "dots"); svg.appendChild(gd);
+    host.appendChild(svg);
+  }
+  svg.setAttribute("aria-label", `Sebaran ${fs.length} produk di ${state.pg} menurut ${metricLabel(mid)}`);
+  const gd = $("g.dots", svg);
+  const existing = new Map([...gd.children].map((c) => [c.dataset.id, c]));
+  const seen = new Set();
+  placed.forEach((p, i) => {
+    const id = p.f.id; seen.add(id);
+    let c = existing.get(id);
+    const fresh = !c;
+    if (fresh) {
+      c = document.createElementNS(NS, "circle"); c.dataset.id = id; c.setAttribute("cx", 0); c.setAttribute("cy", 0);
+      c.setAttribute("class", "dot " + (p.f.ocbc === 2 ? "ocbc" : p.f.ocbc === 1 ? "cand" : "peer"));
+      c.style.transform = `translate(${X(50)}px, ${cy}px)`; c.style.opacity = 0;
+      c.addEventListener("mousemove", (ev) => showTip(ev, fundTip(byId[id], state.metric)));
+      c.addEventListener("mouseleave", hideTip);
+      c.addEventListener("click", () => openDrawer(id));
+      gd.appendChild(c);
+    }
+    c.setAttribute("r", p.r);
+    c.classList.toggle("sel", state.sel === id);
+    if (p.f.ocbc) gd.appendChild(c); // OCBC di atas
+    const tf = `translate(${p.px}px, ${cy + p.dy * sc}px)`;
+    const go = () => { c.style.transitionDelay = fresh ? `${Math.min(600, i * 3)}ms` : "0ms"; c.style.transform = tf; c.style.opacity = 1; };
+    if (fresh) { if (svg.parentNode && svg.closest(".in")) requestAnimationFrame(() => requestAnimationFrame(go)); else svg.addEventListener("reveal", go, { once: true }); } else go();
+  });
+  existing.forEach((c, id) => { if (!seen.has(id)) { c.style.opacity = 0; setTimeout(() => c.remove(), 500); } });
+  const card = host.closest(".card");
+  if (!card.classList.contains("in")) { card.addEventListener("reveal", () => svg.dispatchEvent(new Event("reveal")), { once: true }); reveal(card); }
+  else svg.dispatchEvent(new Event("reveal"));
+  if (!fs.length) host.insertAdjacentHTML("beforeend", `<div class="empty" style="position:absolute;inset:0">Belum ada produk dengan data untuk ${esc(metricLabel(mid))}.</div>`);
+}
+
+// ---------- dumbbell (median OCBC vs peer per pilar)
+function renderDumbbell() {
+  const host = $("#dumbbell"), fs = groupFunds();
+  const pool = fs.filter((f) => f.pool && !f.ocbc), o = fs.filter((f) => f.ocbc);
+  const rows = D.pillars.map((p) => ({ p, peer: median(pool.map((f) => f.pil[p.key])), oc: median(o.map((f) => f.pil[p.key])) }));
+  const W = 340, rh = 30, m = { l: 96, r: 14, t: 10, b: 22 }, H = m.t + rows.length * rh + m.b;
+  const X = (v) => m.l + (v / 100) * (W - m.l - m.r);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Median skor pilar OCBC dibanding peer">`;
+  [0, 25, 50, 75, 100].forEach((v) => { s += `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H - m.b}" style="stroke:var(--line)"/><text x="${X(v)}" y="${H - 6}" text-anchor="middle">${v}</text>`; });
+  rows.forEach((r, i) => {
+    const y = m.t + i * rh + rh / 2;
+    s += `<text x="0" y="${y + 4}" style="fill:var(--ink-2)">${esc(r.p.label)}</text>`;
+    if (!isNum(r.peer) && !isNum(r.oc)) { s += `<text x="${X(50)}" y="${y + 4}" text-anchor="middle">NA</text>`; return; }
+    if (isNum(r.peer) && isNum(r.oc)) s += `<line class="bar-anim" style="transition-delay:${i * 70}ms;stroke:var(--line-strong)" x1="${X(Math.min(r.peer, r.oc))}" x2="${X(Math.max(r.peer, r.oc))}" y1="${y}" y2="${y}" stroke-width="3" stroke-linecap="round"/>`;
+    const tipTxt = `${r.p.label}|${isNum(r.oc) ? nf1.format(r.oc) : "NA"}|${isNum(r.peer) ? nf1.format(r.peer) : "NA"}`;
+    if (isNum(r.peer)) s += `<circle class="fade" style="transition-delay:${200 + i * 70}ms;fill:var(--peer-strong);stroke:var(--surface)" stroke-width="2" cx="${X(r.peer)}" cy="${y}" r="6" data-tip="${esc(tipTxt)}"/>`;
+    if (isNum(r.oc)) s += `<circle class="fade" style="transition-delay:${300 + i * 70}ms;fill:var(--accent);stroke:var(--surface)" stroke-width="2" cx="${X(r.oc)}" cy="${y}" r="7" data-tip="${esc(tipTxt)}"/>`;
+    s += `<rect x="0" y="${y - rh / 2}" width="${W}" height="${rh}" fill="transparent" data-tip="${esc(tipTxt)}"/>`;
+  });
+  s += "</svg>";
+  if (!o.length) s = `<div class="empty">Tidak ada produk OCBC di peer group ini.</div>`;
+  host.innerHTML = s;
+  host.classList.remove("in"); void host.offsetWidth;
+  host.querySelectorAll("[data-tip]").forEach((el) => {
+    el.addEventListener("mousemove", (ev) => { const [l, a, b] = el.dataset.tip.split("|"); showTip(ev, `<b>${esc(l)}</b><div class="r"><span>Median OCBC</span><span>${a}</span></div><div class="r"><span>Median peer</span><span>${b}</span></div>`); });
+    el.addEventListener("mouseleave", hideTip);
+  });
+  const card = host.closest(".card");
+  if (card.classList.contains("in")) requestAnimationFrame(() => host.classList.add("in")); else { card.addEventListener("reveal", () => host.classList.add("in"), { once: true }); reveal(card); }
+}
+
+// ---------- stars distribution
+function renderStars() {
+  const host = $("#stars-chart"), fs = groupFunds().filter((f) => isNum(f.stars));
+  if (!fs.length) { host.innerHTML = `<div class="empty">Belum ada produk dirating di peer group ini.<br>Rating butuh track record ≥ ${D.minTrack} bulan dan cakupan data ≥ ${Math.round(D.minCov * 100)}%.</div>`; return; }
+  const max = Math.max(...[1, 2, 3, 4, 5].map((s) => fs.filter((f) => f.stars === s).length));
+  let h = "";
+  [5, 4, 3, 2, 1].forEach((s, i) => {
+    const all = fs.filter((f) => f.stars === s), o = all.filter((f) => f.ocbc).length, p = all.length - o;
+    const wO = max ? (o / max) * 100 : 0, wP = max ? (p / max) * 100 : 0;
+    h += `<div class="hbar" style="grid-template-columns:78px 1fr 64px" title="${s}★: ${all.length} produk (${o} OCBC)">
+      ${starHtml(s)}
+      <div class="trk" style="height:14px;display:flex;gap:2px;background:transparent">
+        ${o ? `<div class="fil bar-anim" style="width:${wO}%;transition-delay:${i * 80}ms;border-radius:4px"></div>` : ""}
+        ${p ? `<div class="fil bar-anim" style="width:${wP}%;background:var(--peer);transition-delay:${i * 80 + 60}ms;border-radius:4px"></div>` : ""}
+      </div>
+      <span class="v">${all.length}${o ? ` <span style="color:var(--accent)">(${o})</span>` : ""}</span></div>`;
+  });
+  h += `<div class="legend"><span><i style="background:var(--accent)"></i>OCBC</span><span><i style="background:var(--peer)"></i>Peer</span></div>`;
+  host.innerHTML = h;
+  const card = host.closest(".card");
+  card.classList.remove("in"); void card.offsetWidth;
+  reveal(card);
+}
+
+// ---------- table
+function sortVal(f, key) {
+  if (key === "pos") return pos(f, state.metric).x;
+  if (key === "name") return f.name.toLowerCase();
+  if (key === "aum") return M(f, "aum_latest")[0];
+  if (key === "score") return f.score;
+  if (key === "stars") return f.stars;
+  if (key === "delta") return f.prev && isNum(f.stars) && isNum(f.prev.stars) ? f.stars - f.prev.stars : null;
+  if (key.startsWith("pil:")) return f.pil[key.slice(4)];
+  return null;
+}
+function renderTable() {
+  const fs = groupFunds();
+  const sort = state.sort || { key: "pos", dir: -1 };
+  const q = state.q.trim().toLowerCase();
+  let rows = fs.filter((f) => (!state.only || f.ocbc) && (!q || f.name.toLowerCase().includes(q) || f.mi.toLowerCase().includes(q)));
+  rows.sort((a, b) => {
+    const va = sortVal(a, sort.key), vb = sortVal(b, sort.key);
+    const na = va == null || (typeof va === "number" && !isFinite(va)), nb = vb == null || (typeof vb === "number" && !isFinite(vb));
+    if (na && nb) return (M(b, "aum_latest")[0] || 0) - (M(a, "aum_latest")[0] || 0);
+    if (na) return 1; if (nb) return -1;
+    if (va < vb) return -sort.dir; if (va > vb) return sort.dir;
+    return (M(b, "aum_latest")[0] || 0) - (M(a, "aum_latest")[0] || 0);
+  });
+  const ranked = rows.map((f, i) => ({ f, rank: isNum(pos(f, state.metric).x) ? i + 1 : null }));
+  const LIMIT = 25;
+  const vis = state.all || q || state.only ? ranked : ranked.filter((r, i) => i < LIMIT || r.f.ocbc);
+  const cols = [
+    { k: "pos", t: "#", cls: "num" }, { k: "name", t: "Produk" }, { k: "aum", t: "AUM", cls: "num" },
+    { k: "score", t: "Skor", cls: "num" }, { k: "stars", t: "★" }, { k: null, t: "Q", cls: "c" },
+    ...D.pillars.map((p) => ({ k: "pil:" + p.key, t: PSHORT[p.key], cls: "c", title: p.label })),
+  ];
+  if (D.hasPrev) cols.push({ k: "delta", t: "Δ★", cls: "c", title: "Perubahan bintang vs bulan lalu" });
+  $("#tbl thead").innerHTML = "<tr>" + cols.map((c) => `<th class="${c.cls || ""}${c.k && sort.key === c.k ? " sorted" : ""}" ${c.k ? `data-k="${c.k}"` : ""} title="${esc(c.title || "")}">${c.t}${c.k ? `<span class="arr">${sort.key === c.k ? (sort.dir < 0 ? "▼" : "▲") : "↕"}</span>` : ""}</th>`).join("") + "</tr>";
+  $("#tbl thead").querySelectorAll("th[data-k]").forEach((th) => th.addEventListener("click", () => {
+    const k = th.dataset.k, cur = state.sort || { key: "pos", dir: -1 };
+    state.sort = { key: k, dir: cur.key === k ? -cur.dir : k === "name" ? 1 : -1 }; renderTable();
+  }));
+  const body = vis.map(({ f, rank }, i) => {
+    const p = pos(f, state.metric);
+    let delta = "";
+    if (D.hasPrev) {
+      const d = sortVal(f, "delta");
+      delta = `<td class="c">${isNum(d) && d !== 0 ? `<span class="${d > 0 ? "delta-up" : "delta-dn"}">${d > 0 ? "▲" : "▼"}${Math.abs(d)}</span>` : f.prev ? `<span class="muted">·</span>` : `<span class="muted" title="Baru bulan ini">baru</span>`}</td>`;
+    }
+    return `<tr class="${f.ocbc ? "oc" : ""}" data-id="${esc(f.id)}" style="animation-delay:${Math.min(i, 30) * 18}ms">
+      <td class="num muted">${rank ?? "–"}</td>
+      <td><div class="fname">${mark(f)}<span>${esc(f.name)}</span>${tags(f)}</div><div class="fmi">${esc(f.mi)}</div></td>
+      <td class="num">${money(M(f, "aum_latest")[0], f.ccy)}</td>
+      <td class="num">${isNum(f.score) ? `<div class="sbar"><span>${nf1.format(f.score)}</span><span class="trk"><span class="fil" style="display:block;width:${f.score}%;animation-delay:${Math.min(i, 30) * 18}ms"></span></span></div>` : `<span class="muted" title="${esc(f.status)}">NA</span>`}</td>
+      <td>${starHtml(f.stars)}</td>
+      <td class="c">${qChip(p.q)}</td>
+      ${D.pillars.map((pl) => { const v = f.pil[pl.key]; return `<td class="c"><span class="heat ${heatCls(v)}" title="${esc(pl.label)}: ${isNum(v) ? nf1.format(v) : "NA"}">${isNum(v) ? Math.round(v) : "NA"}</span></td>`; }).join("")}
+      ${delta}</tr>`;
+  }).join("");
+  $("#tbl tbody").innerHTML = body || `<tr><td colspan="${cols.length}" class="empty">Tidak ada produk yang cocok.</td></tr>`;
+  $("#tbl tbody").querySelectorAll("tr[data-id]").forEach((tr) => tr.addEventListener("click", () => openDrawer(tr.dataset.id)));
+  const hidden = ranked.length - vis.length;
+  $("#more").innerHTML = hidden > 0 ? `<button class="btn">Tampilkan semua ${ranked.length} produk</button>` : state.all && ranked.length > LIMIT ? `<button class="btn">Ringkas ke 25 teratas + OCBC</button>` : "";
+  const mb = $("#more button"); if (mb) mb.addEventListener("click", () => { state.all = !state.all; renderTable(); });
+}
+
+// ---------- drawer
+function ring(score) {
+  const R = 46, C = 2 * Math.PI * R, v = isNum(score) ? score : 0;
+  return `<svg class="ring" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Skor total ${isNum(score) ? nf1.format(score) : "NA"}">
+    <circle cx="60" cy="60" r="${R}" fill="none" style="stroke:var(--surface-2)" stroke-width="10"/>
+    <circle class="arc" cx="60" cy="60" r="${R}" fill="none" style="stroke:var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-to="${C * (1 - v / 100)}" transform="rotate(-90 60 60)"/>
+    <text class="big" x="60" y="62" text-anchor="middle">${isNum(score) ? Math.round(score) : "NA"}</text>
+    <text class="sm" x="60" y="80" text-anchor="middle">skor total</text></svg>`;
+}
+function openDrawer(id) {
+  const f = byId[id]; if (!f) return;
+  state.sel = id;
+  document.querySelectorAll(".swarm .dot").forEach((c) => c.classList.toggle("sel", c.dataset.id === id));
+  const peers = D.funds.filter((x) => x.pg === f.pg && x.pool && x.id !== f.id);
+  const pmed = Object.fromEntries(D.pillars.map((p) => [p.key, median(peers.map((x) => x.pil[p.key]))]));
+  const w = D.pillarWeights[f.cat] || {};
+  const pillarRows = D.pillars.map((p, i) => {
+    const v = f.pil[p.key], md = pmed[p.key];
+    return `<div class="hbar" style="grid-template-columns:120px 1fr 40px" title="${esc(p.label)} · median peer ${isNum(md) ? nf1.format(md) : "NA"}">
+      <span>${esc(p.label)} <span class="muted">${w[p.key] ?? "–"}%</span></span>
+      <span class="trk" style="position:relative;overflow:visible">${isNum(v) ? `<span class="fil" style="display:block;width:${v}%;animation:grow 1s cubic-bezier(.2,.8,.2,1) ${i * 60}ms both;transform-origin:left"></span>` : ""}
+        ${isNum(md) ? `<span style="position:absolute;top:-3px;bottom:-3px;left:calc(${md}% - 1px);width:2px;border-radius:1px;background:var(--ink-2)"></span>` : ""}</span>
+      <span class="v">${isNum(v) ? Math.round(v) : "NA"}</span></div>`;
+  }).join("");
+  let metricRows = "";
+  D.pillars.forEach((p) => {
+    const ms = D.metrics[f.cat].filter((m) => m.pillar === p.key);
+    if (!ms.length) return;
+    metricRows += `<div class="pgroup"><span>${esc(p.label)}</span><span>${isNum(f.pil[p.key]) ? "skor " + Math.round(f.pil[p.key]) : "NA"}</span></div>`;
+    ms.forEach((m, j) => {
+      const [v, pc, q] = M(f, m.key);
+      metricRows += `<div class="mrow" title="${m.dir === "lower" ? "makin rendah makin baik" : "makin tinggi makin baik"}">
+        <span>${esc(D.metricLabel[m.key] || m.key)} <span class="muted">${m.dir === "lower" ? "↓" : "↑"}</span></span>
+        <span class="v ${isNum(v) ? "" : "muted"}">${fmtMetric(m.key, v, f.ccy)}</span>
+        <span class="pt">${isNum(pc) ? `<b style="width:${101 - pc}%;animation-delay:${j * 40}ms"></b>` : ""}</span>
+        ${qChip(q)}</div>`;
+    });
+  });
+  const prev = f.prev ? `<dt>Bulan lalu</dt><dd>${isNum(f.prev.stars) ? "★".repeat(f.prev.stars) : "–"} · ${f.prev.q ? "Q" + f.prev.q : "–"} · skor ${isNum(f.prev.score) ? nf1.format(f.prev.score) : "NA"}</dd>` : "";
+  const wl = D.watchlist.filter((x) => x.id === f.id);
+  $("#drawer").innerHTML = `
+    <div class="dr-head">
+      <div>
+        <div class="eyebrow">${esc(f.pg)}${f.ocbc ? " · OCBC" + (f.ocbc === 1 ? " (kandidat)" : "") : ""}</div>
+        <h3>${esc(f.name)}</h3>
+        <div class="muted">${esc(f.mi)}</div>
+        <div class="dr-tags">${mark(f)}${tags(f)}<span class="badge-small">${esc(f.status)}</span>${f.verify ? `<span class="badge-small" title="${esc(f.note || "")}">verify</span>` : ""}</div>
+      </div>
+      <button class="icon-btn" id="dr-close" aria-label="Tutup">✕</button>
+    </div>
+    <div class="dr-score">${ring(f.score)}
+      <dl class="kv">
+        <dt>Bintang</dt><dd>${starHtml(f.stars)}</dd>
+        <dt>Quartile</dt><dd>${qChip(f.q)} ${isNum(f.pct) ? `<span class="muted">pct ${nf0.format(f.pct)}</span>` : ""}</dd>
+        <dt>Cakupan data</dt><dd>${isNum(f.cov) ? nf0.format(f.cov * 100) + "%" : "NA"} <span class="muted">(min ${Math.round(D.minCov * 100)}%)</span></dd>
+        <dt>AUM</dt><dd>${money(M(f, "aum_latest")[0], f.ccy)}</dd>
+        <dt>Track record</dt><dd>${isNum(f.tr) ? nf0.format(f.tr) + " bln" : "NA"} <span class="muted">sejak ${esc(f.launch || "NA")}</span></dd>
+        ${prev}
+      </dl>
+    </div>
+    ${wl.length ? `<div class="notice" style="margin-top:4px"><span class="dot" style="background:var(--crit)"></span><div><b>Watchlist:</b> ${wl.map((x) => esc(x.reason) + (x.detail ? ` — ${esc(x.detail.replace(/\[(.*?)\]\((.*?)\)/g, "$1"))}` : "")).join("; ")}</div></div>` : ""}
+    ${f.note ? `<div class="banner" style="margin-top:10px">${esc(f.note)}</div>` : ""}
+    <div class="dr-sec"><h4>Skor pilar <span class="muted" style="font-weight:450">· garis = median peer · % = bobot kategori</span></h4>${pillarRows}</div>
+    <div class="dr-sec"><h4>Metrik & quartile <span class="muted" style="font-weight:450">· batang = posisi percentile (penuh = terbaik)</span></h4>${metricRows}</div>`;
+  $("#drawer").classList.add("open"); $("#drawer").setAttribute("aria-hidden", "false"); $("#scrim").classList.add("open");
+  $("#drawer").scrollTop = 0;
+  requestAnimationFrame(() => requestAnimationFrame(() => { const a = $("#drawer .arc"); if (a) a.style.strokeDashoffset = a.dataset.to; }));
+  $("#dr-close").addEventListener("click", closeDrawer); $("#dr-close").focus();
+}
+function closeDrawer() { $("#drawer").classList.remove("open"); $("#drawer").setAttribute("aria-hidden", "true"); $("#scrim").classList.remove("open"); state.sel = null; document.querySelectorAll(".swarm .dot.sel").forEach((c) => c.classList.remove("sel")); }
+$("#scrim").addEventListener("click", closeDrawer);
+addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+
+// ---------- watchlist & gap
+function renderWatch() {
+  const r = D.watchRules;
+  $("#wl-sub").textContent = `Pemicu: Q4 skor total ${r.q4_consecutive_months} bulan berturut-turut · turun ≥ ${r.star_drop_min} bintang · AUM turun > ${r.aum_drop_pct_6m}% dalam 6 bulan · perubahan MI/fee/kebijakan.`;
+  const notes = [];
+  if (!D.hasPrev2) notes.push("aturan Q4 3 bulan butuh riwayat skor 3 bulan");
+  if (!D.hasPrev) notes.push("aturan turun bintang butuh skor bulan lalu");
+  $("#wl-cap").textContent = notes.length ? "Belum dapat dievaluasi penuh: " + notes.join("; ") + "." : "Semua aturan dievaluasi.";
+  $("#wl").innerHTML = D.watchlist.length ? D.watchlist.map((w) => { const f = byId[w.id]; return `<div class="it" data-id="${esc(w.id)}" style="cursor:pointer"><span class="st"><i style="background:var(--crit)"></i></span><div class="grow"><div class="t">${esc(f.name)}</div><div class="d">${esc(f.pg)} · ${esc(w.reason)}${w.detail ? " — " + esc(w.detail.replace(/\[(.*?)\]\((.*?)\)/g, "$1")) : ""}</div></div></div>`; }).join("")
+    : `<div class="empty" style="min-height:90px">Tidak ada produk OCBC yang memicu watchlist pada data yang tersedia.</div>`;
+  $("#wl").querySelectorAll("[data-id]").forEach((el) => el.addEventListener("click", () => openDrawer(el.dataset.id)));
+  $("#gap").innerHTML = D.peerGroups.map((pg) => {
+    const st = pgStatus(pg), o = D.funds.filter((f) => f.pg === pg && f.ocbc);
+    const best = D.funds.filter((f) => f.pg === pg && !f.ocbc && f.q === 1 && f.pool).sort((a, b) => b.score - a.score).slice(0, 2);
+    return `<div class="it" data-pg="${esc(pg)}" style="cursor:pointer"><span class="st"><i style="background:${st.c}"></i></span><div class="grow"><div class="t">${esc(pg)}</div><div class="d">${st.t} · ${o.length} produk OCBC${best.length ? " · kandidat Q1: " + best.map((b) => esc(b.name)).join(", ") : ""}</div></div><span class="muted">›</span></div>`;
+  }).join("");
+  $("#gap").querySelectorAll("[data-pg]").forEach((el) => el.addEventListener("click", () => { selectPg(el.dataset.pg); $("#sec-pg").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }));
+}
+
+// ---------- data quality
+function renderData() {
+  const n = D.funds.length;
+  $("#cov").innerHTML = D.pillars.map((p, i) => {
+    const k = D.funds.filter((f) => isNum(f.pil[p.key])).length, v = (k / n) * 100;
+    return `<div class="hbar" title="${k} dari ${n} produk"><span>${esc(p.label)}</span><span class="trk"><span class="fil bar-anim" style="display:block;width:${v}%;transition-delay:${i * 70}ms"></span></span><span class="v">${nf0.format(v)}%</span></div>`;
+  }).join("");
+  const mx = Math.max(1, ...D.gapFields.map((g) => g.n));
+  $("#gapf").innerHTML = D.gapFields.length ? D.gapFields.map((g, i) => `<div class="hbar" title="${esc(g.reason || "")}"><span>${esc(g.label)}</span><span class="trk"><span class="fil bar-anim" style="display:block;width:${(g.n / mx) * 100}%;background:var(--peer-strong);transition-delay:${i * 50}ms"></span></span><span class="v">${nf0.format(g.n)}</span></div>`).join("") : `<div class="empty">Tidak ada data gap tercatat.</div>`;
+  reveal($("#cov-card")); reveal($("#gapf-card"));
+}
+
+// ---------- events
+$("#metric").addEventListener("change", (e) => { state.metric = e.target.value; state.sort = null; renderPg(false); });
+let qt; $("#q").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value; renderTable(); }, 120); });
+$("#only-ocbc").addEventListener("change", (e) => { state.only = e.target.checked; renderTable(); });
+let rt, lastW = innerWidth; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(innerWidth - lastW) > 40) { lastW = innerWidth; renderSwarm(true); } }, 200); });
+
+renderMap(); renderPg(true); renderWatch(); renderData();
+})();
+</script>
+</body>
+</html>

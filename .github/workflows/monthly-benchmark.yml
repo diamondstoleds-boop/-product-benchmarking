@@ -1,0 +1,81 @@
+# Benchmarking reksa dana bulanan — jalan tiap tanggal 15 untuk periode bulan sebelumnya
+# (as_of = hari bursa terakhir bulan lalu). Hasil diajukan sebagai PR untuk direview tim WMA;
+# JANGAN di-merge otomatis (lihat CLAUDE.md).
+name: Monthly fund benchmarking
+
+on:
+  schedule:
+    - cron: "0 1 15 * *"   # 01:00 UTC = 08:00 WIB, tanggal 15 setiap bulan
+  workflow_dispatch:
+    inputs:
+      period:
+        description: "Periode YYYY-MM (kosong = bulan lalu)"
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: monthly-benchmark
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Determine period
+        id: period
+        run: |
+          P="${{ github.event.inputs.period }}"
+          if [ -z "$P" ]; then
+            P=$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m)
+          fi
+          [[ "$P" =~ ^[0-9]{4}-[0-9]{2}$ ]] || { echo "Periode tidak valid: $P"; exit 1; }
+          echo "period=$P" >> "$GITHUB_OUTPUT"
+          echo "Periode: $P"
+
+      - name: Run tests
+        run: python -m unittest discover -s tests
+
+      - name: Fetch data & run pipeline
+        run: bash scripts/run_pipeline.sh "${{ steps.period.outputs.period }}" --fetch-snapshot
+
+      - name: Open PR with results
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          P: ${{ steps.period.outputs.period }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          BRANCH="benchmark/$P-run${GITHUB_RUN_ID}"
+          git checkout -b "$BRANCH"
+          git add config/funds.csv data/ reports/
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan output untuk $P."; exit 0
+          fi
+          git commit -m "Benchmark run $P (scheduled)"
+          git push origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "Benchmark reksa dana $P" \
+            --body "Hasil pipeline otomatis untuk periode **$P** (run ${GITHUB_RUN_ID}).
+
+          - Laporan: \`reports/$P.md\`
+          - Dashboard: \`reports/$P.html\` (unduh & buka di browser)
+          - Skor: \`data/$P/scores.csv\`
+          - Data gaps: \`data/$P/data_gaps.csv\`
+
+          Input NAB/market/factsheet berlisensi (\`data/raw/$P/\`) harus sudah di-commit sebelum tanggal 15; jika belum, cek data_gaps.csv.
+
+          **Jangan merge sebelum direview tim WMA.** Internal use only — bukan rekomendasi investasi kepada nasabah."

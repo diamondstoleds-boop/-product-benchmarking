@@ -23,7 +23,8 @@ scripts/
   clean.py            # normalisasi + prioritas sumber -> data/YYYY-MM/clean/*.csv
   score.py            # hitung metrik, percentile, quartile, skor, bintang -> data/YYYY-MM/scores.csv
   report.py           # susun reports/YYYY-MM.md (+ bandingkan dengan bulan lalu)
-  run_pipeline.sh     # build_universe -> collect -> clean -> score -> report
+  dashboard.py        # reports/YYYY-MM.html: dashboard interaktif (template: dashboard_template.html)
+  run_pipeline.sh     # build_universe -> collect -> clean -> score -> report -> dashboard
 tests/
   test_pipeline.py    # uji end-to-end dengan data sintetis (folder sementara)
 data/
@@ -37,6 +38,7 @@ data/
     sources.csv       # setiap angka: fund_id, field, value, source_url, as_of_date
 reports/
   YYYY-MM.md
+  YYYY-MM.html        # dashboard interaktif satu file (buka langsung di browser, offline)
 ```
 Pipeline dijalankan per periode: `bash scripts/run_pipeline.sh 2026-10`
 (atau per tahap: `python scripts/<step>.py --period 2026-10`). Uji: `python -m unittest discover -s tests`.
