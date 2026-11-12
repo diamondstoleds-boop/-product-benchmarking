@@ -1,0 +1,144 @@
+# config/scoring.yaml — DRAF USULAN (menunggu persetujuan tim WMA)
+version: 0.1-draft
+
+# ---------------------------------------------------------------------------
+# Peer group
+# ---------------------------------------------------------------------------
+peer_groups:
+  categories: [Pasar Uang, Pendapatan Tetap, Campuran, Saham]
+  currencies: [IDR, USD]
+  name_format: "{category}-{currency}"          # contoh: "Saham-IDR"
+  min_aum:
+    IDR: 50_000_000_000                          # Rp 50 miliar
+    USD: 3_000_000                               # USD 3 juta
+  small_group_threshold: 8
+  small_group_label: "Peer group kecil – quartile indikatif"
+  flags: [ocbc_distributed, syariah, index_flag, below_aum_threshold, small_peer_group]
+  include_below_threshold_ocbc: true             # tampil, tapi tidak ikut distribusi percentile
+
+# ---------------------------------------------------------------------------
+# Data & sumber
+# ---------------------------------------------------------------------------
+sources:
+  priority: [fact_sheet_mi, ojk_prospektus, bareksa, pasardana]
+  reconcile_tolerance_pct: 5
+  allowed_domains:
+    aggregator: [bareksa.com, pasardana.id, infovesta.com]
+    regulator_market: [ojk.go.id, idx.co.id, ksei.co.id]
+    mi: [manulifeim.co.id, schroders.com, bpam.co.id, bnpparibas-am.co.id, sucorinvestam.com,
+         eastspring.co.id, mandiri-investasi.co.id, principal.co.id, bni-am.co.id,
+         panin-am.co.id, lionglobalinvestors.com]
+    bank_peer: [bca.co.id, bankmandiri.co.id, cimbniaga.co.id]
+  risk_free:
+    IDR: {series: "SPN 3 bulan (SBN tenor pendek)", source: TBD}   # lihat catatan host di bawah
+    USD: {series: "US T-bill 3 bulan", source: TBD}
+  market_index:
+    Saham-IDR: "IHSG (JCI)"
+    Saham-USD: "MSCI benchmark resmi produk (mis. MSCI AC Asia ex Japan / MSCI Indonesia)"
+  blocked_hosts:                                 # hasil cek jaringan; dilaporkan di Data gaps
+    - {host: djppr.kemenkeu.go.id, purpose: "yield SPN (risk-free IDR)", checked: 2026-11-12}
+    - {host: bi.go.id, purpose: "suku bunga/yield (risk-free IDR alternatif)", checked: 2026-11-12}
+    - {host: home.treasury.gov, purpose: "US T-bill (risk-free USD)", checked: 2026-11-12}
+    - {host: msci.com, purpose: "indeks MSCI (beta & benchmark Saham-USD)", checked: 2026-11-12}
+    - {host: idx.co.id, purpose: "IHSG (HTTP 403, kemungkinan proteksi bot)", checked: 2026-11-12}
+  nav_history:
+    mode: input_csv                              # data/raw/<period>/nav/*.csv dari sumber berlisensi
+    note: "API data berbayar tidak diakses tanpa lisensi"
+
+na_policy:
+  pillar_min_weight_coverage: 0.50
+  total_min_weight_coverage: 0.70
+
+# ---------------------------------------------------------------------------
+# Ranking
+# ---------------------------------------------------------------------------
+ranking:
+  percentile: "1 + 99 * (rank - 1) / (n - 1)"    # rank 1 = terbaik; ties = average rank
+  quartiles: {Q1: [1, 25], Q2: [26, 50], Q3: [51, 75], Q4: [76, 100]}
+  pillar_score: "101 - weighted_avg_percentile"  # 0–100, makin tinggi makin baik
+
+stars:
+  min_track_record_months: 36
+  unrated_label: "Belum dirating"
+  distribution:                                  # dari yang terbaik
+    - {stars: 5, pct: 10.0}
+    - {stars: 4, pct: 22.5}
+    - {stars: 3, pct: 35.0}
+    - {stars: 2, pct: 22.5}
+    - {stars: 1, pct: 10.0}
+
+# ---------------------------------------------------------------------------
+# Metrik per pilar. direction: higher | lower | info (ditampilkan, tidak diskor)
+# weight = bobot di dalam pilar (dinormalisasi ulang bila ada NA)
+# ---------------------------------------------------------------------------
+pillars:
+  A_kinerja:
+    ret_1y:              {direction: higher, weight: 0.20}
+    ret_3y_ann:          {direction: higher, weight: 0.35}
+    ret_5y_ann:          {direction: higher, weight: 0.25}
+    excess_ret_3y_ann:   {direction: higher, weight: 0.20, note: "vs benchmark resmi produk"}
+  B_risiko:
+    vol_3y:              {direction: lower,  weight: 0.40}
+    max_drawdown_3y:     {direction: lower,  weight: 0.35, note: "magnitudo positif"}
+    downside_dev_3y:     {direction: lower,  weight: 0.25}
+  C_risk_adjusted:
+    sharpe_3y:           {direction: higher, weight: 0.50}
+    sortino_3y:          {direction: higher, weight: 0.50}
+  D_konsistensi:
+    pct_rolling12m_top_half: {direction: higher, weight: 0.60, note: "% jendela rolling 12M (36 bln) di Q1–Q2"}
+    quartile_stability_12m:  {direction: higher, weight: 0.40, note: "1 − (jumlah pindah quartile / 11) dalam 12 bln terakhir"}
+  E_aum_flow:
+    aum_latest:          {direction: higher, weight: 0.40, transform: log}
+    aum_growth_1y:       {direction: higher, weight: 0.20}
+    net_flow_1y_pct:     {direction: higher, weight: 0.30}
+    unit_trend_1y:       {direction: higher, weight: 0.10}
+  F_biaya:
+    mgmt_fee:            {direction: lower,  weight: 0.50}
+    subscription_fee:    {direction: lower,  weight: 0.15}
+    redemption_fee:      {direction: lower,  weight: 0.15}
+    total_expense:       {direction: lower,  weight: 0.20, note: "jika tersedia"}
+  G_kualitas_mi:
+    mi_total_aum:        {direction: higher, weight: 0.40, transform: log}
+    fund_age_years:      {direction: higher, weight: 0.30}
+    mi_products_in_category: {direction: higher, weight: 0.30}
+  H_khusus:
+    Pasar Uang:
+      net_yield:             {direction: higher, weight: 0.40, note: "return 1M bersih disetahunkan"}
+      negative_months_3y:    {direction: lower,  weight: 0.30}
+      top5_placement_conc:   {direction: lower,  weight: 0.30, note: "konsentrasi deposito/obligasi top-5"}
+    Pendapatan Tetap:
+      portfolio_ytm:         {direction: higher, weight: 0.50}
+      avg_credit_rating:     {direction: higher, weight: 0.50, note: "skor numerik AAA=20 ... D=1 (makin tinggi makin baik)"}
+      modified_duration:     {direction: info}
+      govt_vs_corp_share:    {direction: info}
+    Campuran:
+      allocation_consistency: {direction: lower, weight: 1.00, note: "stdev alokasi saham 12 bln"}
+      avg_equity_alloc:      {direction: info}
+      avg_bond_alloc:        {direction: info}
+    Saham:
+      beta:                  {direction: lower,  weight: 0.40, note: "vs IHSG (IDR) / MSCI terkait (USD)"}
+      top10_concentration:   {direction: lower,  weight: 0.60}
+
+# ---------------------------------------------------------------------------
+# Bobot pilar per kategori (total 100)
+# ---------------------------------------------------------------------------
+pillar_weights:
+  #                 A    B    C    D    E    F    G    H
+  Pasar Uang:       {A_kinerja: 15, B_risiko: 15, C_risk_adjusted:  5, D_konsistensi: 15, E_aum_flow: 10, F_biaya: 25, G_kualitas_mi: 5, H_khusus: 10}
+  Pendapatan Tetap: {A_kinerja: 20, B_risiko: 15, C_risk_adjusted: 15, D_konsistensi: 15, E_aum_flow: 10, F_biaya: 10, G_kualitas_mi: 5, H_khusus: 10}
+  Campuran:         {A_kinerja: 20, B_risiko: 15, C_risk_adjusted: 20, D_konsistensi: 15, E_aum_flow: 10, F_biaya: 10, G_kualitas_mi: 5, H_khusus:  5}
+  Saham:            {A_kinerja: 15, B_risiko: 10, C_risk_adjusted: 25, D_konsistensi: 20, E_aum_flow: 10, F_biaya:  8, G_kualitas_mi: 5, H_khusus:  7}
+
+# ---------------------------------------------------------------------------
+# Watchlist (hanya produk OCBC)
+# ---------------------------------------------------------------------------
+watchlist:
+  q4_consecutive_months: 3                       # quartile skor total Q4 selama 3 bulan berturut-turut
+  star_drop_min: 2                               # turun ≥ 2 bintang vs bulan lalu
+  aum_drop_pct_6m: 25                            # AUM turun > 25% dalam 6 bulan
+  event_flags: [mi_change, fee_change, policy_change]   # dari funds.csv / fact sheet
+
+report:
+  ocbc_marker: "🔷"
+  exec_summary_points: 5
+  disclaimer: "Internal use only, bukan rekomendasi investasi kepada nasabah."

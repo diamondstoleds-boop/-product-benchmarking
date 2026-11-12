@@ -1,0 +1,10 @@
+fund_id,field,reason,sources_tried
+*,nav_history,Belum ada NAB historis di data/raw/<period>/nav/ — metrik return/risiko/risk-adjusted/konsistensi NA,nav/*.csv
+*,RF_IDR,Seri tidak tersedia di market.csv,market.csv
+*,RF_USD,Seri tidak tersedia di market.csv,market.csv
+*,IHSG,Seri tidak tersedia di market.csv,market.csv
+*,network,Host diblokir jaringan: djppr.kemenkeu.go.id (yield SPN (risk-free IDR)),cek 2026-11-12
+*,network,Host diblokir jaringan: bi.go.id (suku bunga/yield (risk-free IDR alternatif)),cek 2026-11-12
+*,network,Host diblokir jaringan: home.treasury.gov (US T-bill (risk-free USD)),cek 2026-11-12
+*,network,Host diblokir jaringan: msci.com (indeks MSCI (beta & benchmark Saham-USD)),cek 2026-11-12
+*,network,"Host diblokir jaringan: idx.co.id (IHSG (HTTP 403, kemungkinan proteksi bot))",cek 2026-11-12
