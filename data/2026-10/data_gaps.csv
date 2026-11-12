@@ -280,6 +280,7 @@ PD4147,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana
 PD4182,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD4185,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD4262,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
+PD4284,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD4316,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD4364,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD4367,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
@@ -308,12 +309,15 @@ PD4812,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana
 PD4831,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD487,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD4875,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
+PD488,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
+PD4898,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD490,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD4901,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD4903,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD4918,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD4922,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD4929,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
+PD4947,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD4969,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD4988,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD4989,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
@@ -437,73 +441,32 @@ PD890,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana)
 PD898,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD899,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD900,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
-PD904,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD919,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD920,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD923,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD934,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD957,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
 PD969,mgmt_fee,Fee aktual fact sheet belum ada; dipakai fee maksimum (Pasardana),,clean
-PD257,ret_1y,NAB historis < 12 bulan,,score
-PD257,ret_3y_ann,NAB historis < 36 bulan,,score
-PD257,ret_5y_ann,NAB historis < 60 bulan,,score
-PD257,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD257,vol_3y,NAB historis < 37 bulan,,score
-PD257,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD257,downside_dev_3y,NAB historis < 37 bulan,,score
-PD257,sharpe_3y,NAB historis < 37 bulan,,score
-PD257,sortino_3y,NAB historis < 37 bulan,,score
-PD257,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD257,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD257,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD257,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD257,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD257,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD257,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD257,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD257,allocation_consistency,Alokasi saham < 6 bulan dalam 12 bulan terakhir,,score
-PD257,avg_equity_alloc,Alokasi saham tidak tersedia,,score
-PD257,avg_bond_alloc,Alokasi obligasi tidak tersedia,,score
-PD1232,ret_1y,NAB historis < 12 bulan,,score
-PD1232,ret_3y_ann,NAB historis < 36 bulan,,score
-PD1232,ret_5y_ann,NAB historis < 60 bulan,,score
-PD1232,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD1232,vol_3y,NAB historis < 37 bulan,,score
-PD1232,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD1232,downside_dev_3y,NAB historis < 37 bulan,,score
-PD1232,sharpe_3y,NAB historis < 37 bulan,,score
-PD1232,sortino_3y,NAB historis < 37 bulan,,score
-PD1232,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD1232,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD1232,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD1232,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD1232,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD1232,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1232,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1232,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD1232,allocation_consistency,Alokasi saham < 6 bulan dalam 12 bulan terakhir,,score
-PD1232,avg_equity_alloc,Alokasi saham tidak tersedia,,score
-PD1232,avg_bond_alloc,Alokasi obligasi tidak tersedia,,score
-PD1511,ret_1y,NAB historis < 12 bulan,,score
-PD1511,ret_3y_ann,NAB historis < 36 bulan,,score
-PD1511,ret_5y_ann,NAB historis < 60 bulan,,score
-PD1511,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD1511,vol_3y,NAB historis < 37 bulan,,score
-PD1511,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD1511,downside_dev_3y,NAB historis < 37 bulan,,score
-PD1511,sharpe_3y,NAB historis < 37 bulan,,score
-PD1511,sortino_3y,NAB historis < 37 bulan,,score
-PD1511,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD1511,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD1511,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD1511,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD1511,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD1511,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1511,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1511,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD1511,allocation_consistency,Alokasi saham < 6 bulan dalam 12 bulan terakhir,,score
-PD1511,avg_equity_alloc,Alokasi saham tidak tersedia,,score
-PD1511,avg_bond_alloc,Alokasi obligasi tidak tersedia,,score
+PD488,ret_1y,NAB historis < 12 bulan,,score
+PD488,ret_3y_ann,NAB historis < 36 bulan,,score
+PD488,ret_5y_ann,NAB historis < 60 bulan,,score
+PD488,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD488,vol_3y,NAB historis < 37 bulan,,score
+PD488,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD488,downside_dev_3y,NAB historis < 37 bulan,,score
+PD488,sharpe_3y,NAB historis < 37 bulan,,score
+PD488,sortino_3y,NAB historis < 37 bulan,,score
+PD488,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD488,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD488,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD488,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD488,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD488,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD488,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD488,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD488,allocation_consistency,Alokasi saham < 6 bulan dalam 12 bulan terakhir,,score
+PD488,avg_equity_alloc,Alokasi saham tidak tersedia,,score
+PD488,avg_bond_alloc,Alokasi obligasi tidak tersedia,,score
 PD1933,ret_1y,NAB historis < 12 bulan,,score
 PD1933,ret_3y_ann,NAB historis < 36 bulan,,score
 PD1933,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -645,6 +608,26 @@ PD5839,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD5839,allocation_consistency,Alokasi saham < 6 bulan dalam 12 bulan terakhir,,score
 PD5839,avg_equity_alloc,Alokasi saham tidak tersedia,,score
 PD5839,avg_bond_alloc,Alokasi obligasi tidak tersedia,,score
+PD257,ret_1y,NAB historis < 12 bulan,,score
+PD257,ret_3y_ann,NAB historis < 36 bulan,,score
+PD257,ret_5y_ann,NAB historis < 60 bulan,,score
+PD257,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD257,vol_3y,NAB historis < 37 bulan,,score
+PD257,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD257,downside_dev_3y,NAB historis < 37 bulan,,score
+PD257,sharpe_3y,NAB historis < 37 bulan,,score
+PD257,sortino_3y,NAB historis < 37 bulan,,score
+PD257,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD257,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD257,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD257,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD257,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD257,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD257,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD257,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD257,allocation_consistency,Alokasi saham < 6 bulan dalam 12 bulan terakhir,,score
+PD257,avg_equity_alloc,Alokasi saham tidak tersedia,,score
+PD257,avg_bond_alloc,Alokasi obligasi tidak tersedia,,score
 PD2323,ret_1y,NAB historis < 12 bulan,,score
 PD2323,ret_3y_ann,NAB historis < 36 bulan,,score
 PD2323,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -1214,6 +1197,26 @@ PD1107,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD1107,allocation_consistency,Alokasi saham < 6 bulan dalam 12 bulan terakhir,,score
 PD1107,avg_equity_alloc,Alokasi saham tidak tersedia,,score
 PD1107,avg_bond_alloc,Alokasi obligasi tidak tersedia,,score
+PD1232,ret_1y,NAB historis < 12 bulan,,score
+PD1232,ret_3y_ann,NAB historis < 36 bulan,,score
+PD1232,ret_5y_ann,NAB historis < 60 bulan,,score
+PD1232,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD1232,vol_3y,NAB historis < 37 bulan,,score
+PD1232,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD1232,downside_dev_3y,NAB historis < 37 bulan,,score
+PD1232,sharpe_3y,NAB historis < 37 bulan,,score
+PD1232,sortino_3y,NAB historis < 37 bulan,,score
+PD1232,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD1232,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD1232,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD1232,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD1232,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD1232,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1232,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1232,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD1232,allocation_consistency,Alokasi saham < 6 bulan dalam 12 bulan terakhir,,score
+PD1232,avg_equity_alloc,Alokasi saham tidak tersedia,,score
+PD1232,avg_bond_alloc,Alokasi obligasi tidak tersedia,,score
 PD5240,ret_1y,NAB historis < 12 bulan,,score
 PD5240,ret_3y_ann,NAB historis < 36 bulan,,score
 PD5240,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -1460,6 +1463,26 @@ PD4467,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD4467,allocation_consistency,Alokasi saham < 6 bulan dalam 12 bulan terakhir,,score
 PD4467,avg_equity_alloc,Alokasi saham tidak tersedia,,score
 PD4467,avg_bond_alloc,Alokasi obligasi tidak tersedia,,score
+PD1511,ret_1y,NAB historis < 12 bulan,,score
+PD1511,ret_3y_ann,NAB historis < 36 bulan,,score
+PD1511,ret_5y_ann,NAB historis < 60 bulan,,score
+PD1511,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD1511,vol_3y,NAB historis < 37 bulan,,score
+PD1511,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD1511,downside_dev_3y,NAB historis < 37 bulan,,score
+PD1511,sharpe_3y,NAB historis < 37 bulan,,score
+PD1511,sortino_3y,NAB historis < 37 bulan,,score
+PD1511,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD1511,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD1511,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD1511,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD1511,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD1511,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1511,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1511,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD1511,allocation_consistency,Alokasi saham < 6 bulan dalam 12 bulan terakhir,,score
+PD1511,avg_equity_alloc,Alokasi saham tidak tersedia,,score
+PD1511,avg_bond_alloc,Alokasi obligasi tidak tersedia,,score
 PD1521,ret_1y,NAB historis < 12 bulan,,score
 PD1521,ret_3y_ann,NAB historis < 36 bulan,,score
 PD1521,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -2067,26 +2090,6 @@ PD5955,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD5955,allocation_consistency,Alokasi saham < 6 bulan dalam 12 bulan terakhir,,score
 PD5955,avg_equity_alloc,Alokasi saham tidak tersedia,,score
 PD5955,avg_bond_alloc,Alokasi obligasi tidak tersedia,,score
-PD5710,ret_1y,NAB historis < 12 bulan,,score
-PD5710,ret_3y_ann,NAB historis < 36 bulan,,score
-PD5710,ret_5y_ann,NAB historis < 60 bulan,,score
-PD5710,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD5710,vol_3y,NAB historis < 37 bulan,,score
-PD5710,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD5710,downside_dev_3y,NAB historis < 37 bulan,,score
-PD5710,sharpe_3y,NAB historis < 37 bulan,,score
-PD5710,sortino_3y,NAB historis < 37 bulan,,score
-PD5710,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD5710,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD5710,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD5710,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD5710,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD5710,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD5710,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD5710,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD5710,allocation_consistency,Alokasi saham < 6 bulan dalam 12 bulan terakhir,,score
-PD5710,avg_equity_alloc,Alokasi saham tidak tersedia,,score
-PD5710,avg_bond_alloc,Alokasi obligasi tidak tersedia,,score
 PD370,ret_1y,NAB historis < 12 bulan,,score
 PD370,ret_3y_ann,NAB historis < 36 bulan,,score
 PD370,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -2107,6 +2110,26 @@ PD370,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD370,allocation_consistency,Alokasi saham < 6 bulan dalam 12 bulan terakhir,,score
 PD370,avg_equity_alloc,Alokasi saham tidak tersedia,,score
 PD370,avg_bond_alloc,Alokasi obligasi tidak tersedia,,score
+PD5710,ret_1y,NAB historis < 12 bulan,,score
+PD5710,ret_3y_ann,NAB historis < 36 bulan,,score
+PD5710,ret_5y_ann,NAB historis < 60 bulan,,score
+PD5710,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD5710,vol_3y,NAB historis < 37 bulan,,score
+PD5710,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD5710,downside_dev_3y,NAB historis < 37 bulan,,score
+PD5710,sharpe_3y,NAB historis < 37 bulan,,score
+PD5710,sortino_3y,NAB historis < 37 bulan,,score
+PD5710,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD5710,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD5710,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD5710,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD5710,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD5710,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD5710,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD5710,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD5710,allocation_consistency,Alokasi saham < 6 bulan dalam 12 bulan terakhir,,score
+PD5710,avg_equity_alloc,Alokasi saham tidak tersedia,,score
+PD5710,avg_bond_alloc,Alokasi obligasi tidak tersedia,,score
 PD2335,ret_1y,NAB historis < 12 bulan,,score
 PD2335,ret_3y_ann,NAB historis < 36 bulan,,score
 PD2335,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -2168,6 +2191,26 @@ PD5462,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD5462,allocation_consistency,Alokasi saham < 6 bulan dalam 12 bulan terakhir,,score
 PD5462,avg_equity_alloc,Alokasi saham tidak tersedia,,score
 PD5462,avg_bond_alloc,Alokasi obligasi tidak tersedia,,score
+PD2488,ret_1y,NAB historis < 12 bulan,,score
+PD2488,ret_3y_ann,NAB historis < 36 bulan,,score
+PD2488,ret_5y_ann,NAB historis < 60 bulan,,score
+PD2488,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD2488,vol_3y,NAB historis < 37 bulan,,score
+PD2488,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD2488,downside_dev_3y,NAB historis < 37 bulan,,score
+PD2488,sharpe_3y,NAB historis < 37 bulan,,score
+PD2488,sortino_3y,NAB historis < 37 bulan,,score
+PD2488,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD2488,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD2488,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD2488,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD2488,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD2488,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD2488,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD2488,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD2488,net_yield,NAB bulan lalu tidak tersedia,,score
+PD2488,negative_months_3y,NAB historis < 37 bulan,,score
+PD2488,top5_placement_conc,Tidak tersedia di fact sheet,,score
 PD241,ret_1y,NAB historis < 12 bulan,,score
 PD241,ret_3y_ann,NAB historis < 36 bulan,,score
 PD241,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -2188,6 +2231,26 @@ PD241,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD241,net_yield,NAB bulan lalu tidak tersedia,,score
 PD241,negative_months_3y,NAB historis < 37 bulan,,score
 PD241,top5_placement_conc,Tidak tersedia di fact sheet,,score
+PD244,ret_1y,NAB historis < 12 bulan,,score
+PD244,ret_3y_ann,NAB historis < 36 bulan,,score
+PD244,ret_5y_ann,NAB historis < 60 bulan,,score
+PD244,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD244,vol_3y,NAB historis < 37 bulan,,score
+PD244,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD244,downside_dev_3y,NAB historis < 37 bulan,,score
+PD244,sharpe_3y,NAB historis < 37 bulan,,score
+PD244,sortino_3y,NAB historis < 37 bulan,,score
+PD244,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD244,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD244,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD244,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD244,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD244,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD244,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD244,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD244,net_yield,NAB bulan lalu tidak tersedia,,score
+PD244,negative_months_3y,NAB historis < 37 bulan,,score
+PD244,top5_placement_conc,Tidak tersedia di fact sheet,,score
 PD512,ret_1y,NAB historis < 12 bulan,,score
 PD512,ret_3y_ann,NAB historis < 36 bulan,,score
 PD512,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -2248,66 +2311,6 @@ PD1234,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD1234,net_yield,NAB bulan lalu tidak tersedia,,score
 PD1234,negative_months_3y,NAB historis < 37 bulan,,score
 PD1234,top5_placement_conc,Tidak tersedia di fact sheet,,score
-PD3816,ret_1y,NAB historis < 12 bulan,,score
-PD3816,ret_3y_ann,NAB historis < 36 bulan,,score
-PD3816,ret_5y_ann,NAB historis < 60 bulan,,score
-PD3816,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD3816,vol_3y,NAB historis < 37 bulan,,score
-PD3816,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD3816,downside_dev_3y,NAB historis < 37 bulan,,score
-PD3816,sharpe_3y,NAB historis < 37 bulan,,score
-PD3816,sortino_3y,NAB historis < 37 bulan,,score
-PD3816,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD3816,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD3816,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD3816,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD3816,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD3816,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD3816,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD3816,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD3816,net_yield,NAB bulan lalu tidak tersedia,,score
-PD3816,negative_months_3y,NAB historis < 37 bulan,,score
-PD3816,top5_placement_conc,Tidak tersedia di fact sheet,,score
-PD1512,ret_1y,NAB historis < 12 bulan,,score
-PD1512,ret_3y_ann,NAB historis < 36 bulan,,score
-PD1512,ret_5y_ann,NAB historis < 60 bulan,,score
-PD1512,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD1512,vol_3y,NAB historis < 37 bulan,,score
-PD1512,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD1512,downside_dev_3y,NAB historis < 37 bulan,,score
-PD1512,sharpe_3y,NAB historis < 37 bulan,,score
-PD1512,sortino_3y,NAB historis < 37 bulan,,score
-PD1512,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD1512,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD1512,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD1512,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD1512,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD1512,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1512,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1512,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD1512,net_yield,NAB bulan lalu tidak tersedia,,score
-PD1512,negative_months_3y,NAB historis < 37 bulan,,score
-PD1512,top5_placement_conc,Tidak tersedia di fact sheet,,score
-PD548,ret_1y,NAB historis < 12 bulan,,score
-PD548,ret_3y_ann,NAB historis < 36 bulan,,score
-PD548,ret_5y_ann,NAB historis < 60 bulan,,score
-PD548,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD548,vol_3y,NAB historis < 37 bulan,,score
-PD548,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD548,downside_dev_3y,NAB historis < 37 bulan,,score
-PD548,sharpe_3y,NAB historis < 37 bulan,,score
-PD548,sortino_3y,NAB historis < 37 bulan,,score
-PD548,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD548,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD548,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD548,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD548,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD548,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD548,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD548,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD548,net_yield,NAB bulan lalu tidak tersedia,,score
-PD548,negative_months_3y,NAB historis < 37 bulan,,score
-PD548,top5_placement_conc,Tidak tersedia di fact sheet,,score
 PD1934,ret_1y,NAB historis < 12 bulan,,score
 PD1934,ret_3y_ann,NAB historis < 36 bulan,,score
 PD1934,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -2348,26 +2351,6 @@ PD2058,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD2058,net_yield,NAB bulan lalu tidak tersedia,,score
 PD2058,negative_months_3y,NAB historis < 37 bulan,,score
 PD2058,top5_placement_conc,Tidak tersedia di fact sheet,,score
-PD3876,ret_1y,NAB historis < 12 bulan,,score
-PD3876,ret_3y_ann,NAB historis < 36 bulan,,score
-PD3876,ret_5y_ann,NAB historis < 60 bulan,,score
-PD3876,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD3876,vol_3y,NAB historis < 37 bulan,,score
-PD3876,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD3876,downside_dev_3y,NAB historis < 37 bulan,,score
-PD3876,sharpe_3y,NAB historis < 37 bulan,,score
-PD3876,sortino_3y,NAB historis < 37 bulan,,score
-PD3876,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD3876,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD3876,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD3876,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD3876,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD3876,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD3876,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD3876,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD3876,net_yield,NAB bulan lalu tidak tersedia,,score
-PD3876,negative_months_3y,NAB historis < 37 bulan,,score
-PD3876,top5_placement_conc,Tidak tersedia di fact sheet,,score
 PD1910,ret_1y,NAB historis < 12 bulan,,score
 PD1910,ret_3y_ann,NAB historis < 36 bulan,,score
 PD1910,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -2388,26 +2371,6 @@ PD1910,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD1910,net_yield,NAB bulan lalu tidak tersedia,,score
 PD1910,negative_months_3y,NAB historis < 37 bulan,,score
 PD1910,top5_placement_conc,Tidak tersedia di fact sheet,,score
-PD2488,ret_1y,NAB historis < 12 bulan,,score
-PD2488,ret_3y_ann,NAB historis < 36 bulan,,score
-PD2488,ret_5y_ann,NAB historis < 60 bulan,,score
-PD2488,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD2488,vol_3y,NAB historis < 37 bulan,,score
-PD2488,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD2488,downside_dev_3y,NAB historis < 37 bulan,,score
-PD2488,sharpe_3y,NAB historis < 37 bulan,,score
-PD2488,sortino_3y,NAB historis < 37 bulan,,score
-PD2488,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD2488,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD2488,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD2488,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD2488,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD2488,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD2488,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD2488,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD2488,net_yield,NAB bulan lalu tidak tersedia,,score
-PD2488,negative_months_3y,NAB historis < 37 bulan,,score
-PD2488,top5_placement_conc,Tidak tersedia di fact sheet,,score
 PD5047,ret_1y,NAB historis < 12 bulan,,score
 PD5047,ret_3y_ann,NAB historis < 36 bulan,,score
 PD5047,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -2674,26 +2637,6 @@ PD4922,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD4922,net_yield,NAB bulan lalu tidak tersedia,,score
 PD4922,negative_months_3y,NAB historis < 37 bulan,,score
 PD4922,top5_placement_conc,Tidak tersedia di fact sheet,,score
-PD244,ret_1y,NAB historis < 12 bulan,,score
-PD244,ret_3y_ann,NAB historis < 36 bulan,,score
-PD244,ret_5y_ann,NAB historis < 60 bulan,,score
-PD244,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD244,vol_3y,NAB historis < 37 bulan,,score
-PD244,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD244,downside_dev_3y,NAB historis < 37 bulan,,score
-PD244,sharpe_3y,NAB historis < 37 bulan,,score
-PD244,sortino_3y,NAB historis < 37 bulan,,score
-PD244,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD244,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD244,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD244,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD244,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD244,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD244,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD244,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD244,net_yield,NAB bulan lalu tidak tersedia,,score
-PD244,negative_months_3y,NAB historis < 37 bulan,,score
-PD244,top5_placement_conc,Tidak tersedia di fact sheet,,score
 PD381,ret_1y,NAB historis < 12 bulan,,score
 PD381,ret_3y_ann,NAB historis < 36 bulan,,score
 PD381,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -3360,6 +3303,26 @@ PD3374,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD3374,net_yield,NAB bulan lalu tidak tersedia,,score
 PD3374,negative_months_3y,NAB historis < 37 bulan,,score
 PD3374,top5_placement_conc,Tidak tersedia di fact sheet,,score
+PD3816,ret_1y,NAB historis < 12 bulan,,score
+PD3816,ret_3y_ann,NAB historis < 36 bulan,,score
+PD3816,ret_5y_ann,NAB historis < 60 bulan,,score
+PD3816,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD3816,vol_3y,NAB historis < 37 bulan,,score
+PD3816,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD3816,downside_dev_3y,NAB historis < 37 bulan,,score
+PD3816,sharpe_3y,NAB historis < 37 bulan,,score
+PD3816,sortino_3y,NAB historis < 37 bulan,,score
+PD3816,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD3816,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD3816,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD3816,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD3816,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD3816,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD3816,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD3816,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD3816,net_yield,NAB bulan lalu tidak tersedia,,score
+PD3816,negative_months_3y,NAB historis < 37 bulan,,score
+PD3816,top5_placement_conc,Tidak tersedia di fact sheet,,score
 PD1248,ret_1y,NAB historis < 12 bulan,,score
 PD1248,ret_3y_ann,NAB historis < 36 bulan,,score
 PD1248,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -3480,6 +3443,26 @@ PD2232,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD2232,net_yield,NAB bulan lalu tidak tersedia,,score
 PD2232,negative_months_3y,NAB historis < 37 bulan,,score
 PD2232,top5_placement_conc,Tidak tersedia di fact sheet,,score
+PD1512,ret_1y,NAB historis < 12 bulan,,score
+PD1512,ret_3y_ann,NAB historis < 36 bulan,,score
+PD1512,ret_5y_ann,NAB historis < 60 bulan,,score
+PD1512,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD1512,vol_3y,NAB historis < 37 bulan,,score
+PD1512,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD1512,downside_dev_3y,NAB historis < 37 bulan,,score
+PD1512,sharpe_3y,NAB historis < 37 bulan,,score
+PD1512,sortino_3y,NAB historis < 37 bulan,,score
+PD1512,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD1512,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD1512,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD1512,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD1512,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD1512,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1512,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1512,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD1512,net_yield,NAB bulan lalu tidak tersedia,,score
+PD1512,negative_months_3y,NAB historis < 37 bulan,,score
+PD1512,top5_placement_conc,Tidak tersedia di fact sheet,,score
 PD3528,ret_1y,NAB historis < 12 bulan,,score
 PD3528,ret_3y_ann,NAB historis < 36 bulan,,score
 PD3528,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -3621,6 +3604,26 @@ PD2344,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD2344,net_yield,NAB bulan lalu tidak tersedia,,score
 PD2344,negative_months_3y,NAB historis < 37 bulan,,score
 PD2344,top5_placement_conc,Tidak tersedia di fact sheet,,score
+PD548,ret_1y,NAB historis < 12 bulan,,score
+PD548,ret_3y_ann,NAB historis < 36 bulan,,score
+PD548,ret_5y_ann,NAB historis < 60 bulan,,score
+PD548,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD548,vol_3y,NAB historis < 37 bulan,,score
+PD548,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD548,downside_dev_3y,NAB historis < 37 bulan,,score
+PD548,sharpe_3y,NAB historis < 37 bulan,,score
+PD548,sortino_3y,NAB historis < 37 bulan,,score
+PD548,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD548,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD548,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD548,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD548,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD548,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD548,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD548,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD548,net_yield,NAB bulan lalu tidak tersedia,,score
+PD548,negative_months_3y,NAB historis < 37 bulan,,score
+PD548,top5_placement_conc,Tidak tersedia di fact sheet,,score
 PD2440,ret_1y,NAB historis < 12 bulan,,score
 PD2440,ret_3y_ann,NAB historis < 36 bulan,,score
 PD2440,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -3886,6 +3889,26 @@ PD4680,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD4680,net_yield,NAB bulan lalu tidak tersedia,,score
 PD4680,negative_months_3y,NAB historis < 37 bulan,,score
 PD4680,top5_placement_conc,Tidak tersedia di fact sheet,,score
+PD3876,ret_1y,NAB historis < 12 bulan,,score
+PD3876,ret_3y_ann,NAB historis < 36 bulan,,score
+PD3876,ret_5y_ann,NAB historis < 60 bulan,,score
+PD3876,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD3876,vol_3y,NAB historis < 37 bulan,,score
+PD3876,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD3876,downside_dev_3y,NAB historis < 37 bulan,,score
+PD3876,sharpe_3y,NAB historis < 37 bulan,,score
+PD3876,sortino_3y,NAB historis < 37 bulan,,score
+PD3876,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD3876,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD3876,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD3876,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD3876,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD3876,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD3876,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD3876,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD3876,net_yield,NAB bulan lalu tidak tersedia,,score
+PD3876,negative_months_3y,NAB historis < 37 bulan,,score
+PD3876,top5_placement_conc,Tidak tersedia di fact sheet,,score
 PD2095,ret_1y,NAB historis < 12 bulan,,score
 PD2095,ret_3y_ann,NAB historis < 36 bulan,,score
 PD2095,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -4417,258 +4440,6 @@ PD5791,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD5791,net_yield,NAB bulan lalu tidak tersedia,,score
 PD5791,negative_months_3y,NAB historis < 37 bulan,,score
 PD5791,top5_placement_conc,Tidak tersedia di fact sheet,,score
-PD252,ret_1y,NAB historis < 12 bulan,,score
-PD252,ret_3y_ann,NAB historis < 36 bulan,,score
-PD252,ret_5y_ann,NAB historis < 60 bulan,,score
-PD252,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD252,vol_3y,NAB historis < 37 bulan,,score
-PD252,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD252,downside_dev_3y,NAB historis < 37 bulan,,score
-PD252,sharpe_3y,NAB historis < 37 bulan,,score
-PD252,sortino_3y,NAB historis < 37 bulan,,score
-PD252,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD252,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD252,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD252,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD252,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD252,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD252,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD252,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD252,portfolio_ytm,Tidak tersedia di fact sheet,,score
-PD252,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
-PD252,modified_duration,Tidak tersedia di fact sheet,,score
-PD252,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
-PD507,ret_1y,NAB historis < 12 bulan,,score
-PD507,ret_3y_ann,NAB historis < 36 bulan,,score
-PD507,ret_5y_ann,NAB historis < 60 bulan,,score
-PD507,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD507,vol_3y,NAB historis < 37 bulan,,score
-PD507,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD507,downside_dev_3y,NAB historis < 37 bulan,,score
-PD507,sharpe_3y,NAB historis < 37 bulan,,score
-PD507,sortino_3y,NAB historis < 37 bulan,,score
-PD507,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD507,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD507,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD507,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD507,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD507,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD507,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD507,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD507,portfolio_ytm,Tidak tersedia di fact sheet,,score
-PD507,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
-PD507,modified_duration,Tidak tersedia di fact sheet,,score
-PD507,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
-PD803,ret_1y,NAB historis < 12 bulan,,score
-PD803,ret_3y_ann,NAB historis < 36 bulan,,score
-PD803,ret_5y_ann,NAB historis < 60 bulan,,score
-PD803,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD803,vol_3y,NAB historis < 37 bulan,,score
-PD803,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD803,downside_dev_3y,NAB historis < 37 bulan,,score
-PD803,sharpe_3y,NAB historis < 37 bulan,,score
-PD803,sortino_3y,NAB historis < 37 bulan,,score
-PD803,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD803,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD803,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD803,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD803,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD803,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD803,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD803,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD803,portfolio_ytm,Tidak tersedia di fact sheet,,score
-PD803,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
-PD803,modified_duration,Tidak tersedia di fact sheet,,score
-PD803,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
-PD805,ret_1y,NAB historis < 12 bulan,,score
-PD805,ret_3y_ann,NAB historis < 36 bulan,,score
-PD805,ret_5y_ann,NAB historis < 60 bulan,,score
-PD805,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD805,vol_3y,NAB historis < 37 bulan,,score
-PD805,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD805,downside_dev_3y,NAB historis < 37 bulan,,score
-PD805,sharpe_3y,NAB historis < 37 bulan,,score
-PD805,sortino_3y,NAB historis < 37 bulan,,score
-PD805,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD805,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD805,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD805,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD805,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD805,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD805,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD805,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD805,portfolio_ytm,Tidak tersedia di fact sheet,,score
-PD805,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
-PD805,modified_duration,Tidak tersedia di fact sheet,,score
-PD805,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
-PD1088,ret_1y,NAB historis < 12 bulan,,score
-PD1088,ret_3y_ann,NAB historis < 36 bulan,,score
-PD1088,ret_5y_ann,NAB historis < 60 bulan,,score
-PD1088,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD1088,vol_3y,NAB historis < 37 bulan,,score
-PD1088,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD1088,downside_dev_3y,NAB historis < 37 bulan,,score
-PD1088,sharpe_3y,NAB historis < 37 bulan,,score
-PD1088,sortino_3y,NAB historis < 37 bulan,,score
-PD1088,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD1088,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD1088,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD1088,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD1088,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD1088,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1088,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1088,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD1088,portfolio_ytm,Tidak tersedia di fact sheet,,score
-PD1088,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
-PD1088,modified_duration,Tidak tersedia di fact sheet,,score
-PD1088,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
-PD1251,ret_1y,NAB historis < 12 bulan,,score
-PD1251,ret_3y_ann,NAB historis < 36 bulan,,score
-PD1251,ret_5y_ann,NAB historis < 60 bulan,,score
-PD1251,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD1251,vol_3y,NAB historis < 37 bulan,,score
-PD1251,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD1251,downside_dev_3y,NAB historis < 37 bulan,,score
-PD1251,sharpe_3y,NAB historis < 37 bulan,,score
-PD1251,sortino_3y,NAB historis < 37 bulan,,score
-PD1251,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD1251,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD1251,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD1251,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD1251,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD1251,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1251,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1251,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD1251,portfolio_ytm,Tidak tersedia di fact sheet,,score
-PD1251,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
-PD1251,modified_duration,Tidak tersedia di fact sheet,,score
-PD1251,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
-PD1252,ret_1y,NAB historis < 12 bulan,,score
-PD1252,ret_3y_ann,NAB historis < 36 bulan,,score
-PD1252,ret_5y_ann,NAB historis < 60 bulan,,score
-PD1252,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD1252,vol_3y,NAB historis < 37 bulan,,score
-PD1252,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD1252,downside_dev_3y,NAB historis < 37 bulan,,score
-PD1252,sharpe_3y,NAB historis < 37 bulan,,score
-PD1252,sortino_3y,NAB historis < 37 bulan,,score
-PD1252,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD1252,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD1252,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD1252,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD1252,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD1252,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1252,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1252,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD1252,portfolio_ytm,Tidak tersedia di fact sheet,,score
-PD1252,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
-PD1252,modified_duration,Tidak tersedia di fact sheet,,score
-PD1252,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
-PD1255,ret_1y,NAB historis < 12 bulan,,score
-PD1255,ret_3y_ann,NAB historis < 36 bulan,,score
-PD1255,ret_5y_ann,NAB historis < 60 bulan,,score
-PD1255,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD1255,vol_3y,NAB historis < 37 bulan,,score
-PD1255,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD1255,downside_dev_3y,NAB historis < 37 bulan,,score
-PD1255,sharpe_3y,NAB historis < 37 bulan,,score
-PD1255,sortino_3y,NAB historis < 37 bulan,,score
-PD1255,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD1255,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD1255,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD1255,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD1255,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD1255,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1255,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1255,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD1255,portfolio_ytm,Tidak tersedia di fact sheet,,score
-PD1255,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
-PD1255,modified_duration,Tidak tersedia di fact sheet,,score
-PD1255,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
-PD1936,ret_1y,NAB historis < 12 bulan,,score
-PD1936,ret_3y_ann,NAB historis < 36 bulan,,score
-PD1936,ret_5y_ann,NAB historis < 60 bulan,,score
-PD1936,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD1936,vol_3y,NAB historis < 37 bulan,,score
-PD1936,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD1936,downside_dev_3y,NAB historis < 37 bulan,,score
-PD1936,sharpe_3y,NAB historis < 37 bulan,,score
-PD1936,sortino_3y,NAB historis < 37 bulan,,score
-PD1936,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD1936,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD1936,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD1936,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD1936,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD1936,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1936,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1936,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD1936,portfolio_ytm,Tidak tersedia di fact sheet,,score
-PD1936,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
-PD1936,modified_duration,Tidak tersedia di fact sheet,,score
-PD1936,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
-PD4477,ret_1y,NAB historis < 12 bulan,,score
-PD4477,ret_3y_ann,NAB historis < 36 bulan,,score
-PD4477,ret_5y_ann,NAB historis < 60 bulan,,score
-PD4477,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD4477,vol_3y,NAB historis < 37 bulan,,score
-PD4477,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD4477,downside_dev_3y,NAB historis < 37 bulan,,score
-PD4477,sharpe_3y,NAB historis < 37 bulan,,score
-PD4477,sortino_3y,NAB historis < 37 bulan,,score
-PD4477,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD4477,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD4477,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD4477,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD4477,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD4477,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD4477,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD4477,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD4477,portfolio_ytm,Tidak tersedia di fact sheet,,score
-PD4477,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
-PD4477,modified_duration,Tidak tersedia di fact sheet,,score
-PD4477,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
-PD55,ret_1y,NAB historis < 12 bulan,,score
-PD55,ret_3y_ann,NAB historis < 36 bulan,,score
-PD55,ret_5y_ann,NAB historis < 60 bulan,,score
-PD55,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD55,vol_3y,NAB historis < 37 bulan,,score
-PD55,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD55,downside_dev_3y,NAB historis < 37 bulan,,score
-PD55,sharpe_3y,NAB historis < 37 bulan,,score
-PD55,sortino_3y,NAB historis < 37 bulan,,score
-PD55,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD55,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD55,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD55,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD55,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD55,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD55,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD55,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD55,portfolio_ytm,Tidak tersedia di fact sheet,,score
-PD55,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
-PD55,modified_duration,Tidak tersedia di fact sheet,,score
-PD55,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
-PD2487,ret_1y,NAB historis < 12 bulan,,score
-PD2487,ret_3y_ann,NAB historis < 36 bulan,,score
-PD2487,ret_5y_ann,NAB historis < 60 bulan,,score
-PD2487,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD2487,vol_3y,NAB historis < 37 bulan,,score
-PD2487,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD2487,downside_dev_3y,NAB historis < 37 bulan,,score
-PD2487,sharpe_3y,NAB historis < 37 bulan,,score
-PD2487,sortino_3y,NAB historis < 37 bulan,,score
-PD2487,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD2487,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD2487,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD2487,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD2487,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD2487,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD2487,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD2487,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD2487,portfolio_ytm,Tidak tersedia di fact sheet,,score
-PD2487,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
-PD2487,modified_duration,Tidak tersedia di fact sheet,,score
-PD2487,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
 PD75,ret_1y,NAB historis < 12 bulan,,score
 PD75,ret_3y_ann,NAB historis < 36 bulan,,score
 PD75,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -4711,6 +4482,195 @@ PD3432,portfolio_ytm,Tidak tersedia di fact sheet,,score
 PD3432,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
 PD3432,modified_duration,Tidak tersedia di fact sheet,,score
 PD3432,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
+PD252,ret_1y,NAB historis < 12 bulan,,score
+PD252,ret_3y_ann,NAB historis < 36 bulan,,score
+PD252,ret_5y_ann,NAB historis < 60 bulan,,score
+PD252,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD252,vol_3y,NAB historis < 37 bulan,,score
+PD252,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD252,downside_dev_3y,NAB historis < 37 bulan,,score
+PD252,sharpe_3y,NAB historis < 37 bulan,,score
+PD252,sortino_3y,NAB historis < 37 bulan,,score
+PD252,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD252,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD252,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD252,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD252,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD252,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD252,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD252,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD252,portfolio_ytm,Tidak tersedia di fact sheet,,score
+PD252,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
+PD252,modified_duration,Tidak tersedia di fact sheet,,score
+PD252,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
+PD507,ret_1y,NAB historis < 12 bulan,,score
+PD507,ret_3y_ann,NAB historis < 36 bulan,,score
+PD507,ret_5y_ann,NAB historis < 60 bulan,,score
+PD507,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD507,vol_3y,NAB historis < 37 bulan,,score
+PD507,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD507,downside_dev_3y,NAB historis < 37 bulan,,score
+PD507,sharpe_3y,NAB historis < 37 bulan,,score
+PD507,sortino_3y,NAB historis < 37 bulan,,score
+PD507,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD507,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD507,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD507,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD507,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD507,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD507,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD507,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD507,portfolio_ytm,Tidak tersedia di fact sheet,,score
+PD507,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
+PD507,modified_duration,Tidak tersedia di fact sheet,,score
+PD507,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
+PD1093,ret_1y,NAB historis < 12 bulan,,score
+PD1093,ret_3y_ann,NAB historis < 36 bulan,,score
+PD1093,ret_5y_ann,NAB historis < 60 bulan,,score
+PD1093,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD1093,vol_3y,NAB historis < 37 bulan,,score
+PD1093,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD1093,downside_dev_3y,NAB historis < 37 bulan,,score
+PD1093,sharpe_3y,NAB historis < 37 bulan,,score
+PD1093,sortino_3y,NAB historis < 37 bulan,,score
+PD1093,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD1093,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD1093,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD1093,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD1093,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD1093,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1093,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1093,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD1093,portfolio_ytm,Tidak tersedia di fact sheet,,score
+PD1093,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
+PD1093,modified_duration,Tidak tersedia di fact sheet,,score
+PD1093,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
+PD1251,ret_1y,NAB historis < 12 bulan,,score
+PD1251,ret_3y_ann,NAB historis < 36 bulan,,score
+PD1251,ret_5y_ann,NAB historis < 60 bulan,,score
+PD1251,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD1251,vol_3y,NAB historis < 37 bulan,,score
+PD1251,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD1251,downside_dev_3y,NAB historis < 37 bulan,,score
+PD1251,sharpe_3y,NAB historis < 37 bulan,,score
+PD1251,sortino_3y,NAB historis < 37 bulan,,score
+PD1251,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD1251,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD1251,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD1251,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD1251,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD1251,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1251,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1251,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD1251,portfolio_ytm,Tidak tersedia di fact sheet,,score
+PD1251,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
+PD1251,modified_duration,Tidak tersedia di fact sheet,,score
+PD1251,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
+PD1255,ret_1y,NAB historis < 12 bulan,,score
+PD1255,ret_3y_ann,NAB historis < 36 bulan,,score
+PD1255,ret_5y_ann,NAB historis < 60 bulan,,score
+PD1255,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD1255,vol_3y,NAB historis < 37 bulan,,score
+PD1255,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD1255,downside_dev_3y,NAB historis < 37 bulan,,score
+PD1255,sharpe_3y,NAB historis < 37 bulan,,score
+PD1255,sortino_3y,NAB historis < 37 bulan,,score
+PD1255,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD1255,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD1255,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD1255,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD1255,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD1255,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1255,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1255,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD1255,portfolio_ytm,Tidak tersedia di fact sheet,,score
+PD1255,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
+PD1255,modified_duration,Tidak tersedia di fact sheet,,score
+PD1255,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
+PD1930,ret_1y,NAB historis < 12 bulan,,score
+PD1930,ret_3y_ann,NAB historis < 36 bulan,,score
+PD1930,ret_5y_ann,NAB historis < 60 bulan,,score
+PD1930,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD1930,vol_3y,NAB historis < 37 bulan,,score
+PD1930,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD1930,downside_dev_3y,NAB historis < 37 bulan,,score
+PD1930,sharpe_3y,NAB historis < 37 bulan,,score
+PD1930,sortino_3y,NAB historis < 37 bulan,,score
+PD1930,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD1930,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD1930,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD1930,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD1930,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD1930,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1930,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1930,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD1930,portfolio_ytm,Tidak tersedia di fact sheet,,score
+PD1930,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
+PD1930,modified_duration,Tidak tersedia di fact sheet,,score
+PD1930,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
+PD1936,ret_1y,NAB historis < 12 bulan,,score
+PD1936,ret_3y_ann,NAB historis < 36 bulan,,score
+PD1936,ret_5y_ann,NAB historis < 60 bulan,,score
+PD1936,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD1936,vol_3y,NAB historis < 37 bulan,,score
+PD1936,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD1936,downside_dev_3y,NAB historis < 37 bulan,,score
+PD1936,sharpe_3y,NAB historis < 37 bulan,,score
+PD1936,sortino_3y,NAB historis < 37 bulan,,score
+PD1936,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD1936,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD1936,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD1936,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD1936,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD1936,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1936,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1936,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD1936,portfolio_ytm,Tidak tersedia di fact sheet,,score
+PD1936,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
+PD1936,modified_duration,Tidak tersedia di fact sheet,,score
+PD1936,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
+PD55,ret_1y,NAB historis < 12 bulan,,score
+PD55,ret_3y_ann,NAB historis < 36 bulan,,score
+PD55,ret_5y_ann,NAB historis < 60 bulan,,score
+PD55,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD55,vol_3y,NAB historis < 37 bulan,,score
+PD55,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD55,downside_dev_3y,NAB historis < 37 bulan,,score
+PD55,sharpe_3y,NAB historis < 37 bulan,,score
+PD55,sortino_3y,NAB historis < 37 bulan,,score
+PD55,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD55,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD55,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD55,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD55,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD55,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD55,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD55,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD55,portfolio_ytm,Tidak tersedia di fact sheet,,score
+PD55,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
+PD55,modified_duration,Tidak tersedia di fact sheet,,score
+PD55,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
+PD2487,ret_1y,NAB historis < 12 bulan,,score
+PD2487,ret_3y_ann,NAB historis < 36 bulan,,score
+PD2487,ret_5y_ann,NAB historis < 60 bulan,,score
+PD2487,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD2487,vol_3y,NAB historis < 37 bulan,,score
+PD2487,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD2487,downside_dev_3y,NAB historis < 37 bulan,,score
+PD2487,sharpe_3y,NAB historis < 37 bulan,,score
+PD2487,sortino_3y,NAB historis < 37 bulan,,score
+PD2487,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD2487,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD2487,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD2487,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD2487,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD2487,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD2487,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD2487,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD2487,portfolio_ytm,Tidak tersedia di fact sheet,,score
+PD2487,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
+PD2487,modified_duration,Tidak tersedia di fact sheet,,score
+PD2487,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
 PD4405,ret_1y,NAB historis < 12 bulan,,score
 PD4405,ret_3y_ann,NAB historis < 36 bulan,,score
 PD4405,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -5947,6 +5907,48 @@ PD801,portfolio_ytm,Tidak tersedia di fact sheet,,score
 PD801,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
 PD801,modified_duration,Tidak tersedia di fact sheet,,score
 PD801,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
+PD803,ret_1y,NAB historis < 12 bulan,,score
+PD803,ret_3y_ann,NAB historis < 36 bulan,,score
+PD803,ret_5y_ann,NAB historis < 60 bulan,,score
+PD803,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD803,vol_3y,NAB historis < 37 bulan,,score
+PD803,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD803,downside_dev_3y,NAB historis < 37 bulan,,score
+PD803,sharpe_3y,NAB historis < 37 bulan,,score
+PD803,sortino_3y,NAB historis < 37 bulan,,score
+PD803,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD803,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD803,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD803,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD803,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD803,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD803,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD803,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD803,portfolio_ytm,Tidak tersedia di fact sheet,,score
+PD803,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
+PD803,modified_duration,Tidak tersedia di fact sheet,,score
+PD803,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
+PD805,ret_1y,NAB historis < 12 bulan,,score
+PD805,ret_3y_ann,NAB historis < 36 bulan,,score
+PD805,ret_5y_ann,NAB historis < 60 bulan,,score
+PD805,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD805,vol_3y,NAB historis < 37 bulan,,score
+PD805,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD805,downside_dev_3y,NAB historis < 37 bulan,,score
+PD805,sharpe_3y,NAB historis < 37 bulan,,score
+PD805,sortino_3y,NAB historis < 37 bulan,,score
+PD805,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD805,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD805,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD805,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD805,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD805,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD805,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD805,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD805,portfolio_ytm,Tidak tersedia di fact sheet,,score
+PD805,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
+PD805,modified_duration,Tidak tersedia di fact sheet,,score
+PD805,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
 PD3080,ret_1y,NAB historis < 12 bulan,,score
 PD3080,ret_3y_ann,NAB historis < 36 bulan,,score
 PD3080,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -6326,6 +6328,27 @@ PD1033,portfolio_ytm,Tidak tersedia di fact sheet,,score
 PD1033,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
 PD1033,modified_duration,Tidak tersedia di fact sheet,,score
 PD1033,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
+PD1088,ret_1y,NAB historis < 12 bulan,,score
+PD1088,ret_3y_ann,NAB historis < 36 bulan,,score
+PD1088,ret_5y_ann,NAB historis < 60 bulan,,score
+PD1088,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD1088,vol_3y,NAB historis < 37 bulan,,score
+PD1088,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD1088,downside_dev_3y,NAB historis < 37 bulan,,score
+PD1088,sharpe_3y,NAB historis < 37 bulan,,score
+PD1088,sortino_3y,NAB historis < 37 bulan,,score
+PD1088,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD1088,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD1088,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD1088,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD1088,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD1088,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1088,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1088,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD1088,portfolio_ytm,Tidak tersedia di fact sheet,,score
+PD1088,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
+PD1088,modified_duration,Tidak tersedia di fact sheet,,score
+PD1088,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
 PD1092,ret_1y,NAB historis < 12 bulan,,score
 PD1092,ret_3y_ann,NAB historis < 36 bulan,,score
 PD1092,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -6347,27 +6370,6 @@ PD1092,portfolio_ytm,Tidak tersedia di fact sheet,,score
 PD1092,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
 PD1092,modified_duration,Tidak tersedia di fact sheet,,score
 PD1092,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
-PD1093,ret_1y,NAB historis < 12 bulan,,score
-PD1093,ret_3y_ann,NAB historis < 36 bulan,,score
-PD1093,ret_5y_ann,NAB historis < 60 bulan,,score
-PD1093,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD1093,vol_3y,NAB historis < 37 bulan,,score
-PD1093,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD1093,downside_dev_3y,NAB historis < 37 bulan,,score
-PD1093,sharpe_3y,NAB historis < 37 bulan,,score
-PD1093,sortino_3y,NAB historis < 37 bulan,,score
-PD1093,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD1093,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD1093,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD1093,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD1093,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD1093,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1093,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1093,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD1093,portfolio_ytm,Tidak tersedia di fact sheet,,score
-PD1093,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
-PD1093,modified_duration,Tidak tersedia di fact sheet,,score
-PD1093,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
 PD4881,ret_1y,NAB historis < 12 bulan,,score
 PD4881,ret_3y_ann,NAB historis < 36 bulan,,score
 PD4881,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -6563,6 +6565,27 @@ PD5486,portfolio_ytm,Tidak tersedia di fact sheet,,score
 PD5486,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
 PD5486,modified_duration,Tidak tersedia di fact sheet,,score
 PD5486,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
+PD1252,ret_1y,NAB historis < 12 bulan,,score
+PD1252,ret_3y_ann,NAB historis < 36 bulan,,score
+PD1252,ret_5y_ann,NAB historis < 60 bulan,,score
+PD1252,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD1252,vol_3y,NAB historis < 37 bulan,,score
+PD1252,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD1252,downside_dev_3y,NAB historis < 37 bulan,,score
+PD1252,sharpe_3y,NAB historis < 37 bulan,,score
+PD1252,sortino_3y,NAB historis < 37 bulan,,score
+PD1252,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD1252,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD1252,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD1252,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD1252,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD1252,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1252,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1252,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD1252,portfolio_ytm,Tidak tersedia di fact sheet,,score
+PD1252,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
+PD1252,modified_duration,Tidak tersedia di fact sheet,,score
+PD1252,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
 PD3113,ret_1y,NAB historis < 12 bulan,,score
 PD3113,ret_3y_ann,NAB historis < 36 bulan,,score
 PD3113,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -7263,27 +7286,6 @@ PD5270,portfolio_ytm,Tidak tersedia di fact sheet,,score
 PD5270,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
 PD5270,modified_duration,Tidak tersedia di fact sheet,,score
 PD5270,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
-PD1930,ret_1y,NAB historis < 12 bulan,,score
-PD1930,ret_3y_ann,NAB historis < 36 bulan,,score
-PD1930,ret_5y_ann,NAB historis < 60 bulan,,score
-PD1930,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD1930,vol_3y,NAB historis < 37 bulan,,score
-PD1930,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD1930,downside_dev_3y,NAB historis < 37 bulan,,score
-PD1930,sharpe_3y,NAB historis < 37 bulan,,score
-PD1930,sortino_3y,NAB historis < 37 bulan,,score
-PD1930,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD1930,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD1930,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD1930,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD1930,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD1930,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1930,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1930,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD1930,portfolio_ytm,Tidak tersedia di fact sheet,,score
-PD1930,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
-PD1930,modified_duration,Tidak tersedia di fact sheet,,score
-PD1930,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
 PD1964,ret_1y,NAB historis < 12 bulan,,score
 PD1964,ret_3y_ann,NAB historis < 36 bulan,,score
 PD1964,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -7771,6 +7773,27 @@ PD4903,portfolio_ytm,Tidak tersedia di fact sheet,,score
 PD4903,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
 PD4903,modified_duration,Tidak tersedia di fact sheet,,score
 PD4903,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
+PD4477,ret_1y,NAB historis < 12 bulan,,score
+PD4477,ret_3y_ann,NAB historis < 36 bulan,,score
+PD4477,ret_5y_ann,NAB historis < 60 bulan,,score
+PD4477,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD4477,vol_3y,NAB historis < 37 bulan,,score
+PD4477,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD4477,downside_dev_3y,NAB historis < 37 bulan,,score
+PD4477,sharpe_3y,NAB historis < 37 bulan,,score
+PD4477,sortino_3y,NAB historis < 37 bulan,,score
+PD4477,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD4477,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD4477,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD4477,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD4477,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD4477,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD4477,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD4477,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD4477,portfolio_ytm,Tidak tersedia di fact sheet,,score
+PD4477,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
+PD4477,modified_duration,Tidak tersedia di fact sheet,,score
+PD4477,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
 PD2099,ret_1y,NAB historis < 12 bulan,,score
 PD2099,ret_3y_ann,NAB historis < 36 bulan,,score
 PD2099,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -8283,6 +8306,48 @@ PD4831,portfolio_ytm,Tidak tersedia di fact sheet,,score
 PD4831,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
 PD4831,modified_duration,Tidak tersedia di fact sheet,,score
 PD4831,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
+PD4751,ret_1y,NAB historis < 12 bulan,,score
+PD4751,ret_3y_ann,NAB historis < 36 bulan,,score
+PD4751,ret_5y_ann,NAB historis < 60 bulan,,score
+PD4751,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD4751,vol_3y,NAB historis < 37 bulan,,score
+PD4751,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD4751,downside_dev_3y,NAB historis < 37 bulan,,score
+PD4751,sharpe_3y,NAB historis < 37 bulan,,score
+PD4751,sortino_3y,NAB historis < 37 bulan,,score
+PD4751,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD4751,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD4751,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD4751,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD4751,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD4751,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD4751,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD4751,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD4751,portfolio_ytm,Tidak tersedia di fact sheet,,score
+PD4751,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
+PD4751,modified_duration,Tidak tersedia di fact sheet,,score
+PD4751,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
+PD80,ret_1y,NAB historis < 12 bulan,,score
+PD80,ret_3y_ann,NAB historis < 36 bulan,,score
+PD80,ret_5y_ann,NAB historis < 60 bulan,,score
+PD80,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD80,vol_3y,NAB historis < 37 bulan,,score
+PD80,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD80,downside_dev_3y,NAB historis < 37 bulan,,score
+PD80,sharpe_3y,NAB historis < 37 bulan,,score
+PD80,sortino_3y,NAB historis < 37 bulan,,score
+PD80,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD80,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD80,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD80,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD80,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD80,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD80,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD80,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD80,portfolio_ytm,Tidak tersedia di fact sheet,,score
+PD80,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
+PD80,modified_duration,Tidak tersedia di fact sheet,,score
+PD80,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
 PD508,ret_1y,NAB historis < 12 bulan,,score
 PD508,ret_3y_ann,NAB historis < 36 bulan,,score
 PD508,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -8304,6 +8369,27 @@ PD508,portfolio_ytm,Tidak tersedia di fact sheet,,score
 PD508,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
 PD508,modified_duration,Tidak tersedia di fact sheet,,score
 PD508,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
+PD934,ret_1y,NAB historis < 12 bulan,,score
+PD934,ret_3y_ann,NAB historis < 36 bulan,,score
+PD934,ret_5y_ann,NAB historis < 60 bulan,,score
+PD934,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD934,vol_3y,NAB historis < 37 bulan,,score
+PD934,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD934,downside_dev_3y,NAB historis < 37 bulan,,score
+PD934,sharpe_3y,NAB historis < 37 bulan,,score
+PD934,sortino_3y,NAB historis < 37 bulan,,score
+PD934,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD934,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD934,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD934,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD934,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD934,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD934,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD934,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD934,portfolio_ytm,Tidak tersedia di fact sheet,,score
+PD934,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
+PD934,modified_duration,Tidak tersedia di fact sheet,,score
+PD934,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
 PD1261,ret_1y,NAB historis < 12 bulan,,score
 PD1261,ret_3y_ann,NAB historis < 36 bulan,,score
 PD1261,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -8367,48 +8453,6 @@ PD5291,portfolio_ytm,Tidak tersedia di fact sheet,,score
 PD5291,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
 PD5291,modified_duration,Tidak tersedia di fact sheet,,score
 PD5291,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
-PD4751,ret_1y,NAB historis < 12 bulan,,score
-PD4751,ret_3y_ann,NAB historis < 36 bulan,,score
-PD4751,ret_5y_ann,NAB historis < 60 bulan,,score
-PD4751,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD4751,vol_3y,NAB historis < 37 bulan,,score
-PD4751,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD4751,downside_dev_3y,NAB historis < 37 bulan,,score
-PD4751,sharpe_3y,NAB historis < 37 bulan,,score
-PD4751,sortino_3y,NAB historis < 37 bulan,,score
-PD4751,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD4751,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD4751,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD4751,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD4751,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD4751,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD4751,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD4751,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD4751,portfolio_ytm,Tidak tersedia di fact sheet,,score
-PD4751,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
-PD4751,modified_duration,Tidak tersedia di fact sheet,,score
-PD4751,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
-PD80,ret_1y,NAB historis < 12 bulan,,score
-PD80,ret_3y_ann,NAB historis < 36 bulan,,score
-PD80,ret_5y_ann,NAB historis < 60 bulan,,score
-PD80,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD80,vol_3y,NAB historis < 37 bulan,,score
-PD80,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD80,downside_dev_3y,NAB historis < 37 bulan,,score
-PD80,sharpe_3y,NAB historis < 37 bulan,,score
-PD80,sortino_3y,NAB historis < 37 bulan,,score
-PD80,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD80,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD80,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD80,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD80,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD80,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD80,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD80,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD80,portfolio_ytm,Tidak tersedia di fact sheet,,score
-PD80,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
-PD80,modified_duration,Tidak tersedia di fact sheet,,score
-PD80,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
 PD5854,ret_1y,NAB historis < 12 bulan,,score
 PD5854,ret_3y_ann,NAB historis < 36 bulan,,score
 PD5854,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -8494,27 +8538,6 @@ PD4791,portfolio_ytm,Tidak tersedia di fact sheet,,score
 PD4791,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
 PD4791,modified_duration,Tidak tersedia di fact sheet,,score
 PD4791,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
-PD934,ret_1y,NAB historis < 12 bulan,,score
-PD934,ret_3y_ann,NAB historis < 36 bulan,,score
-PD934,ret_5y_ann,NAB historis < 60 bulan,,score
-PD934,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD934,vol_3y,NAB historis < 37 bulan,,score
-PD934,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD934,downside_dev_3y,NAB historis < 37 bulan,,score
-PD934,sharpe_3y,NAB historis < 37 bulan,,score
-PD934,sortino_3y,NAB historis < 37 bulan,,score
-PD934,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD934,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD934,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD934,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD934,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD934,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD934,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD934,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD934,portfolio_ytm,Tidak tersedia di fact sheet,,score
-PD934,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
-PD934,modified_duration,Tidak tersedia di fact sheet,,score
-PD934,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
 PD5646,ret_1y,NAB historis < 12 bulan,,score
 PD5646,ret_3y_ann,NAB historis < 36 bulan,,score
 PD5646,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -8622,6 +8645,82 @@ PD2103,portfolio_ytm,Tidak tersedia di fact sheet,,score
 PD2103,avg_credit_rating,Rating tidak tersedia/tidak dikenali,,score
 PD2103,modified_duration,Tidak tersedia di fact sheet,,score
 PD2103,govt_vs_corp_share,Porsi pemerintah tidak tersedia,,score
+PD74,ret_1y,NAB historis < 12 bulan,,score
+PD74,ret_3y_ann,NAB historis < 36 bulan,,score
+PD74,ret_5y_ann,NAB historis < 60 bulan,,score
+PD74,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD74,vol_3y,NAB historis < 37 bulan,,score
+PD74,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD74,downside_dev_3y,NAB historis < 37 bulan,,score
+PD74,sharpe_3y,NAB historis < 37 bulan,,score
+PD74,sortino_3y,NAB historis < 37 bulan,,score
+PD74,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD74,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD74,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD74,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD74,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD74,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD74,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD74,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD74,beta,NAB < 37 bulan,,score
+PD74,top10_concentration,Tidak tersedia di fact sheet,,score
+PD76,ret_1y,NAB historis < 12 bulan,,score
+PD76,ret_3y_ann,NAB historis < 36 bulan,,score
+PD76,ret_5y_ann,NAB historis < 60 bulan,,score
+PD76,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD76,vol_3y,NAB historis < 37 bulan,,score
+PD76,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD76,downside_dev_3y,NAB historis < 37 bulan,,score
+PD76,sharpe_3y,NAB historis < 37 bulan,,score
+PD76,sortino_3y,NAB historis < 37 bulan,,score
+PD76,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD76,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD76,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD76,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD76,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD76,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD76,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD76,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD76,beta,NAB < 37 bulan,,score
+PD76,top10_concentration,Tidak tersedia di fact sheet,,score
+PD4898,ret_1y,NAB historis < 12 bulan,,score
+PD4898,ret_3y_ann,NAB historis < 36 bulan,,score
+PD4898,ret_5y_ann,NAB historis < 60 bulan,,score
+PD4898,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD4898,vol_3y,NAB historis < 37 bulan,,score
+PD4898,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD4898,downside_dev_3y,NAB historis < 37 bulan,,score
+PD4898,sharpe_3y,NAB historis < 37 bulan,,score
+PD4898,sortino_3y,NAB historis < 37 bulan,,score
+PD4898,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD4898,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD4898,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD4898,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD4898,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD4898,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD4898,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD4898,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD4898,beta,NAB < 37 bulan,,score
+PD4898,top10_concentration,Tidak tersedia di fact sheet,,score
+PD3784,ret_1y,NAB historis < 12 bulan,,score
+PD3784,ret_3y_ann,NAB historis < 36 bulan,,score
+PD3784,ret_5y_ann,NAB historis < 60 bulan,,score
+PD3784,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD3784,vol_3y,NAB historis < 37 bulan,,score
+PD3784,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD3784,downside_dev_3y,NAB historis < 37 bulan,,score
+PD3784,sharpe_3y,NAB historis < 37 bulan,,score
+PD3784,sortino_3y,NAB historis < 37 bulan,,score
+PD3784,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD3784,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD3784,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD3784,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD3784,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD3784,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD3784,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD3784,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD3784,beta,NAB < 37 bulan,,score
+PD3784,top10_concentration,Tidak tersedia di fact sheet,,score
 PD253,ret_1y,NAB historis < 12 bulan,,score
 PD253,ret_3y_ann,NAB historis < 36 bulan,,score
 PD253,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -8660,25 +8759,44 @@ PD255,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD255,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD255,beta,NAB < 37 bulan,,score
 PD255,top10_concentration,Tidak tersedia di fact sheet,,score
-PD390,ret_1y,NAB historis < 12 bulan,,score
-PD390,ret_3y_ann,NAB historis < 36 bulan,,score
-PD390,ret_5y_ann,NAB historis < 60 bulan,,score
-PD390,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD390,vol_3y,NAB historis < 37 bulan,,score
-PD390,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD390,downside_dev_3y,NAB historis < 37 bulan,,score
-PD390,sharpe_3y,NAB historis < 37 bulan,,score
-PD390,sortino_3y,NAB historis < 37 bulan,,score
-PD390,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD390,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD390,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD390,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD390,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD390,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD390,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD390,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD390,beta,NAB < 37 bulan,,score
-PD390,top10_concentration,Tidak tersedia di fact sheet,,score
+PD4947,ret_1y,NAB historis < 12 bulan,,score
+PD4947,ret_3y_ann,NAB historis < 36 bulan,,score
+PD4947,ret_5y_ann,NAB historis < 60 bulan,,score
+PD4947,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD4947,vol_3y,NAB historis < 37 bulan,,score
+PD4947,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD4947,downside_dev_3y,NAB historis < 37 bulan,,score
+PD4947,sharpe_3y,NAB historis < 37 bulan,,score
+PD4947,sortino_3y,NAB historis < 37 bulan,,score
+PD4947,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD4947,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD4947,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD4947,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD4947,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD4947,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD4947,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD4947,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD4947,beta,NAB < 37 bulan,,score
+PD4947,top10_concentration,Tidak tersedia di fact sheet,,score
+PD4284,ret_1y,NAB historis < 12 bulan,,score
+PD4284,ret_3y_ann,NAB historis < 36 bulan,,score
+PD4284,ret_5y_ann,NAB historis < 60 bulan,,score
+PD4284,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD4284,vol_3y,NAB historis < 37 bulan,,score
+PD4284,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD4284,downside_dev_3y,NAB historis < 37 bulan,,score
+PD4284,sharpe_3y,NAB historis < 37 bulan,,score
+PD4284,sortino_3y,NAB historis < 37 bulan,,score
+PD4284,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD4284,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD4284,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD4284,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD4284,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD4284,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD4284,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD4284,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD4284,beta,NAB < 37 bulan,,score
+PD4284,top10_concentration,Tidak tersedia di fact sheet,,score
 PD487,ret_1y,NAB historis < 12 bulan,,score
 PD487,ret_3y_ann,NAB historis < 36 bulan,,score
 PD487,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -8698,6 +8816,25 @@ PD487,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD487,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD487,beta,NAB < 37 bulan,,score
 PD487,top10_concentration,Tidak tersedia di fact sheet,,score
+PD490,ret_1y,NAB historis < 12 bulan,,score
+PD490,ret_3y_ann,NAB historis < 36 bulan,,score
+PD490,ret_5y_ann,NAB historis < 60 bulan,,score
+PD490,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD490,vol_3y,NAB historis < 37 bulan,,score
+PD490,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD490,downside_dev_3y,NAB historis < 37 bulan,,score
+PD490,sharpe_3y,NAB historis < 37 bulan,,score
+PD490,sortino_3y,NAB historis < 37 bulan,,score
+PD490,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD490,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD490,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD490,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD490,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD490,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD490,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD490,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD490,beta,NAB < 37 bulan,,score
+PD490,top10_concentration,Tidak tersedia di fact sheet,,score
 PD505,ret_1y,NAB historis < 12 bulan,,score
 PD505,ret_3y_ann,NAB historis < 36 bulan,,score
 PD505,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -8736,63 +8873,44 @@ PD2112,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD2112,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD2112,beta,NAB < 37 bulan,,score
 PD2112,top10_concentration,Tidak tersedia di fact sheet,,score
-PD1914,ret_1y,NAB historis < 12 bulan,,score
-PD1914,ret_3y_ann,NAB historis < 36 bulan,,score
-PD1914,ret_5y_ann,NAB historis < 60 bulan,,score
-PD1914,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD1914,vol_3y,NAB historis < 37 bulan,,score
-PD1914,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD1914,downside_dev_3y,NAB historis < 37 bulan,,score
-PD1914,sharpe_3y,NAB historis < 37 bulan,,score
-PD1914,sortino_3y,NAB historis < 37 bulan,,score
-PD1914,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD1914,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD1914,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD1914,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD1914,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD1914,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1914,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1914,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD1914,beta,NAB < 37 bulan,,score
-PD1914,top10_concentration,Tidak tersedia di fact sheet,,score
-PD804,ret_1y,NAB historis < 12 bulan,,score
-PD804,ret_3y_ann,NAB historis < 36 bulan,,score
-PD804,ret_5y_ann,NAB historis < 60 bulan,,score
-PD804,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD804,vol_3y,NAB historis < 37 bulan,,score
-PD804,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD804,downside_dev_3y,NAB historis < 37 bulan,,score
-PD804,sharpe_3y,NAB historis < 37 bulan,,score
-PD804,sortino_3y,NAB historis < 37 bulan,,score
-PD804,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD804,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD804,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD804,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD804,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD804,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD804,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD804,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD804,beta,NAB < 37 bulan,,score
-PD804,top10_concentration,Tidak tersedia di fact sheet,,score
-PD1081,ret_1y,NAB historis < 12 bulan,,score
-PD1081,ret_3y_ann,NAB historis < 36 bulan,,score
-PD1081,ret_5y_ann,NAB historis < 60 bulan,,score
-PD1081,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD1081,vol_3y,NAB historis < 37 bulan,,score
-PD1081,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD1081,downside_dev_3y,NAB historis < 37 bulan,,score
-PD1081,sharpe_3y,NAB historis < 37 bulan,,score
-PD1081,sortino_3y,NAB historis < 37 bulan,,score
-PD1081,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD1081,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD1081,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD1081,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD1081,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD1081,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1081,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1081,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD1081,beta,NAB < 37 bulan,,score
-PD1081,top10_concentration,Tidak tersedia di fact sheet,,score
+PD516,ret_1y,NAB historis < 12 bulan,,score
+PD516,ret_3y_ann,NAB historis < 36 bulan,,score
+PD516,ret_5y_ann,NAB historis < 60 bulan,,score
+PD516,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD516,vol_3y,NAB historis < 37 bulan,,score
+PD516,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD516,downside_dev_3y,NAB historis < 37 bulan,,score
+PD516,sharpe_3y,NAB historis < 37 bulan,,score
+PD516,sortino_3y,NAB historis < 37 bulan,,score
+PD516,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD516,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD516,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD516,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD516,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD516,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD516,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD516,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD516,beta,NAB < 37 bulan,,score
+PD516,top10_concentration,Tidak tersedia di fact sheet,,score
+PD3946,ret_1y,NAB historis < 12 bulan,,score
+PD3946,ret_3y_ann,NAB historis < 36 bulan,,score
+PD3946,ret_5y_ann,NAB historis < 60 bulan,,score
+PD3946,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD3946,vol_3y,NAB historis < 37 bulan,,score
+PD3946,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD3946,downside_dev_3y,NAB historis < 37 bulan,,score
+PD3946,sharpe_3y,NAB historis < 37 bulan,,score
+PD3946,sortino_3y,NAB historis < 37 bulan,,score
+PD3946,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD3946,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD3946,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD3946,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD3946,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD3946,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD3946,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD3946,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD3946,beta,NAB < 37 bulan,,score
+PD3946,top10_concentration,Tidak tersedia di fact sheet,,score
 PD1235,ret_1y,NAB historis < 12 bulan,,score
 PD1235,ret_3y_ann,NAB historis < 36 bulan,,score
 PD1235,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -8831,44 +8949,25 @@ PD1256,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD1256,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD1256,beta,NAB < 37 bulan,,score
 PD1256,top10_concentration,Tidak tersedia di fact sheet,,score
-PD1513,ret_1y,NAB historis < 12 bulan,,score
-PD1513,ret_3y_ann,NAB historis < 36 bulan,,score
-PD1513,ret_5y_ann,NAB historis < 60 bulan,,score
-PD1513,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD1513,vol_3y,NAB historis < 37 bulan,,score
-PD1513,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD1513,downside_dev_3y,NAB historis < 37 bulan,,score
-PD1513,sharpe_3y,NAB historis < 37 bulan,,score
-PD1513,sortino_3y,NAB historis < 37 bulan,,score
-PD1513,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD1513,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD1513,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD1513,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD1513,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD1513,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1513,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1513,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD1513,beta,NAB < 37 bulan,,score
-PD1513,top10_concentration,Tidak tersedia di fact sheet,,score
-PD904,ret_1y,NAB historis < 12 bulan,,score
-PD904,ret_3y_ann,NAB historis < 36 bulan,,score
-PD904,ret_5y_ann,NAB historis < 60 bulan,,score
-PD904,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD904,vol_3y,NAB historis < 37 bulan,,score
-PD904,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD904,downside_dev_3y,NAB historis < 37 bulan,,score
-PD904,sharpe_3y,NAB historis < 37 bulan,,score
-PD904,sortino_3y,NAB historis < 37 bulan,,score
-PD904,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD904,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD904,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD904,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD904,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD904,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD904,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD904,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD904,beta,NAB < 37 bulan,,score
-PD904,top10_concentration,Tidak tersedia di fact sheet,,score
+PD1928,ret_1y,NAB historis < 12 bulan,,score
+PD1928,ret_3y_ann,NAB historis < 36 bulan,,score
+PD1928,ret_5y_ann,NAB historis < 60 bulan,,score
+PD1928,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD1928,vol_3y,NAB historis < 37 bulan,,score
+PD1928,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD1928,downside_dev_3y,NAB historis < 37 bulan,,score
+PD1928,sharpe_3y,NAB historis < 37 bulan,,score
+PD1928,sortino_3y,NAB historis < 37 bulan,,score
+PD1928,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD1928,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD1928,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD1928,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD1928,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD1928,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1928,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1928,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD1928,beta,NAB < 37 bulan,,score
+PD1928,top10_concentration,Tidak tersedia di fact sheet,,score
 PD1932,ret_1y,NAB historis < 12 bulan,,score
 PD1932,ret_3y_ann,NAB historis < 36 bulan,,score
 PD1932,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -8888,6 +8987,25 @@ PD1932,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD1932,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD1932,beta,NAB < 37 bulan,,score
 PD1932,top10_concentration,Tidak tersedia di fact sheet,,score
+PD1941,ret_1y,NAB historis < 12 bulan,,score
+PD1941,ret_3y_ann,NAB historis < 36 bulan,,score
+PD1941,ret_5y_ann,NAB historis < 60 bulan,,score
+PD1941,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD1941,vol_3y,NAB historis < 37 bulan,,score
+PD1941,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD1941,downside_dev_3y,NAB historis < 37 bulan,,score
+PD1941,sharpe_3y,NAB historis < 37 bulan,,score
+PD1941,sortino_3y,NAB historis < 37 bulan,,score
+PD1941,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD1941,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD1941,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD1941,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD1941,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD1941,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1941,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1941,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD1941,beta,NAB < 37 bulan,,score
+PD1941,top10_concentration,Tidak tersedia di fact sheet,,score
 PD1943,ret_1y,NAB historis < 12 bulan,,score
 PD1943,ret_3y_ann,NAB historis < 36 bulan,,score
 PD1943,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -8983,63 +9101,6 @@ PD3400,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD3400,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD3400,beta,NAB < 37 bulan,,score
 PD3400,top10_concentration,Tidak tersedia di fact sheet,,score
-PD74,ret_1y,NAB historis < 12 bulan,,score
-PD74,ret_3y_ann,NAB historis < 36 bulan,,score
-PD74,ret_5y_ann,NAB historis < 60 bulan,,score
-PD74,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD74,vol_3y,NAB historis < 37 bulan,,score
-PD74,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD74,downside_dev_3y,NAB historis < 37 bulan,,score
-PD74,sharpe_3y,NAB historis < 37 bulan,,score
-PD74,sortino_3y,NAB historis < 37 bulan,,score
-PD74,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD74,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD74,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD74,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD74,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD74,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD74,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD74,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD74,beta,NAB < 37 bulan,,score
-PD74,top10_concentration,Tidak tersedia di fact sheet,,score
-PD76,ret_1y,NAB historis < 12 bulan,,score
-PD76,ret_3y_ann,NAB historis < 36 bulan,,score
-PD76,ret_5y_ann,NAB historis < 60 bulan,,score
-PD76,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD76,vol_3y,NAB historis < 37 bulan,,score
-PD76,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD76,downside_dev_3y,NAB historis < 37 bulan,,score
-PD76,sharpe_3y,NAB historis < 37 bulan,,score
-PD76,sortino_3y,NAB historis < 37 bulan,,score
-PD76,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD76,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD76,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD76,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD76,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD76,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD76,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD76,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD76,beta,NAB < 37 bulan,,score
-PD76,top10_concentration,Tidak tersedia di fact sheet,,score
-PD3784,ret_1y,NAB historis < 12 bulan,,score
-PD3784,ret_3y_ann,NAB historis < 36 bulan,,score
-PD3784,ret_5y_ann,NAB historis < 60 bulan,,score
-PD3784,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD3784,vol_3y,NAB historis < 37 bulan,,score
-PD3784,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD3784,downside_dev_3y,NAB historis < 37 bulan,,score
-PD3784,sharpe_3y,NAB historis < 37 bulan,,score
-PD3784,sortino_3y,NAB historis < 37 bulan,,score
-PD3784,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD3784,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD3784,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD3784,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD3784,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD3784,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD3784,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD3784,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD3784,beta,NAB < 37 bulan,,score
-PD3784,top10_concentration,Tidak tersedia di fact sheet,,score
 PD3312,ret_1y,NAB historis < 12 bulan,,score
 PD3312,ret_3y_ann,NAB historis < 36 bulan,,score
 PD3312,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -9521,6 +9582,25 @@ PD3652,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD3652,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD3652,beta,NAB < 37 bulan,,score
 PD3652,top10_concentration,Tidak tersedia di fact sheet,,score
+PD390,ret_1y,NAB historis < 12 bulan,,score
+PD390,ret_3y_ann,NAB historis < 36 bulan,,score
+PD390,ret_5y_ann,NAB historis < 60 bulan,,score
+PD390,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD390,vol_3y,NAB historis < 37 bulan,,score
+PD390,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD390,downside_dev_3y,NAB historis < 37 bulan,,score
+PD390,sharpe_3y,NAB historis < 37 bulan,,score
+PD390,sortino_3y,NAB historis < 37 bulan,,score
+PD390,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD390,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD390,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD390,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD390,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD390,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD390,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD390,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD390,beta,NAB < 37 bulan,,score
+PD390,top10_concentration,Tidak tersedia di fact sheet,,score
 PD3507,ret_1y,NAB historis < 12 bulan,,score
 PD3507,ret_3y_ann,NAB historis < 36 bulan,,score
 PD3507,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -9616,25 +9696,6 @@ PD5170,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD5170,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD5170,beta,NAB < 37 bulan,,score
 PD5170,top10_concentration,Tidak tersedia di fact sheet,,score
-PD490,ret_1y,NAB historis < 12 bulan,,score
-PD490,ret_3y_ann,NAB historis < 36 bulan,,score
-PD490,ret_5y_ann,NAB historis < 60 bulan,,score
-PD490,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD490,vol_3y,NAB historis < 37 bulan,,score
-PD490,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD490,downside_dev_3y,NAB historis < 37 bulan,,score
-PD490,sharpe_3y,NAB historis < 37 bulan,,score
-PD490,sortino_3y,NAB historis < 37 bulan,,score
-PD490,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD490,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD490,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD490,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD490,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD490,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD490,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD490,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD490,beta,NAB < 37 bulan,,score
-PD490,top10_concentration,Tidak tersedia di fact sheet,,score
 PD501,ret_1y,NAB historis < 12 bulan,,score
 PD501,ret_3y_ann,NAB historis < 36 bulan,,score
 PD501,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -9655,44 +9716,6 @@ PD501,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD501,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD501,beta,NAB < 37 bulan,,score
 PD501,top10_concentration,Tidak tersedia di fact sheet,,score
-PD516,ret_1y,NAB historis < 12 bulan,,score
-PD516,ret_3y_ann,NAB historis < 36 bulan,,score
-PD516,ret_5y_ann,NAB historis < 60 bulan,,score
-PD516,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD516,vol_3y,NAB historis < 37 bulan,,score
-PD516,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD516,downside_dev_3y,NAB historis < 37 bulan,,score
-PD516,sharpe_3y,NAB historis < 37 bulan,,score
-PD516,sortino_3y,NAB historis < 37 bulan,,score
-PD516,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD516,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD516,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD516,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD516,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD516,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD516,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD516,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD516,beta,NAB < 37 bulan,,score
-PD516,top10_concentration,Tidak tersedia di fact sheet,,score
-PD3946,ret_1y,NAB historis < 12 bulan,,score
-PD3946,ret_3y_ann,NAB historis < 36 bulan,,score
-PD3946,ret_5y_ann,NAB historis < 60 bulan,,score
-PD3946,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD3946,vol_3y,NAB historis < 37 bulan,,score
-PD3946,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD3946,downside_dev_3y,NAB historis < 37 bulan,,score
-PD3946,sharpe_3y,NAB historis < 37 bulan,,score
-PD3946,sortino_3y,NAB historis < 37 bulan,,score
-PD3946,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD3946,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD3946,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD3946,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD3946,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD3946,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD3946,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD3946,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD3946,beta,NAB < 37 bulan,,score
-PD3946,top10_concentration,Tidak tersedia di fact sheet,,score
 PD2416,ret_1y,NAB historis < 12 bulan,,score
 PD2416,ret_3y_ann,NAB historis < 36 bulan,,score
 PD2416,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -9864,6 +9887,44 @@ PD4969,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD4969,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD4969,beta,NAB < 37 bulan,,score
 PD4969,top10_concentration,Tidak tersedia di fact sheet,,score
+PD1914,ret_1y,NAB historis < 12 bulan,,score
+PD1914,ret_3y_ann,NAB historis < 36 bulan,,score
+PD1914,ret_5y_ann,NAB historis < 60 bulan,,score
+PD1914,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD1914,vol_3y,NAB historis < 37 bulan,,score
+PD1914,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD1914,downside_dev_3y,NAB historis < 37 bulan,,score
+PD1914,sharpe_3y,NAB historis < 37 bulan,,score
+PD1914,sortino_3y,NAB historis < 37 bulan,,score
+PD1914,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD1914,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD1914,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD1914,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD1914,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD1914,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1914,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1914,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD1914,beta,NAB < 37 bulan,,score
+PD1914,top10_concentration,Tidak tersedia di fact sheet,,score
+PD804,ret_1y,NAB historis < 12 bulan,,score
+PD804,ret_3y_ann,NAB historis < 36 bulan,,score
+PD804,ret_5y_ann,NAB historis < 60 bulan,,score
+PD804,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD804,vol_3y,NAB historis < 37 bulan,,score
+PD804,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD804,downside_dev_3y,NAB historis < 37 bulan,,score
+PD804,sharpe_3y,NAB historis < 37 bulan,,score
+PD804,sortino_3y,NAB historis < 37 bulan,,score
+PD804,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD804,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD804,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD804,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD804,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD804,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD804,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD804,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD804,beta,NAB < 37 bulan,,score
+PD804,top10_concentration,Tidak tersedia di fact sheet,,score
 PD3523,ret_1y,NAB historis < 12 bulan,,score
 PD3523,ret_3y_ann,NAB historis < 36 bulan,,score
 PD3523,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -10075,6 +10136,25 @@ PD5026,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD5026,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD5026,beta,NAB < 37 bulan,,score
 PD5026,top10_concentration,Tidak tersedia di fact sheet,,score
+PD1081,ret_1y,NAB historis < 12 bulan,,score
+PD1081,ret_3y_ann,NAB historis < 36 bulan,,score
+PD1081,ret_5y_ann,NAB historis < 60 bulan,,score
+PD1081,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD1081,vol_3y,NAB historis < 37 bulan,,score
+PD1081,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD1081,downside_dev_3y,NAB historis < 37 bulan,,score
+PD1081,sharpe_3y,NAB historis < 37 bulan,,score
+PD1081,sortino_3y,NAB historis < 37 bulan,,score
+PD1081,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD1081,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD1081,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD1081,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD1081,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD1081,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1081,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1081,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD1081,beta,NAB < 37 bulan,,score
+PD1081,top10_concentration,Tidak tersedia di fact sheet,,score
 PD1082,ret_1y,NAB historis < 12 bulan,,score
 PD1082,ret_3y_ann,NAB historis < 36 bulan,,score
 PD1082,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -10482,6 +10562,25 @@ PD2317,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD2317,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD2317,beta,NAB < 37 bulan,,score
 PD2317,top10_concentration,Tidak tersedia di fact sheet,,score
+PD1513,ret_1y,NAB historis < 12 bulan,,score
+PD1513,ret_3y_ann,NAB historis < 36 bulan,,score
+PD1513,ret_5y_ann,NAB historis < 60 bulan,,score
+PD1513,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD1513,vol_3y,NAB historis < 37 bulan,,score
+PD1513,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD1513,downside_dev_3y,NAB historis < 37 bulan,,score
+PD1513,sharpe_3y,NAB historis < 37 bulan,,score
+PD1513,sortino_3y,NAB historis < 37 bulan,,score
+PD1513,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD1513,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD1513,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD1513,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD1513,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD1513,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1513,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1513,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD1513,beta,NAB < 37 bulan,,score
+PD1513,top10_concentration,Tidak tersedia di fact sheet,,score
 PD1515,ret_1y,NAB historis < 12 bulan,,score
 PD1515,ret_3y_ann,NAB historis < 36 bulan,,score
 PD1515,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -10884,44 +10983,6 @@ PD1920,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD1920,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD1920,beta,NAB < 37 bulan,,score
 PD1920,top10_concentration,Tidak tersedia di fact sheet,,score
-PD1928,ret_1y,NAB historis < 12 bulan,,score
-PD1928,ret_3y_ann,NAB historis < 36 bulan,,score
-PD1928,ret_5y_ann,NAB historis < 60 bulan,,score
-PD1928,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD1928,vol_3y,NAB historis < 37 bulan,,score
-PD1928,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD1928,downside_dev_3y,NAB historis < 37 bulan,,score
-PD1928,sharpe_3y,NAB historis < 37 bulan,,score
-PD1928,sortino_3y,NAB historis < 37 bulan,,score
-PD1928,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD1928,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD1928,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD1928,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD1928,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD1928,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1928,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1928,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD1928,beta,NAB < 37 bulan,,score
-PD1928,top10_concentration,Tidak tersedia di fact sheet,,score
-PD1941,ret_1y,NAB historis < 12 bulan,,score
-PD1941,ret_3y_ann,NAB historis < 36 bulan,,score
-PD1941,ret_5y_ann,NAB historis < 60 bulan,,score
-PD1941,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD1941,vol_3y,NAB historis < 37 bulan,,score
-PD1941,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD1941,downside_dev_3y,NAB historis < 37 bulan,,score
-PD1941,sharpe_3y,NAB historis < 37 bulan,,score
-PD1941,sortino_3y,NAB historis < 37 bulan,,score
-PD1941,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD1941,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD1941,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD1941,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD1941,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD1941,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1941,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1941,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD1941,beta,NAB < 37 bulan,,score
-PD1941,top10_concentration,Tidak tersedia di fact sheet,,score
 PD2466,ret_1y,NAB historis < 12 bulan,,score
 PD2466,ret_3y_ann,NAB historis < 36 bulan,,score
 PD2466,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -11523,6 +11584,44 @@ PD2954,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD2954,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD2954,beta,NAB < 37 bulan,,score
 PD2954,top10_concentration,Tidak tersedia di fact sheet,,score
+PD5853,ret_1y,NAB historis < 12 bulan,,score
+PD5853,ret_3y_ann,NAB historis < 36 bulan,,score
+PD5853,ret_5y_ann,NAB historis < 60 bulan,,score
+PD5853,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD5853,vol_3y,NAB historis < 37 bulan,,score
+PD5853,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD5853,downside_dev_3y,NAB historis < 37 bulan,,score
+PD5853,sharpe_3y,NAB historis < 37 bulan,,score
+PD5853,sortino_3y,NAB historis < 37 bulan,,score
+PD5853,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD5853,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD5853,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD5853,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD5853,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD5853,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD5853,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD5853,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD5853,beta,NAB < 37 bulan,,score
+PD5853,top10_concentration,Tidak tersedia di fact sheet,,score
+PD4748,ret_1y,NAB historis < 12 bulan,,score
+PD4748,ret_3y_ann,NAB historis < 36 bulan,,score
+PD4748,ret_5y_ann,NAB historis < 60 bulan,,score
+PD4748,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD4748,vol_3y,NAB historis < 37 bulan,,score
+PD4748,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD4748,downside_dev_3y,NAB historis < 37 bulan,,score
+PD4748,sharpe_3y,NAB historis < 37 bulan,,score
+PD4748,sortino_3y,NAB historis < 37 bulan,,score
+PD4748,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD4748,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD4748,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD4748,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD4748,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD4748,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD4748,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD4748,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD4748,beta,NAB < 37 bulan,,score
+PD4748,top10_concentration,Tidak tersedia di fact sheet,,score
 PD4988,ret_1y,NAB historis < 12 bulan,,score
 PD4988,ret_3y_ann,NAB historis < 36 bulan,,score
 PD4988,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -11561,6 +11660,25 @@ PD2231,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD2231,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD2231,beta,NAB < 37 bulan,,score
 PD2231,top10_concentration,Tidak tersedia di fact sheet,,score
+PD4875,ret_1y,NAB historis < 12 bulan,,score
+PD4875,ret_3y_ann,NAB historis < 36 bulan,,score
+PD4875,ret_5y_ann,NAB historis < 60 bulan,,score
+PD4875,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD4875,vol_3y,NAB historis < 37 bulan,,score
+PD4875,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD4875,downside_dev_3y,NAB historis < 37 bulan,,score
+PD4875,sharpe_3y,NAB historis < 37 bulan,,score
+PD4875,sortino_3y,NAB historis < 37 bulan,,score
+PD4875,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD4875,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD4875,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD4875,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD4875,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD4875,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD4875,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD4875,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD4875,beta,NAB < 37 bulan,,score
+PD4875,top10_concentration,Tidak tersedia di fact sheet,,score
 PD4446,ret_1y,NAB historis < 12 bulan,,score
 PD4446,ret_3y_ann,NAB historis < 36 bulan,,score
 PD4446,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -11580,25 +11698,44 @@ PD4446,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD4446,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD4446,beta,NAB < 37 bulan,,score
 PD4446,top10_concentration,Tidak tersedia di fact sheet,,score
-PD4590,ret_1y,NAB historis < 12 bulan,,score
-PD4590,ret_3y_ann,NAB historis < 36 bulan,,score
-PD4590,ret_5y_ann,NAB historis < 60 bulan,,score
-PD4590,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD4590,vol_3y,NAB historis < 37 bulan,,score
-PD4590,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD4590,downside_dev_3y,NAB historis < 37 bulan,,score
-PD4590,sharpe_3y,NAB historis < 37 bulan,,score
-PD4590,sortino_3y,NAB historis < 37 bulan,,score
-PD4590,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD4590,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD4590,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD4590,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD4590,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD4590,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD4590,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD4590,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD4590,beta,NAB < 37 bulan,,score
-PD4590,top10_concentration,Tidak tersedia di fact sheet,,score
+PD2351,ret_1y,NAB historis < 12 bulan,,score
+PD2351,ret_3y_ann,NAB historis < 36 bulan,,score
+PD2351,ret_5y_ann,NAB historis < 60 bulan,,score
+PD2351,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD2351,vol_3y,NAB historis < 37 bulan,,score
+PD2351,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD2351,downside_dev_3y,NAB historis < 37 bulan,,score
+PD2351,sharpe_3y,NAB historis < 37 bulan,,score
+PD2351,sortino_3y,NAB historis < 37 bulan,,score
+PD2351,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD2351,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD2351,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD2351,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD2351,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD2351,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD2351,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD2351,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD2351,beta,NAB < 37 bulan,,score
+PD2351,top10_concentration,Tidak tersedia di fact sheet,,score
+PD1245,ret_1y,NAB historis < 12 bulan,,score
+PD1245,ret_3y_ann,NAB historis < 36 bulan,,score
+PD1245,ret_5y_ann,NAB historis < 60 bulan,,score
+PD1245,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD1245,vol_3y,NAB historis < 37 bulan,,score
+PD1245,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD1245,downside_dev_3y,NAB historis < 37 bulan,,score
+PD1245,sharpe_3y,NAB historis < 37 bulan,,score
+PD1245,sortino_3y,NAB historis < 37 bulan,,score
+PD1245,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD1245,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD1245,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD1245,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD1245,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD1245,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1245,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD1245,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD1245,beta,NAB < 37 bulan,,score
+PD1245,top10_concentration,Tidak tersedia di fact sheet,,score
 PD2269,ret_1y,NAB historis < 12 bulan,,score
 PD2269,ret_3y_ann,NAB historis < 36 bulan,,score
 PD2269,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -11675,25 +11812,6 @@ PD79,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD79,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD79,beta,NAB < 37 bulan,,score
 PD79,top10_concentration,Tidak tersedia di fact sheet,,score
-PD5853,ret_1y,NAB historis < 12 bulan,,score
-PD5853,ret_3y_ann,NAB historis < 36 bulan,,score
-PD5853,ret_5y_ann,NAB historis < 60 bulan,,score
-PD5853,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD5853,vol_3y,NAB historis < 37 bulan,,score
-PD5853,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD5853,downside_dev_3y,NAB historis < 37 bulan,,score
-PD5853,sharpe_3y,NAB historis < 37 bulan,,score
-PD5853,sortino_3y,NAB historis < 37 bulan,,score
-PD5853,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD5853,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD5853,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD5853,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD5853,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD5853,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD5853,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD5853,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD5853,beta,NAB < 37 bulan,,score
-PD5853,top10_concentration,Tidak tersedia di fact sheet,,score
 PD4929,ret_1y,NAB historis < 12 bulan,,score
 PD4929,ret_3y_ann,NAB historis < 36 bulan,,score
 PD4929,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -11713,25 +11831,6 @@ PD4929,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD4929,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD4929,beta,NAB < 37 bulan,,score
 PD4929,top10_concentration,Tidak tersedia di fact sheet,,score
-PD4748,ret_1y,NAB historis < 12 bulan,,score
-PD4748,ret_3y_ann,NAB historis < 36 bulan,,score
-PD4748,ret_5y_ann,NAB historis < 60 bulan,,score
-PD4748,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD4748,vol_3y,NAB historis < 37 bulan,,score
-PD4748,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD4748,downside_dev_3y,NAB historis < 37 bulan,,score
-PD4748,sharpe_3y,NAB historis < 37 bulan,,score
-PD4748,sortino_3y,NAB historis < 37 bulan,,score
-PD4748,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD4748,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD4748,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD4748,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD4748,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD4748,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD4748,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD4748,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD4748,beta,NAB < 37 bulan,,score
-PD4748,top10_concentration,Tidak tersedia di fact sheet,,score
 PD5996,ret_1y,NAB historis < 12 bulan,,score
 PD5996,ret_3y_ann,NAB historis < 36 bulan,,score
 PD5996,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -11789,25 +11888,6 @@ PD5743,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD5743,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD5743,beta,NAB < 37 bulan,,score
 PD5743,top10_concentration,Tidak tersedia di fact sheet,,score
-PD4875,ret_1y,NAB historis < 12 bulan,,score
-PD4875,ret_3y_ann,NAB historis < 36 bulan,,score
-PD4875,ret_5y_ann,NAB historis < 60 bulan,,score
-PD4875,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD4875,vol_3y,NAB historis < 37 bulan,,score
-PD4875,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD4875,downside_dev_3y,NAB historis < 37 bulan,,score
-PD4875,sharpe_3y,NAB historis < 37 bulan,,score
-PD4875,sortino_3y,NAB historis < 37 bulan,,score
-PD4875,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD4875,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD4875,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD4875,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD4875,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD4875,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD4875,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD4875,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD4875,beta,NAB < 37 bulan,,score
-PD4875,top10_concentration,Tidak tersedia di fact sheet,,score
 PD2576,ret_1y,NAB historis < 12 bulan,,score
 PD2576,ret_3y_ann,NAB historis < 36 bulan,,score
 PD2576,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -11827,6 +11907,25 @@ PD2576,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD2576,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD2576,beta,NAB < 37 bulan,,score
 PD2576,top10_concentration,Tidak tersedia di fact sheet,,score
+PD4590,ret_1y,NAB historis < 12 bulan,,score
+PD4590,ret_3y_ann,NAB historis < 36 bulan,,score
+PD4590,ret_5y_ann,NAB historis < 60 bulan,,score
+PD4590,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
+PD4590,vol_3y,NAB historis < 37 bulan,,score
+PD4590,max_drawdown_3y,NAB historis < 37 bulan,,score
+PD4590,downside_dev_3y,NAB historis < 37 bulan,,score
+PD4590,sharpe_3y,NAB historis < 37 bulan,,score
+PD4590,sortino_3y,NAB historis < 37 bulan,,score
+PD4590,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
+PD4590,quartile_stability_12m,NAB historis < 48 bulan,,score
+PD4590,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
+PD4590,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
+PD4590,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
+PD4590,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD4590,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
+PD4590,total_expense,Tidak tersedia di fact sheet/prospektus,,score
+PD4590,beta,NAB < 37 bulan,,score
+PD4590,top10_concentration,Tidak tersedia di fact sheet,,score
 PD5787,ret_1y,NAB historis < 12 bulan,,score
 PD5787,ret_3y_ann,NAB historis < 36 bulan,,score
 PD5787,ret_5y_ann,NAB historis < 60 bulan,,score
@@ -11866,44 +11965,6 @@ PD5273,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
 PD5273,total_expense,Tidak tersedia di fact sheet/prospektus,,score
 PD5273,beta,NAB < 37 bulan,,score
 PD5273,top10_concentration,Tidak tersedia di fact sheet,,score
-PD2351,ret_1y,NAB historis < 12 bulan,,score
-PD2351,ret_3y_ann,NAB historis < 36 bulan,,score
-PD2351,ret_5y_ann,NAB historis < 60 bulan,,score
-PD2351,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD2351,vol_3y,NAB historis < 37 bulan,,score
-PD2351,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD2351,downside_dev_3y,NAB historis < 37 bulan,,score
-PD2351,sharpe_3y,NAB historis < 37 bulan,,score
-PD2351,sortino_3y,NAB historis < 37 bulan,,score
-PD2351,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD2351,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD2351,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD2351,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD2351,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD2351,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD2351,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD2351,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD2351,beta,NAB < 37 bulan,,score
-PD2351,top10_concentration,Tidak tersedia di fact sheet,,score
-PD1245,ret_1y,NAB historis < 12 bulan,,score
-PD1245,ret_3y_ann,NAB historis < 36 bulan,,score
-PD1245,ret_5y_ann,NAB historis < 60 bulan,,score
-PD1245,excess_ret_3y_ann,Benchmark resmi/seri belum tersedia,,score
-PD1245,vol_3y,NAB historis < 37 bulan,,score
-PD1245,max_drawdown_3y,NAB historis < 37 bulan,,score
-PD1245,downside_dev_3y,NAB historis < 37 bulan,,score
-PD1245,sharpe_3y,NAB historis < 37 bulan,,score
-PD1245,sortino_3y,NAB historis < 37 bulan,,score
-PD1245,pct_rolling12m_top_half,NAB historis < 48 bulan,,score
-PD1245,quartile_stability_12m,NAB historis < 48 bulan,,score
-PD1245,aum_growth_1y,AUM 12 bulan lalu tidak tersedia,,score
-PD1245,net_flow_1y_pct,Riwayat AUM bulanan 12 bln dan/atau NAB tidak lengkap,,score
-PD1245,unit_trend_1y,Unit 12 bulan lalu tidak tersedia,,score
-PD1245,subscription_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1245,redemption_fee,Tidak tersedia di fact sheet/prospektus,,score
-PD1245,total_expense,Tidak tersedia di fact sheet/prospektus,,score
-PD1245,beta,NAB < 37 bulan,,score
-PD1245,top10_concentration,Tidak tersedia di fact sheet,,score
 PD5308,ret_1y,NAB historis < 12 bulan,,score
 PD5308,ret_3y_ann,NAB historis < 36 bulan,,score
 PD5308,ret_5y_ann,NAB historis < 60 bulan,,score

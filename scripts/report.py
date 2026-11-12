@@ -184,10 +184,17 @@ def main():
 
     # ---------------- ringkasan eksekutif
     nav_funds = status.get("nav_funds", 0)
+    op = read_csv_if(ROOT / "config/ocbc_products.csv", dtype=str)
+    if op is not None:
+        missing = op[op["match_status"] == "TIDAK_DITEMUKAN"]["nama_ocbc"].tolist()
+        oc_src = (f"sesuai daftar resmi OCBC ({op['as_of_date'].iloc[0]}, {len(op)} produk)"
+                  + (f"; tidak ditemukan di data pasar: {', '.join(missing)}" if missing else ""))
+    else:
+        oc_src = "daftar resmi belum diimpor"
     exec_pts = [
         f"**Cakupan:** {len(s)} produk dalam {s['peer_group'].nunique()} peer group "
-        f"({int((s['in_peer_pool'] == 'Y').sum())} di peer pool); {len(oc)} produk OCBC, "
-        f"{unverified} di antaranya **belum terverifikasi** sebagai produk distribusi OCBC.",
+        f"({int((s['in_peer_pool'] == 'Y').sum())} di peer pool); {len(oc)} produk OCBC {oc_src}"
+        + (f"; {unverified} produk masih KANDIDAT (belum terverifikasi)" if unverified else "") + ".",
     ]
     if len(oc_rated):
         dist = oc_rated["stars"].value_counts().sort_index(ascending=False)
