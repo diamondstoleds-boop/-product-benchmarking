@@ -123,11 +123,13 @@ pillars:
 # Bobot pilar per kategori (total 100)
 # ---------------------------------------------------------------------------
 pillar_weights:
+  # F_biaya = 0: pilar biaya tetap dihitung & ditampilkan, tetapi TIDAK ikut skor total
+  # (permintaan 2026-11-12, menunggu persetujuan tim WMA). Pilar lain dinormalisasi otomatis.
   #                 A    B    C    D    E    F    G    H
-  Pasar Uang:       {A_kinerja: 15, B_risiko: 15, C_risk_adjusted:  5, D_konsistensi: 15, E_aum_flow: 10, F_biaya: 25, G_kualitas_mi: 5, H_khusus: 10}
-  Pendapatan Tetap: {A_kinerja: 20, B_risiko: 15, C_risk_adjusted: 15, D_konsistensi: 15, E_aum_flow: 10, F_biaya: 10, G_kualitas_mi: 5, H_khusus: 10}
-  Campuran:         {A_kinerja: 20, B_risiko: 15, C_risk_adjusted: 20, D_konsistensi: 15, E_aum_flow: 10, F_biaya: 10, G_kualitas_mi: 5, H_khusus:  5}
-  Saham:            {A_kinerja: 15, B_risiko: 10, C_risk_adjusted: 25, D_konsistensi: 20, E_aum_flow: 10, F_biaya:  8, G_kualitas_mi: 5, H_khusus:  7}
+  Pasar Uang:       {A_kinerja: 15, B_risiko: 15, C_risk_adjusted:  5, D_konsistensi: 15, E_aum_flow: 10, F_biaya:  0, G_kualitas_mi: 5, H_khusus: 10}
+  Pendapatan Tetap: {A_kinerja: 20, B_risiko: 15, C_risk_adjusted: 15, D_konsistensi: 15, E_aum_flow: 10, F_biaya:  0, G_kualitas_mi: 5, H_khusus: 10}
+  Campuran:         {A_kinerja: 20, B_risiko: 15, C_risk_adjusted: 20, D_konsistensi: 15, E_aum_flow: 10, F_biaya:  0, G_kualitas_mi: 5, H_khusus:  5}
+  Saham:            {A_kinerja: 15, B_risiko: 10, C_risk_adjusted: 25, D_konsistensi: 20, E_aum_flow: 10, F_biaya:  0, G_kualitas_mi: 5, H_khusus:  7}
 
 # ---------------------------------------------------------------------------
 # Watchlist (hanya produk OCBC)
