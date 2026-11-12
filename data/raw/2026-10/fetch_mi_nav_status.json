@@ -12,5 +12,50 @@
     ],
     "ditolak_verifikasi": [],
     "baris_nab": 48821
+  },
+  "syailendra": {
+    "produk_situs": 16,
+    "dipakai": 10,
+    "universe_mi": 32,
+    "nama_tidak_cocok": [
+      "Reksa Dana Lainnya",
+      "Syailendra ETF Sharia Gold",
+      "Syailendra MSCI ID ESG Universal Kelas A",
+      "Syailendra Sharia Fixed Income Fund Kelas B"
+    ],
+    "ditolak_verifikasi": [
+      "Syailendra Russell IdealRatings Top 200 Islamic Technology Index Sharia USD Kelas B",
+      "Syailendra Pendapatan Total Return Kelas B"
+    ],
+    "baris_nab": 26488
+  },
+  "trimegah": {
+    "produk_situs": 45,
+    "dipakai": 25,
+    "universe_mi": 32,
+    "nama_tidak_cocok": [
+      "REKSA DANA TRIMEGAH BALANCED ABSOLUTE STRATEGY KELAS C",
+      "REKSA DANA TRIMEGAH BALANCED ABSOLUTE STRATEGY KELAS P",
+      "REKSA DANA TRIMEGAH DANA KAS 1",
+      "REKSA DANA INDEKS TRIMEGAH FTSE4GOOD INDONESIA INDEX KELAS A",
+      "REKSA DANA INDEKS TRIMEGAH FTSE4GOOD INDONESIA INDEX KELAS M",
+      "REKSA DANA INDEKS TRIMEGAH FTSE INDONESIA LOW VOLATILITY FACTOR INDEX KELAS A",
+      "REKSA DANA TRIM DANA TETAP 2 KELAS B",
+      "REKSA DANA PENDAPATAN TETAP TRIMEGAH BAKTI GANESHA ABADI KELAS A",
+      "REKSA DANA PENDAPATAN TETAP TRIMEGAH BAKTI GANESHA ABADI KELAS B",
+      "REKSA DANA PENDAPATAN TETAP TRIMEGAH BAKTI GANESHA ABADI KELAS C",
+      "REKSA DANA SYARIAH TRIMEGAH DANA TETAP SYARIAH 2",
+      "REKSA DANA SYARIAH TRIMEGAH DANA TETAP SYARIAH KELAS B",
+      "TRIM KAS 2 KELAS B",
+      "REKSA DANA TRIMEGAH PENDAPATAN TETAP HIJAU INKLUSIF",
+      "REKSA DANA TRAM PENDAPATAN TETAP USD",
+      "REKSA DANA TRIMEGAH EQUITY FOCUS 2 KELAS A",
+      "REKSA DANA TRIMEGAH DANA LIKUID",
+      "REKSA DANA SYARIAH TRIMEGAH KAS SYARIAH",
+      "REKSA DANA PENDAPATAN TETAP TRIMEGAH SEPAK BOLA MERAH PUTIH KELAS B",
+      "REKSA DANA SYARIAH TRIMEGAH SYARIAH ETF EMAS"
+    ],
+    "ditolak_verifikasi": [],
+    "baris_nab": 70021
   }
 }

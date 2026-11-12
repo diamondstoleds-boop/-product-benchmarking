@@ -15,7 +15,13 @@ lalu WAJIB lolos verifikasi: NAB situs pada tanggal snapshot Pasardana harus sam
 (toleransi NAV_TOLERANCE). Yang tidak lolos tidak dipakai dan dicatat di fetch_data_gaps.csv.
 Domain wajib ada di scoring.yaml -> sources.allowed_domains. Status per MI yang sudah dicek (2026-11-12):
 
-    Batavia Prosperindo   bpam.co.id            OK  (NAB harian di halaman produk)
+    Batavia Prosperindo   bpam.co.id            OK  (NAB harian, endpoint JSON)
+    Trimegah              trimegah-am.com       OK  (NAB harian tertanam di halaman detail produk)
+    Syailendra            syailendracapital.com OK  (NAB harian tertanam di halaman produk)
+    Panin                 panin-am.co.id        belum: NAB per tanggal lewat form ASP.NET (postback tidak berlaku)
+    Sinarmas              sinarmas-am.co.id     belum: data dimuat JavaScript, endpoint belum ditemukan
+    Danareksa (eks Mandiri) mandiri-investasi.co.id  HTTP 403 untuk akses otomatis -> tidak diambil
+    Bahana, Eastspring, BNP Paribas             situs tidak merespons akses otomatis (timeout, 2026-11-12)
     Manulife, Sucorinvest                       HTTP 403 untuk akses otomatis -> tidak diambil
     BNP Paribas, Ashmore, Danareksa             tidak ada halaman NAB historis publik yang ditemukan
     Schroders                                   hanya fact sheet/dokumen, belum ada riwayat harga
@@ -118,7 +124,86 @@ class Batavia:
         return [(r["date"][:10], float(r["value"])) for r in rows if r.get("value") not in (None, "")]
 
 
-ADAPTERS = {a.key: a for a in (Batavia(),)}
+class Trimegah:
+    """PT Trimegah Asset Management — trimegah-am.com.
+
+    Daftar produk: /id/reksadana -> tautan /id/reksadana/detail/<KODE> (satu halaman per kelas unit).
+    Halaman detail memuat nama di <title> dan NAB harian lengkap di argumen ke-4
+    initReksadanaChart(..., {"ALL": {"labels": ["25 Apr 2019", ...], "data": [1000, ...]}, ...}).
+    """
+    key, mi_match, base = "trimegah", "Trimegah", "https://www.trimegah-am.com"
+
+    def products(self, f: Fetcher):
+        page = f.get(self.base + "/id/reksadana").decode("utf-8", "replace")
+        links = sorted(set(re.findall(r'href="(https://www\.trimegah-am\.com/id/reksadana/detail/([A-Za-z0-9_-]+))"', page)))
+        for url, code in links:
+            raw = f.get(url)
+            body = raw.decode("utf-8", "replace")
+            name = re.search(r"<title>\s*([^<]+?)\s*</title>", body)
+            yield {"page_url": url, "code": code, "name": name and html.unescape(name.group(1)), "raw": raw}
+
+    def nav_url(self, p):
+        return p["page_url"]
+
+    @staticmethod
+    def parse(raw: bytes):
+        body = raw.decode("utf-8", "replace")
+        i = body.find("initReksadanaChart(")
+        j = body.find('{"ALL"', i)
+        if i < 0 or j < 0:
+            raise ValueError("grafik NAB tidak ditemukan di halaman")
+        obj, _ = json.JSONDecoder().raw_decode(body[j:])
+        a = obj["ALL"]
+        return [(datetime.strptime(d, "%d %b %Y").date().isoformat(), float(v))
+                for d, v in zip(a["labels"], a["data"]) if v not in (None, "")]
+
+
+class Syailendra:
+    """PT Syailendra Capital — syailendracapital.com.
+
+    Daftar produk: /product -> halaman kategori /product/<kategori> -> /product/<kategori>/<slug>.
+    Halaman produk memuat nama di <title> ('Nama (KODE) Kelas A | Syailendra Capital') dan NAB harian di
+    `let dataMaster = [["YYYY-MM-DD", nab], ...];` (data grafik Highcharts).
+    """
+    key, mi_match, base = "syailendra", "Syailendra", "https://syailendracapital.com"
+
+    def products(self, f: Fetcher):
+        top = f.get(self.base + "/product").decode("utf-8", "replace")
+        cats = sorted(set(re.findall(r'href="https://syailendracapital\.com/product/([a-z0-9-]+)"', top)))
+        # Halaman kategori juga menampilkan satu produk (produk pertama kategori itu), dan daftar tautan produk
+        # adalah menu situs yang sama di semua halaman -> kumpulkan keduanya, buang duplikat berdasarkan nama.
+        pages, links = {}, set()
+        for c in cats:
+            url = f"{self.base}/product/{c}"
+            pages[url] = (c, f.get(url))
+            links |= set(re.findall(r'href="(https://syailendracapital\.com/product/[a-z0-9-]+/([a-z0-9-]+))"',
+                                    pages[url][1].decode("utf-8", "replace")))
+        for url, slug in sorted(links):
+            if url not in pages:
+                pages[url] = (slug, f.get(url))
+        seen = set()
+        for url, (code, raw) in pages.items():
+            body = raw.decode("utf-8", "replace")
+            t = re.search(r"<title>\s*([^<|]+?)\s*(?:\|[^<]*)?</title>", body)
+            name = t and re.sub(r"\s*\([A-Z0-9-]{2,12}\)\s*", " ", html.unescape(t.group(1))).strip()
+            if not name or name in seen or "dataMaster" not in body:
+                continue
+            seen.add(name)
+            yield {"page_url": url, "code": code, "name": name, "raw": raw}
+
+    def nav_url(self, p):
+        return p["page_url"]
+
+    @staticmethod
+    def parse(raw: bytes):
+        body = raw.decode("utf-8", "replace")
+        m = re.search(r"let\s+dataMaster\s*=\s*(\[\[.*?\]\]);", body, re.S)
+        if not m:
+            raise ValueError("data NAB (dataMaster) tidak ditemukan di halaman")
+        return [(d[:10], float(v)) for d, v in json.loads(m.group(1)) if v not in (None, "")]
+
+
+ADAPTERS = {a.key: a for a in (Batavia(), Trimegah(), Syailendra())}
 
 
 # --------------------------------------------------------------------------- main
@@ -145,7 +230,7 @@ def run_adapter(ad, period, f, funds, ledger, manifest, status):
             continue
         url = ad.nav_url(p)
         try:
-            raw = f.get(url)
+            raw = p.get("raw") or f.get(url)   # adapter yang datanya ada di halaman produk sudah mengambilnya
             series = ad.parse(raw)
         except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as e:
             ledger.gap(fid, "nav_history", f"{ad.key}: gagal mengambil/membaca NAB: {e}", url)
@@ -166,7 +251,7 @@ def run_adapter(ad, period, f, funds, ledger, manifest, status):
             ledger.gap(fid, "nav_history", f"{ad.key}: '{p['name']}' ditolak — NAB situs {site[s_dt]} ({s_dt}) vs "
                        f"snapshot {s_nav} ({s_date}), selisih {diff:.2%}", url)
             continue
-        out = d / "mi_nav" / ad.key / f"{p['code']}.json"
+        out = d / "mi_nav" / ad.key / f"{p['code']}.{'json' if raw.lstrip()[:1] in (b'{', b'[') else 'html'}"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(raw)
         manifest.append(dict(file=str(out.relative_to(d)), source_url=url,

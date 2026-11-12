@@ -89,5 +89,47 @@ class FetchMiNavTest(unittest.TestCase):
         self.assertEqual(len(manifest), 1)
 
 
+class PageEmbeddedAdaptersTest(FetchMiNavTest):
+    """Adapter yang NAB-nya tertanam di halaman produk (Trimegah, Syailendra) — HTML sintetis meniru tata letak asli."""
+    TRIM = ("<html><head><title>REKSA DANA TRIMEGAH CONTOH KELAS A</title></head><body><script>"
+            "initReksadanaChart('container_nav_chart', 'container_nav_tab', 'container_nav_header', "
+            '{"ALL":{"labels":["30 Dec 2030","31 Dec 2030"],"data":[1000,1001.5]},"1M":{"labels":[],"data":[]}}'
+            ", 'x');</script></body></html>").encode()
+    SYAI = ("<html><head><title>Syailendra Contoh Fund (SCF) Kelas A | Syailendra Capital</title></head><body>"
+            '<script>$(document).ready(function(){ let dataMaster = [["2030-12-30",1000],["2030-12-31",1002.25]];'
+            " var temp = [] });</script></body></html>").encode()
+
+    def test_trimegah_parse(self):
+        self.assertEqual(self.mod.Trimegah.parse(self.TRIM), [("2030-12-30", 1000.0), ("2030-12-31", 1001.5)])
+        with self.assertRaises(ValueError):
+            self.mod.Trimegah.parse(b"<html>tanpa grafik</html>")
+
+    def test_syailendra_parse(self):
+        self.assertEqual(self.mod.Syailendra.parse(self.SYAI), [("2030-12-30", 1000.0), ("2030-12-31", 1002.25)])
+        with self.assertRaises(ValueError):
+            self.mod.Syailendra.parse(b"<html>tanpa data</html>")
+
+    def test_run_adapter_uses_prefetched_page(self):
+        m = self.mod
+
+        class FakeTrim(m.Trimegah):
+            key, mi_match = "batavia", "Batavia Prosperindo"      # pakai produk Batavia sintetis di funds.csv
+            def products(self, f):
+                body = self_outer.TRIM.replace(b"1001.5", b"1500.2").replace(b"31 Dec 2030", b"05 Jan 2031")
+                yield {"page_url": "https://www.trimegah-am.com/id/reksadana/detail/MAX", "code": "MAX",
+                       "name": "Batavia Dana Kas Maxima", "raw": body}
+
+        class NoFetch:
+            def get(self, url):
+                raise AssertionError(f"tidak boleh mengambil ulang: {url}")
+
+        self_outer = self
+        from common import Ledger, read_funds
+        ledger, manifest, status = Ledger(), [], {}
+        rows = m.run_adapter(FakeTrim(), PERIOD, NoFetch(), read_funds(), ledger, manifest, status)
+        self.assertEqual([(r[0], r[1]) for r in rows], [("PD1", "2030-12-30")])   # lolos verifikasi, dipotong di akhir periode
+        self.assertTrue(manifest[0]["file"].endswith("MAX.html"))
+
+
 if __name__ == "__main__":
     unittest.main()

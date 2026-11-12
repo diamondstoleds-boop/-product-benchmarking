@@ -27,7 +27,7 @@ sources:
     regulator_market: [ojk.go.id, idx.co.id, ksei.co.id]
     mi: [manulifeim.co.id, schroders.com, bpam.co.id, bnpparibas-am.co.id, sucorinvestam.com,
          eastspring.co.id, mandiri-investasi.co.id, principal.co.id, bni-am.co.id,
-         panin-am.co.id, lionglobalinvestors.com]
+         panin-am.co.id, lionglobalinvestors.com, trimegah-am.com, syailendracapital.com]
     bank_peer: [bca.co.id, bankmandiri.co.id, cimbniaga.co.id]
     # Salinan fact sheet MI di situs bank distributor (APERD); disetujui tim WMA 2026-11-12.
     # Diperlakukan sebagai fact sheet MI (dokumen yang sama); dipakai bila situs MI tidak menyediakan link.

@@ -1,8 +1,8 @@
 {
   "period": "2026-10",
-  "nav_rows_valid": 48821,
+  "nav_rows_valid": 145330,
   "nav_rows_rejected": 0,
-  "nav_funds": 23,
+  "nav_funds": 58,
   "market_rows_valid": 1458,
   "market_rows_rejected": 0,
   "market_series": [
