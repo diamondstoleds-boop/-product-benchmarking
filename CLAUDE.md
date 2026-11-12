@@ -132,6 +132,10 @@ Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
    top 10% = 5★, 22,5% berikutnya = 4★, 35% = 3★, 22,5% = 2★, bottom 10% = 1★.
 6. Track record < 36 bulan → **"Belum dirating"** (metrik tetap ditampilkan & diranking).
 7. **Quartile heatmap**: quartile per metrik ditampilkan agar alasan rating terlihat.
+8. **Cakupan data peer** (`na_policy`): percentile metrik penuh bila ≥ 50% peer pool punya datanya.
+   Sementara (keputusan tim WMA 2026-11-12) metrik dengan cakupan 5–50% tetap diranking dan produk yang
+   memakainya berstatus **"Dirating (indikatif – cakupan data peer < 50%)"** (`indicative_peer_coverage = Y`,
+   ditandai ⁱ di laporan dan badge "indikatif" di dashboard). Jangan sajikan rating indikatif sebagai rating penuh.
 
 ## Output bulanan
 1. `data/YYYY-MM/scores.csv` — satu baris per produk: peer group, flag (ocbc/syariah/index/

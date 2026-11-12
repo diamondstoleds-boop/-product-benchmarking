@@ -604,7 +604,7 @@ const kpis = [
   { lbl: "Produk dibandingkan", val: D.funds.length, sub: `${D.funds.filter((f) => f.pool).length} di peer pool` },
   { lbl: "Peer group", val: D.peerGroups.length, sub: "kategori × mata uang" },
   { lbl: "Produk OCBC", val: oc.length, sub: cand ? `${cand} masih kandidat` : "semua terverifikasi" },
-  { lbl: "Dirating", val: rated.length, sub: `${oc.filter((f) => isNum(f.stars)).length} produk OCBC` },
+  { lbl: "Dirating", val: rated.length, sub: `${oc.filter((f) => isNum(f.stars)).length} produk OCBC` + (rated.some((f) => f.ind) ? ` · ${rated.filter((f) => f.ind).length} indikatif` : "") },
   { lbl: "OCBC di Q1", val: ocQ1, sub: "quartile skor total" },
   { lbl: "Pemicu watchlist", val: D.watchlist.length, sub: "produk OCBC" },
 ];
@@ -866,7 +866,7 @@ function renderTable() {
       <td><div class="fname">${mark(f)}<span>${esc(f.name)}</span>${tags(f)}</div><div class="fmi">${esc(f.mi)}</div></td>
       <td class="num">${money(M(f, "aum_latest")[0], f.ccy)}</td>
       <td class="num">${isNum(f.score) ? `<div class="sbar"><span>${nf1.format(f.score)}</span><span class="trk"><span class="fil" style="display:block;width:${f.score}%;animation-delay:${Math.min(i, 30) * 18}ms"></span></span></div>` : `<span class="muted" title="${esc(f.status)}">NA</span>`}</td>
-      <td>${starHtml(f.stars)}</td>
+      <td>${starHtml(f.stars)}${f.ind && isNum(f.stars) ? ` <span class="badge-small" title="Rating indikatif: cakupan data NAB peer < 50%">indikatif</span>` : ""}</td>
       <td class="c">${qChip(p.q)}</td>
       ${D.pillars.map((pl) => { const v = f.pil[pl.key]; return `<td class="c"><span class="heat ${heatCls(v)}" title="${esc(pl.label)}: ${isNum(v) ? nf1.format(v) : "NA"}">${isNum(v) ? Math.round(v) : "NA"}</span></td>`; }).join("")}
       ${delta}</tr>`;

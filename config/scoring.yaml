@@ -57,6 +57,11 @@ na_policy:
   # Mencegah ranking yang hanya membandingkan produk dari segelintir MI yang NAB-nya tersedia
   # (ditambahkan 2026-11-12 bersama fetch_mi_nav.py; menunggu persetujuan tim WMA).
   min_peer_metric_coverage: 0.50
+  # Sementara (keputusan tim WMA 2026-11-12): metrik dengan cakupan peer antara ambang ini dan
+  # min_peer_metric_coverage TETAP diranking, tetapi produk yang skornya memakai metrik tsb. diberi status
+  # "Dirating (indikatif – cakupan data peer < 50%)" dan indicative_peer_coverage = Y. Hapus / set ke
+  # nilai yang sama dengan min_peer_metric_coverage untuk kembali ke aturan penuh.
+  indicative_min_peer_metric_coverage: 0.05
 
 # ---------------------------------------------------------------------------
 # Ranking

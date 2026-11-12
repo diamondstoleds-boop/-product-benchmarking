@@ -103,7 +103,7 @@ def main():
             "syariah": r["syariah"] == "Y", "index": r["index_flag"] == "Y", "etf": r["etf_flag"] == "Y",
             "below": r["below_aum_threshold"] == "Y", "pool": r["in_peer_pool"] == "Y",
             "launch": clean(r["launch_date"]), "tr": clean(r["track_record_months"]),
-            "status": r["rating_status"], "stars": clean(r["stars"]), "score": clean(r["total_score"], 1),
+            "status": r["rating_status"], "ind": r.get("indicative_peer_coverage") == "Y", "stars": clean(r["stars"]), "score": clean(r["total_score"], 1),
             "cov": clean(r["total_coverage"], 3), "pct": clean(r["total_pct"], 1), "q": clean(r["total_q"]),
             "pil": {k: clean(r[k], 1) for k in pillars},
             "m": metric_values(r, specs[r["category"]]),

@@ -501,73 +501,73 @@ PD4582,nav,NAB akhir bulan 2023-09 tidak ada (terakhir 2023-09-08),,clean
 PD252,ret_1y,"Selisih vs fact sheet > 2 pp: hitung NAB=-4.99%, fact sheet=-1.28%",https://www.bpam.co.id/userfiles/uploads/files/FFS-SDOU-ID.pdf,score
 PD252,ret_3y_ann,"Selisih vs fact sheet > 2 pp: hitung NAB=0.02%, fact sheet=3.74%",https://www.bpam.co.id/userfiles/uploads/files/FFS-SDOU-ID.pdf,score
 PD252,ret_5y_ann,"Selisih vs fact sheet > 2 pp: hitung NAB=-0.62%, fact sheet=2.83%",https://www.bpam.co.id/userfiles/uploads/files/FFS-SDOU-ID.pdf,score
-*,ret_1y,Campuran-IDR: hanya 10% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,ret_3y_ann,Campuran-IDR: hanya 10% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,ret_5y_ann,Campuran-IDR: hanya 8% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,vol_3y,Campuran-IDR: hanya 10% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,max_drawdown_3y,Campuran-IDR: hanya 10% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,pct_rolling12m_top_half,Campuran-IDR: hanya 10% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,quartile_stability_12m,Campuran-IDR: hanya 10% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,ret_1y,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,ret_3y_ann,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,ret_5y_ann,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,excess_ret_3y_ann,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,vol_3y,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,max_drawdown_3y,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,downside_dev_3y,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,sharpe_3y,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,sortino_3y,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,ret_1y,Pasar Uang-IDR: hanya 8% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,ret_3y_ann,Pasar Uang-IDR: hanya 6% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,ret_5y_ann,Pasar Uang-IDR: hanya 7% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,excess_ret_3y_ann,Pasar Uang-IDR: hanya 2% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,vol_3y,Pasar Uang-IDR: hanya 6% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,max_drawdown_3y,Pasar Uang-IDR: hanya 6% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,pct_rolling12m_top_half,Pasar Uang-IDR: hanya 6% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,quartile_stability_12m,Pasar Uang-IDR: hanya 7% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,net_yield,Pasar Uang-IDR: hanya 8% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,negative_months_3y,Pasar Uang-IDR: hanya 6% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,top5_placement_conc,Pasar Uang-IDR: hanya 2% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,net_yield,Pasar Uang-USD: hanya 22% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,ret_1y,Pendapatan Tetap-IDR: hanya 8% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,ret_3y_ann,Pendapatan Tetap-IDR: hanya 7% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,ret_5y_ann,Pendapatan Tetap-IDR: hanya 7% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,excess_ret_3y_ann,Pendapatan Tetap-IDR: hanya 1% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,vol_3y,Pendapatan Tetap-IDR: hanya 7% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,max_drawdown_3y,Pendapatan Tetap-IDR: hanya 7% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,pct_rolling12m_top_half,Pendapatan Tetap-IDR: hanya 7% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,quartile_stability_12m,Pendapatan Tetap-IDR: hanya 8% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,ret_1y,Pendapatan Tetap-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,ret_3y_ann,Pendapatan Tetap-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,ret_5y_ann,Pendapatan Tetap-USD: hanya 6% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,vol_3y,Pendapatan Tetap-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,max_drawdown_3y,Pendapatan Tetap-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,downside_dev_3y,Pendapatan Tetap-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,sharpe_3y,Pendapatan Tetap-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,sortino_3y,Pendapatan Tetap-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,pct_rolling12m_top_half,Pendapatan Tetap-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,quartile_stability_12m,Pendapatan Tetap-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,ret_1y,Saham-IDR: hanya 9% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,ret_3y_ann,Saham-IDR: hanya 8% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,ret_5y_ann,Saham-IDR: hanya 7% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,excess_ret_3y_ann,Saham-IDR: hanya 1% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,vol_3y,Saham-IDR: hanya 8% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,max_drawdown_3y,Saham-IDR: hanya 8% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,pct_rolling12m_top_half,Saham-IDR: hanya 8% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,quartile_stability_12m,Saham-IDR: hanya 9% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,top10_concentration,Saham-IDR: hanya 1% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,ret_1y,Saham-USD: hanya 17% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,ret_3y_ann,Saham-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,ret_5y_ann,Saham-USD: hanya 4% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,excess_ret_3y_ann,Saham-USD: hanya 8% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,vol_3y,Saham-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,max_drawdown_3y,Saham-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,downside_dev_3y,Saham-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,sharpe_3y,Saham-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,sortino_3y,Saham-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,pct_rolling12m_top_half,Saham-USD: hanya 12% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,quartile_stability_12m,Saham-USD: hanya 17% peer pool punya data (< 50%); percentile tidak dihitung,,score
-*,top10_concentration,Saham-USD: hanya 8% peer pool punya data (< 50%); percentile tidak dihitung,,score
+*,ret_1y,Campuran-IDR: hanya 10% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,ret_3y_ann,Campuran-IDR: hanya 10% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,ret_5y_ann,Campuran-IDR: hanya 8% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,vol_3y,Campuran-IDR: hanya 10% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,max_drawdown_3y,Campuran-IDR: hanya 10% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,pct_rolling12m_top_half,Campuran-IDR: hanya 10% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,quartile_stability_12m,Campuran-IDR: hanya 10% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,ret_1y,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,ret_3y_ann,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,ret_5y_ann,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,excess_ret_3y_ann,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,vol_3y,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,max_drawdown_3y,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,downside_dev_3y,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,sharpe_3y,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,sortino_3y,Campuran-USD: hanya 20% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,ret_1y,Pasar Uang-IDR: hanya 8% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,ret_3y_ann,Pasar Uang-IDR: hanya 6% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,ret_5y_ann,Pasar Uang-IDR: hanya 7% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,excess_ret_3y_ann,Pasar Uang-IDR: hanya 2% peer pool punya data (< 5%); percentile tidak dihitung,,score
+*,vol_3y,Pasar Uang-IDR: hanya 6% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,max_drawdown_3y,Pasar Uang-IDR: hanya 6% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,pct_rolling12m_top_half,Pasar Uang-IDR: hanya 6% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,quartile_stability_12m,Pasar Uang-IDR: hanya 7% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,net_yield,Pasar Uang-IDR: hanya 8% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,negative_months_3y,Pasar Uang-IDR: hanya 6% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,top5_placement_conc,Pasar Uang-IDR: hanya 2% peer pool punya data (< 5%); percentile tidak dihitung,,score
+*,net_yield,Pasar Uang-USD: hanya 22% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,ret_1y,Pendapatan Tetap-IDR: hanya 8% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,ret_3y_ann,Pendapatan Tetap-IDR: hanya 7% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,ret_5y_ann,Pendapatan Tetap-IDR: hanya 7% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,excess_ret_3y_ann,Pendapatan Tetap-IDR: hanya 1% peer pool punya data (< 5%); percentile tidak dihitung,,score
+*,vol_3y,Pendapatan Tetap-IDR: hanya 7% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,max_drawdown_3y,Pendapatan Tetap-IDR: hanya 7% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,pct_rolling12m_top_half,Pendapatan Tetap-IDR: hanya 7% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,quartile_stability_12m,Pendapatan Tetap-IDR: hanya 8% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,ret_1y,Pendapatan Tetap-USD: hanya 12% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,ret_3y_ann,Pendapatan Tetap-USD: hanya 12% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,ret_5y_ann,Pendapatan Tetap-USD: hanya 6% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,vol_3y,Pendapatan Tetap-USD: hanya 12% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,max_drawdown_3y,Pendapatan Tetap-USD: hanya 12% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,downside_dev_3y,Pendapatan Tetap-USD: hanya 12% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,sharpe_3y,Pendapatan Tetap-USD: hanya 12% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,sortino_3y,Pendapatan Tetap-USD: hanya 12% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,pct_rolling12m_top_half,Pendapatan Tetap-USD: hanya 12% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,quartile_stability_12m,Pendapatan Tetap-USD: hanya 12% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,ret_1y,Saham-IDR: hanya 9% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,ret_3y_ann,Saham-IDR: hanya 8% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,ret_5y_ann,Saham-IDR: hanya 7% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,excess_ret_3y_ann,Saham-IDR: hanya 1% peer pool punya data (< 5%); percentile tidak dihitung,,score
+*,vol_3y,Saham-IDR: hanya 8% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,max_drawdown_3y,Saham-IDR: hanya 8% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,pct_rolling12m_top_half,Saham-IDR: hanya 8% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,quartile_stability_12m,Saham-IDR: hanya 9% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,top10_concentration,Saham-IDR: hanya 1% peer pool punya data (< 5%); percentile tidak dihitung,,score
+*,ret_1y,Saham-USD: hanya 17% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,ret_3y_ann,Saham-USD: hanya 12% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,ret_5y_ann,Saham-USD: hanya 4% peer pool punya data (< 5%); percentile tidak dihitung,,score
+*,excess_ret_3y_ann,Saham-USD: hanya 8% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,vol_3y,Saham-USD: hanya 12% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,max_drawdown_3y,Saham-USD: hanya 12% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,downside_dev_3y,Saham-USD: hanya 12% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,sharpe_3y,Saham-USD: hanya 12% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,sortino_3y,Saham-USD: hanya 12% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,pct_rolling12m_top_half,Saham-USD: hanya 12% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,quartile_stability_12m,Saham-USD: hanya 17% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
+*,top10_concentration,Saham-USD: hanya 8% peer pool punya data (< 50%); percentile dihitung sebagai INDIKATIF,,score
 PD488,ret_1y,NAB historis < 12 bulan,,score
 PD488,ret_3y_ann,NAB historis < 36 bulan,,score
 PD488,ret_5y_ann,NAB historis < 60 bulan,,score

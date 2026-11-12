@@ -140,6 +140,26 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(g.loc[best, "vol_3y_q"], 1)
         self.assertEqual(g.loc[g["ret_3y_ann"].idxmax(), "ret_3y_ann_pct"], 1.0)
 
+    def test_indicative_peer_coverage(self):
+        # cakupan penuh -> rating biasa (tanpa label indikatif)
+        self.assertEqual(set(self.s["indicative_peer_coverage"]), {"N"})
+        # cakupan di bawah ambang penuh (ambang dinaikkan ke 101%) -> metrik tetap diranking, status INDIKATIF
+        alt = Path(tempfile.mkdtemp())
+        try:
+            shutil.copytree(self.tmp, alt, dirs_exist_ok=True)
+            y = (alt / "config/scoring.yaml").read_text()
+            y = y.replace("min_peer_metric_coverage: 0.50", "min_peer_metric_coverage: 1.01", 1)
+            (alt / "config/scoring.yaml").write_text(y)
+            run("score.py", alt)
+            s2 = pd.read_csv(alt / "data" / PERIOD / "scores.csv", dtype={"fund_id": str}).set_index("fund_id")
+            rated = s2[s2["stars"].notna()]
+            self.assertGreater(len(rated), 0)
+            self.assertTrue(rated["rating_status"].str.contains("indikatif").all())
+            self.assertEqual(set(rated["indicative_peer_coverage"]), {"Y"})
+            self.assertTrue((s2["stars"].fillna(0) == self.s["stars"].fillna(0)).all())   # ranking sama, hanya label
+        finally:
+            shutil.rmtree(alt, ignore_errors=True)
+
     def test_star_distribution(self):
         g = self.s[(self.s["peer_group"] == "Saham-IDR") & (self.s["rating_status"] == "Dirating")]
         counts = g["stars"].value_counts().to_dict()

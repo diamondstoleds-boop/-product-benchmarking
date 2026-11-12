@@ -400,6 +400,9 @@ def main():
     for p in pillars:
         df[p] = np.nan
 
+    full_cov = na_cfg.get("min_peer_metric_coverage", 0)
+    ind_cov = min(na_cfg.get("indicative_min_peer_metric_coverage", full_cov), full_cov)
+    indicative = pd.Series(False, index=df.index)   # produk yang skornya memakai metrik berstatus indikatif
     for pg, idx in df.groupby("peer_group").groups.items():
         g = df.loc[idx]
         cat = g["category"].iloc[0]
@@ -413,12 +416,16 @@ def main():
                 if s["direction"] == "info" or mname not in g:
                     continue
                 peer_cov = g.loc[ipool, mname].notna().mean() if ipool.any() else 0.0
-                if peer_cov < na_cfg.get("min_peer_metric_coverage", 0):
+                if peer_cov < ind_cov:
                     if peer_cov > 0:
                         ledger.gap("*", mname, f"{pg}: hanya {peer_cov:.0%} peer pool punya data (< "
-                                   f"{na_cfg['min_peer_metric_coverage']:.0%}); percentile tidak dihitung")
+                                   f"{ind_cov:.0%}); percentile tidak dihitung")
                     continue
                 pct = pct_rank(g[mname].astype(float), ipool, s["direction"] == "higher")
+                if peer_cov < full_cov:
+                    ledger.gap("*", mname, f"{pg}: hanya {peer_cov:.0%} peer pool punya data (< {full_cov:.0%}); "
+                               f"percentile dihitung sebagai INDIKATIF")
+                    indicative.loc[idx] |= pct.notna()
                 df.loc[idx, f"{mname}_pct"] = pct.round(1)
                 df.loc[idx, f"{mname}_q"] = pct.map(quartile)
                 w = s.get("weight", 0)
@@ -460,11 +467,12 @@ def main():
                     df.loc[i, "stars"] = stars_for((better + eq / 2 + 0.5) / (n + 1), st["distribution"])
             else:
                 status = "Dirating"
-            if status != "Dirating" and not status.startswith("Indikatif"):
+            if status != "Tidak dirating (data tidak cukup)" and indicative[i] and not status.startswith(st["unrated_label"]):
+                status += " (indikatif – cakupan data peer < 50%)"
+            if not status.startswith(("Dirating", "Indikatif")):
                 df.loc[i, "stars"] = np.nan
             df.loc[i, "rating_status"] = status
-            if df.loc[i, "small_peer_group"] == "Y" and status in ("Dirating",) or (
-                    df.loc[i, "small_peer_group"] == "Y" and status.startswith("Indikatif")):
+            if df.loc[i, "small_peer_group"] == "Y" and status.startswith(("Dirating", "Indikatif")):
                 df.loc[i, "rating_status"] = status + " – " + cfg["peer_groups"]["small_group_label"]
 
     # gaps per metrik (hanya produk OCBC + peer pool)
@@ -472,12 +480,14 @@ def main():
         for mname, reason in why.items():
             ledger.gap(fid, mname, reason)
 
+    df["indicative_peer_coverage"] = np.where(indicative, "Y", "N")
     df["as_of_date"] = D.end.date().isoformat()
     df = df.rename(columns={"_track_months": "track_record_months", "_aum_change_6m": "aum_change_6m"})
     id_cols = ["fund_name", "mi", "peer_group", "category", "currency", "ocbc_distributed", "syariah",
                "index_flag", "etf_flag", "below_aum_threshold", "in_peer_pool", "share_class_role",
                "small_peer_group", "peer_pool_size", "launch_date", "track_record_months", "as_of_date"]
-    head = ["rating_status", "stars", "total_score", "total_coverage", "total_pct", "total_q"] + pillars
+    head = ["rating_status", "indicative_peer_coverage", "stars", "total_score", "total_coverage", "total_pct",
+            "total_q"] + pillars
     metric_cols = []
     for mname in all_metrics:
         metric_cols += [mname, f"{mname}_pct", f"{mname}_q"]

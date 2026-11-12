@@ -40,6 +40,11 @@ def stars(v):
     return "★" * int(v) if pd.notna(v) else "–"
 
 
+def stars_cell(r):
+    """Bintang + penanda bila rating indikatif (cakupan data peer < ambang penuh)."""
+    return stars(r["stars"]) + (" ⁱ" if pd.notna(r["stars"]) and r.get("indicative_peer_coverage") == "Y" else "")
+
+
 def short_mi(mi):
     return str(mi).replace(", PT", "").replace("PT ", "").strip()
 
@@ -90,7 +95,7 @@ def peer_group_section(g, cfg, metrics_order):
     lines.append("|" + "---|" * len(hdr))
     for _, r in show.iterrows():
         cells = [str(rank_map.get(r["fund_id"], "–")), name_cell(r), short_mi(r["mi"]),
-                 fmt_aum(r["aum_latest"], r["currency"]), fmt(r["total_score"]), stars(r["stars"]),
+                 fmt_aum(r["aum_latest"], r["currency"]), fmt(r["total_score"]), stars_cell(r),
                  f"Q{int(r['total_q'])}" if pd.notna(r["total_q"]) else "–", r["rating_status"]]
         cells += [fmt(r[p], 0) for p in pcols]
         lines.append("| " + " | ".join(cells) + " |")
@@ -208,8 +213,11 @@ def main():
     ]
     if len(oc_rated):
         dist = oc_rated["stars"].value_counts().sort_index(ascending=False)
+        n_ind = int((oc_rated.get("indicative_peer_coverage", pd.Series(dtype=str)) == "Y").sum())
         exec_pts.append("**Rating produk OCBC:** " + ", ".join(f"{int(k)}★ = {v}" for k, v in dist.items())
-                        + f" (dari {len(oc)} produk; sisanya belum/tidak dirating).")
+                        + f" (dari {len(oc)} produk; sisanya belum/tidak dirating)."
+                        + (f" **{n_ind} di antaranya INDIKATIF** (ⁱ) — cakupan data NAB peer < 50%, ranking hanya "
+                           f"terhadap peer yang datanya tersedia." if n_ind else ""))
     else:
         exec_pts.append(f"**Rating:** belum ada produk yang dapat dirating bulan ini — skor total butuh cakupan "
                         f"data ≥ {cfg['na_policy']['total_min_weight_coverage']:.0%} bobot pilar, sedangkan NAB "
