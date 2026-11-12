@@ -134,3 +134,36 @@ PD4988,fs_ret_3y_cum,66.53,"Batavia Technology Sharia Equity USD 8.22 % -9.63 % 
 PD4988,fs_ret_5y_cum,41.4,"Batavia Technology Sharia Equity USD 8.22 % -9.63 % -2.19 % -0.87 % 5.19 % 66.53 % - 41.40 % Maks. 3,00% per tahun",2026-10-30
 PD4988,benchmark_ret_1y,16.49,Tolok ukur* 19.59 % -7.92 % 0.34 % 8.97 % 16.49 % 111.61 % - 114.31 % Bank Kustodian,2026-10-30
 PD4988,benchmark_ret_3y_cum,111.61,Tolok ukur* 19.59 % -7.92 % 0.34 % 8.97 % 16.49 % 111.61 % - 114.31 % Bank Kustodian,2026-10-30
+PD4947,aum,5976057521.47,"Total Nilai Aktiva Bersih …  Deskripsi Produk Rp 5,976,057,521.47 Kumpulan d",2026-10-30
+PD4947,mi_total_aum_fs,55190000000000.0,"total dana kelolaan …  Rp55,19 triliun (Oktober ",2026-10-30
+PD4947,nav_last,746.25,NAB/Unit …  modal. 746.25 Tujuan In,2026-10-30
+PD4947,units,8008090.43,"Jumlah Oustanding Unit … sil investasi dari instrumen- 8,008,090.43 instrumen",2026-10-30
+PD4947,mgmt_fee,3.0,"Biaya Manajemen … ahun 5 Tahun Sejak Peluncuran Maks. 3,00% per tahun",2026-10-30
+PD4947,subscription_fee,2.0,"Biaya Pembelian … A (PERSERO) TBK (SAHAM) 6.12% Maks. 2,00% dari nila",2026-10-30
+PD4947,redemption_fee,2.0,"Biaya Penjualan Kembali … COPPER GOLD Tbk (SAHAM) 3.37% Maks. 2,00% dari nila",2026-10-30
+PD4947,equity_alloc,86.92,Saham 86.92 %,2026-10-30
+PD4947,mm_alloc,4.9,Pasar Uang 4.90 %,2026-10-30
+PD4947,top10_concentration,49.24,Kepemilikan Terbesar: 1. AMMAN MINERAL INTERNASIONAL TB 4.9%; 2. ASTRA INTERNATIONAL TBK (SAHAM 6.95%; 3. BANK CENTRAL ASIA TBK (SAHAM) 7.66%; 4. BANK DANAMON INDONESIA TBK (SA 3.99%; 5. BANK NEGARA INDONESIA TBK (SAH 3.49%; 6. BANK RAKYAT INDONESIA (PERSERO 6.12%; 7. INVESCO CHINA TECHNOLOGY ETF ( ,2026-10-30
+PD4947,top5_placement_conc,30.34,Kepemilikan Terbesar: 5 terbesar dari 10 efek yang dipublikasikan,2026-10-30
+PD4947,fs_ret_1y,-23.15,Batavia Disruptive Equity -24.68 % -13.47 % -13.72 % -16.89 % -23.15 % -26.07 % - -25.38 %,2026-10-30
+PD4947,fs_ret_3y_cum,-26.07,Batavia Disruptive Equity -24.68 % -13.47 % -13.72 % -16.89 % -23.15 % -26.07 % - -25.38 %,2026-10-30
+PD4947,fs_ret_5y_cum,-25.38,Batavia Disruptive Equity -24.68 % -13.47 % -13.72 % -16.89 % -23.15 % -26.07 % - -25.38 %,2026-10-30
+PD4947,benchmark_ret_1y,-38.06,Tolok ukur* -41.52 % -16.70 % -18.91 % -27.31 % -38.06 % -25.11 % - -23.68 % PT BANK HSBC INDONESIA,2026-10-30
+PD4947,benchmark_ret_3y_cum,-25.11,Tolok ukur* -41.52 % -16.70 % -18.91 % -27.31 % -38.06 % -25.11 % - -23.68 % PT BANK HSBC INDONESIA,2026-10-30
+PD4947,benchmark_name,Kinerja IHSG (Indeks Harga Saham Gabungan),* Kinerja IHSG (Indeks Harga Saham Gabungan) Risiko,2026-10-30
+PD4284,aum,10660150355.0,"Total Nilai Aktiva Bersih …  Deskripsi Produk Rp 10,660,150,355.00 Kumpulan d",2026-10-30
+PD4284,mi_total_aum_fs,55190000000000.0,"total dana kelolaan …  Rp55,19 triliun (Oktober ",2026-10-30
+PD4284,nav_last,762.66,NAB/Unit …  modal. 762.66 Tujuan In,2026-10-30
+PD4284,units,13977440.76,"Jumlah Oustanding Unit … sil investasi dari instrumen- 13,977,440.76 instrumen",2026-10-30
+PD4284,mgmt_fee,3.0,"Biaya Manajemen …  % -27.84 % -23.48 % -23.73 % Maks. 3,00% p.a. Tolo",2026-10-30
+PD4284,subscription_fee,2.0,"Biaya Pembelian …  ADIPERKASA TBK (SAHAM) 3.50% Maks. 2,00% dari nila",2026-10-30
+PD4284,equity_alloc,83.93,Saham 83.93 %,2026-10-30
+PD4284,mm_alloc,16.07,Pasar Uang 16.07 %,2026-10-30
+PD4284,top10_concentration,57.61,Kepemilikan Terbesar: 1. AMMAN MINERAL INTERNASIONAL TB 5.87%; 2. ASTRA INTERNATIONAL TBK (SAHAM 7.01%; 3. BANK CENTRAL ASIA TBK (SAHAM) 8.03%; 4. BANK NEGARA INDONESIA TBK (SAH 5.34%; 5. BANK RAKYAT INDONESIA (PERSERO 7.89%; 6. DAYAMITRA TELEKOMUNIKASI Tbk ( 3.05%; 7. JAPFA COMFEED INDONESIA TBK (S,2026-10-30
+PD4284,top5_placement_conc,36.61,Kepemilikan Terbesar: 5 terbesar dari 10 efek yang dipublikasikan,2026-10-30
+PD4284,fs_ret_1y,-20.12,Batavia Saham ESG Impact -21.91 % -11.55 % -11.94 % -12.42 % -20.12 % -27.84 % -23.48 % -23.73 %,2026-10-30
+PD4284,fs_ret_3y_cum,-27.84,Batavia Saham ESG Impact -21.91 % -11.55 % -11.94 % -12.42 % -20.12 % -27.84 % -23.48 % -23.73 %,2026-10-30
+PD4284,fs_ret_5y_cum,-23.48,Batavia Saham ESG Impact -21.91 % -11.55 % -11.94 % -12.42 % -20.12 % -27.84 % -23.48 % -23.73 %,2026-10-30
+PD4284,benchmark_ret_1y,-38.06,Tolok ukur* -41.52 % -16.70 % -18.91 % -27.31 % -38.06 % -25.11 % -23.28 % -20.06 %,2026-10-30
+PD4284,benchmark_ret_3y_cum,-25.11,Tolok ukur* -41.52 % -16.70 % -18.91 % -27.31 % -38.06 % -25.11 % -23.28 % -20.06 %,2026-10-30
+PD4284,benchmark_name,Kinerja IHSG BEI,* Kinerja IHSG BEI Risiko,2026-10-30
