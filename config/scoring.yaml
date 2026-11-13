@@ -27,18 +27,26 @@ sources:
     regulator_market: [ojk.go.id, idx.co.id, ksei.co.id]
     mi: [manulifeim.co.id, schroders.com, bpam.co.id, bnpparibas-am.co.id, sucorinvestam.com,
          eastspring.co.id, mandiri-investasi.co.id, principal.co.id, bni-am.co.id,
-         panin-am.co.id, lionglobalinvestors.com]
+         panin-am.co.id, lionglobalinvestors.com, trimegah-am.com, syailendracapital.com]
     bank_peer: [bca.co.id, bankmandiri.co.id, cimbniaga.co.id]
+    # Salinan fact sheet MI di situs bank distributor (APERD); disetujui tim WMA 2026-11-12.
+    # Diperlakukan sebagai fact sheet MI (dokumen yang sama); dipakai bila situs MI tidak menyediakan link.
+    distributor: [smbci.com, dbs.com]
+    official_rates: [home.treasury.gov,             # CSV resmi Daily Treasury Bill Rates (public domain)
+                     djppr.kemenkeu.go.id,           # hasil lelang SUN resmi (yield SPN03 -> RF_IDR)
+                     api-djppr.kemenkeu.go.id]       # API publik situs DJPPR (sumber data halaman di atas)
+  # Hanya PEMBANDING (rekonsiliasi), BUKAN sumber angka: tidak masuk allowed_domains sehingga ditolak collect/clean.
+  # reksadana.risanb.com menghimpun data Bibit/Bareksa/Kontan/Makmur tanpa izin sumber; keputusan tim WMA 2026-11-12.
+  crosscheck_only: [reksadana.risanb.com]
   risk_free:
-    IDR: {series: "SPN 3 bulan (SBN tenor pendek)", source: TBD}   # lihat catatan host di bawah
-    USD: {series: "US T-bill 3 bulan", source: TBD}
+    IDR: {series: "SPN 3 bulan (SBN tenor pendek)", source: "DJPPR Hasil Lelang SUN: yield rata-rata tertimbang dimenangkan SPN03, lelang terakhir s.d. akhir bulan", script: fetch_market.py}
+    USD: {series: "US T-bill 3 bulan (13 WEEKS COUPON EQUIVALENT)", source: "home.treasury.gov Daily Treasury Bill Rates CSV", script: fetch_market.py}
   market_index:
     Saham-IDR: "IHSG (JCI)"
     Saham-USD: "MSCI benchmark resmi produk (mis. MSCI AC Asia ex Japan / MSCI Indonesia)"
   blocked_hosts:                                 # hasil cek jaringan; dilaporkan di Data gaps
-    - {host: djppr.kemenkeu.go.id, purpose: "yield SPN (risk-free IDR)", checked: 2026-11-12}
-    - {host: bi.go.id, purpose: "suku bunga/yield (risk-free IDR alternatif)", checked: 2026-11-12}
-    - {host: home.treasury.gov, purpose: "US T-bill (risk-free USD)", checked: 2026-11-12}
+    - {host: bi.go.id, purpose: "suku bunga/yield (risk-free IDR alternatif)", checked: 2026-11-12,
+       note: "bisa diakses; belum dipakai (metodologi memakai SPN 3 bulan)"}
     - {host: msci.com, purpose: "indeks MSCI (beta & benchmark Saham-USD)", checked: 2026-11-12}
     - {host: idx.co.id, purpose: "IHSG (HTTP 403, kemungkinan proteksi bot)", checked: 2026-11-12}
   nav_history:
@@ -48,6 +56,15 @@ sources:
 na_policy:
   pillar_min_weight_coverage: 0.50
   total_min_weight_coverage: 0.70
+  # Percentile metrik hanya dihitung bila >= 50% peer pool di peer group punya datanya.
+  # Mencegah ranking yang hanya membandingkan produk dari segelintir MI yang NAB-nya tersedia
+  # (ditambahkan 2026-11-12 bersama fetch_mi_nav.py; menunggu persetujuan tim WMA).
+  min_peer_metric_coverage: 0.50
+  # Sementara (keputusan tim WMA 2026-11-12): metrik dengan cakupan peer antara ambang ini dan
+  # min_peer_metric_coverage TETAP diranking, tetapi produk yang skornya memakai metrik tsb. diberi status
+  # "Dirating (indikatif – cakupan data peer < 50%)" dan indicative_peer_coverage = Y. Hapus / set ke
+  # nilai yang sama dengan min_peer_metric_coverage untuk kembali ke aturan penuh.
+  indicative_min_peer_metric_coverage: 0.05
 
 # ---------------------------------------------------------------------------
 # Ranking
@@ -92,11 +109,6 @@ pillars:
     aum_growth_1y:       {direction: higher, weight: 0.20}
     net_flow_1y_pct:     {direction: higher, weight: 0.30}
     unit_trend_1y:       {direction: higher, weight: 0.10}
-  F_biaya:
-    mgmt_fee:            {direction: lower,  weight: 0.50}
-    subscription_fee:    {direction: lower,  weight: 0.15}
-    redemption_fee:      {direction: lower,  weight: 0.15}
-    total_expense:       {direction: lower,  weight: 0.20, note: "jika tersedia"}
   G_kualitas_mi:
     mi_total_aum:        {direction: higher, weight: 0.40, transform: log}
     fund_age_years:      {direction: higher, weight: 0.30}
@@ -123,11 +135,13 @@ pillars:
 # Bobot pilar per kategori (total 100)
 # ---------------------------------------------------------------------------
 pillar_weights:
-  #                 A    B    C    D    E    F    G    H
-  Pasar Uang:       {A_kinerja: 15, B_risiko: 15, C_risk_adjusted:  5, D_konsistensi: 15, E_aum_flow: 10, F_biaya: 25, G_kualitas_mi: 5, H_khusus: 10}
-  Pendapatan Tetap: {A_kinerja: 20, B_risiko: 15, C_risk_adjusted: 15, D_konsistensi: 15, E_aum_flow: 10, F_biaya: 10, G_kualitas_mi: 5, H_khusus: 10}
-  Campuran:         {A_kinerja: 20, B_risiko: 15, C_risk_adjusted: 20, D_konsistensi: 15, E_aum_flow: 10, F_biaya: 10, G_kualitas_mi: 5, H_khusus:  5}
-  Saham:            {A_kinerja: 15, B_risiko: 10, C_risk_adjusted: 25, D_konsistensi: 20, E_aum_flow: 10, F_biaya:  8, G_kualitas_mi: 5, H_khusus:  7}
+  # Pilar biaya (F_biaya) dihapus dari skor pilar & skor total (permintaan 2026-11-12,
+  # menunggu persetujuan tim WMA). Huruf pilar lain tidak diganti agar riwayat tetap terbaca.
+  #                 A    B    C    D    E    G    H
+  Pasar Uang:       {A_kinerja: 15, B_risiko: 15, C_risk_adjusted:  5, D_konsistensi: 15, E_aum_flow: 10, G_kualitas_mi: 5, H_khusus: 10}
+  Pendapatan Tetap: {A_kinerja: 20, B_risiko: 15, C_risk_adjusted: 15, D_konsistensi: 15, E_aum_flow: 10, G_kualitas_mi: 5, H_khusus: 10}
+  Campuran:         {A_kinerja: 20, B_risiko: 15, C_risk_adjusted: 20, D_konsistensi: 15, E_aum_flow: 10, G_kualitas_mi: 5, H_khusus:  5}
+  Saham:            {A_kinerja: 15, B_risiko: 10, C_risk_adjusted: 25, D_konsistensi: 20, E_aum_flow: 10, G_kualitas_mi: 5, H_khusus:  7}
 
 # ---------------------------------------------------------------------------
 # Watchlist (hanya produk OCBC)

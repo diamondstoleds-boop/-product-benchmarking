@@ -1,0 +1,42 @@
+{
+ "sha256": "a2ef93e1486420dbd9381f30771f6da1b52a1532089703085d3390fb119ebaae",
+ "source_url": "https://www.mandiri-investasi.co.id/ftp/ffs/id/MIPU-A.pdf",
+ "ocr_at": "2026-11-12T07:37:16+00:00",
+ "ocr": {
+  "fund_name": "Mandiri Investa Pasar Uang (Kelas A)",
+  "fund_manager": "PT Danareksa Investment Management Indonesia",
+  "currency": "IDR",
+  "as_of_date": "2026-09-30",
+  "notes": "AUM menggunakan Total AUM MIPU; AUM khusus kelas A tercetak terpisah sebesar Rp. 7,09 Triliun. Persentase deposito dan obligasi disalin apa adanya; mohon periksa karena jumlahnya melebihi 100%. Jumlah unit yang ditawarkan bukan unit beredar sehingga tidak dilaporkan. Biaya pembelian dan penjualan kembali hanya bertanda '-'. Total konsentrasi kepemilikan tidak dicantumkan dan tidak dihitung dari bobot individual.",
+  "fields": [
+   {
+    "field": "mgmt_fee",
+    "value": "1.5",
+    "confidence": "high",
+    "evidence": "Imbal Jasa Manajer Investasi\nMaks. 1,5% p.a"
+   },
+   {
+    "field": "aum",
+    "value": "7400000000000",
+    "confidence": "high",
+    "evidence": "Total AUM MIPU\nRp. 7,40 Triliun"
+   },
+   {
+    "field": "mm_alloc",
+    "value": "43.49",
+    "confidence": "high",
+    "evidence": "Komposisi Portfolio*\nDeposito : 43,49%\n*) tidak termasuk kas dan setara kas"
+   },
+   {
+    "field": "bond_alloc",
+    "value": "69.52",
+    "confidence": "high",
+    "evidence": "Komposisi Portfolio*\nObligasi : 69,52%\n*) tidak termasuk kas dan setara kas"
+   }
+  ],
+  "_model": "gpt-6.1-sol",
+  "_request_id": null,
+  "_api": "anthropic",
+  "_input": "PDF dikirim sebagai 2 gambar halaman"
+ }
+}

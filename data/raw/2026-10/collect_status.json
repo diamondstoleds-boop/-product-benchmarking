@@ -1,9 +1,14 @@
 {
   "period": "2026-10",
-  "nav_rows_valid": 0,
+  "nav_rows_valid": 145320,
   "nav_rows_rejected": 0,
-  "nav_funds": 0,
-  "market_series": [],
-  "factsheet_rows_valid": 135,
+  "nav_funds": 58,
+  "market_rows_valid": 1527,
+  "market_rows_rejected": 0,
+  "market_series": [
+    "RF_IDR",
+    "RF_USD"
+  ],
+  "factsheet_rows_valid": 297,
   "factsheet_rows_rejected": 0
 }

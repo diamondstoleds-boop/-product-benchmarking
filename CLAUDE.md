@@ -18,6 +18,7 @@ config/
   funds.csv           # universe produk: OCBC + peer, beserta flag & sumber (DIHASILKAN script)
   ocbc_products.csv   # DAFTAR RESMI produk OCBC + karakteristik (dari xls "Karakteristik Reksadana")
   ocbc_candidates.csv # input build_universe (dihasilkan dari ocbc_products.csv; status Y/KANDIDAT)
+  ocbc_pasardana_urls.csv # link snapshot & portofolio Pasardana per produk OCBC (referensi manual dari tim WMA; tidak di-scrape)
   factsheet_sources.csv # URL PDF fact sheet resmi per produk OCBC (diisi tim; Batavia sudah terisi)
 scripts/
   import_ocbc_list.py # xls Karakteristik Reksadana -> config/ocbc_products.csv + ocbc_candidates.csv
@@ -26,19 +27,31 @@ scripts/
                       #   top-10, return produk & tolok ukur -> data/raw/YYYY-MM/factsheet.csv
   import_nav.py       # file ekspor NAB (akun Pasardana OCBC, CSV/XLS/XLSX) -> data/raw/YYYY-MM/nav/
   collect.py          # snapshot publik Pasardana (opsional) + template & validasi input -> data/raw/YYYY-MM/
+  fetch_mi_nav.py     # NAB historis dari website MI (adapter per MI, diverifikasi vs snapshot) -> nav/mi_<mi>.csv
+  fetch_market.py     # RF_USD (US T-bill 3 bln, CSV resmi US Treasury) + RF_IDR (yield SPN03 hasil lelang SUN DJPPR)
+                      #   -> data/raw/YYYY-MM/market/rf_usd.csv, rf_idr.csv
+  crosscheck_risanb.py # PEMBANDING saja: NAB resmi vs reksadana.risanb.com -> data/raw/YYYY-MM/crosscheck/ (tidak untuk skor)
   clean.py            # normalisasi + prioritas sumber -> data/YYYY-MM/clean/*.csv
   score.py            # hitung metrik, percentile, quartile, skor, bintang -> data/YYYY-MM/scores.csv
   report.py           # susun reports/YYYY-MM.md (+ bandingkan dengan bulan lalu)
-  run_pipeline.sh     # [--fetch] snapshot -> build_universe -> fact sheet -> collect -> clean -> score -> report
+  dashboard.py        # reports/YYYY-MM.html: dashboard interaktif (template: dashboard_template.html)
+  factsheet_server.py # server lokal dashboard + uploader fact sheet (OCR LLM, key di .env) -> factsheet.csv
+  run_pipeline.sh     # [--fetch] snapshot -> build_universe -> fetch_mi_nav -> fetch_market -> fact sheet -> collect
+                      #   -> clean -> score -> report -> dashboard
 .github/workflows/
   tests.yml           # unit test di setiap push/PR
   monthly-data.yml    # tgl 1–10 tiap bulan: ambil data bulan lalu, jalankan pipeline, buka PR auto/benchmark-YYYY-MM
 tests/
   test_pipeline.py    # uji end-to-end dengan data sintetis (folder sementara)
+  test_factsheet_server.py # uji uploader: simpan, validasi, gateway LLM palsu (tanpa panggilan API)
+  test_factsheet_parser.py # uji pola ekstraksi fetch_factsheets.py
+  test_import_nav.py  # uji import_nav.py
+  test_fetch_market.py, test_fetch_mi_nav.py, test_crosscheck_risanb.py # uji offline sumber data
 data/
   raw/YYYY-MM/        # file mentah apa adanya + manifest.csv (url, waktu unduh, hash)
     nav/*.csv         # INPUT: NAB historis (fund_id,date,nav,source_url) dari sumber berlisensi/MI
-    market.csv        # INPUT: RF_IDR, RF_USD, IHSG, benchmark/MSCI (series,date,value,source_url)
+    market.csv        # INPUT manual: RF_IDR, IHSG, benchmark/MSCI (series,date,value,source_url)
+    market/*.csv      # dihasilkan fetch_market.py (RF_USD); dibaca bersama market.csv
     factsheet.csv     # INPUT: fee, YTM, durasi, rating, alokasi, konsentrasi, benchmark, event
   YYYY-MM/
     scores.csv
@@ -46,7 +59,13 @@ data/
     sources.csv       # setiap angka: fund_id, field, value, source_url, as_of_date
 reports/
   YYYY-MM.md
+  YYYY-MM.html        # dashboard interaktif satu file (buka langsung di browser, offline)
 ```
+Uploader fact sheet: `python scripts/factsheet_server.py --period 2026-10` lalu buka http://127.0.0.1:8765/
+(`.env`: `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`, `LLM_API_FORMAT`, `LLM_PDF_MODE`; contoh di `.env.example`).
+Hasil OCR hanya usulan — baru masuk `factsheet.csv` setelah dicek & disimpan. File asli disimpan dengan nama aslinya
+(+ keluaran LLM `<nama file>.ocr.json`) di `data/raw/YYYY-MM/factsheet_uploads/`; baris yang disimpan memakai
+`source_url = upload:<nama file>` (lihat Aturan data no. 2 & 5).
 Pipeline dijalankan per periode: `bash scripts/run_pipeline.sh 2026-10 --fetch` (dengan unduh data)
 atau `bash scripts/run_pipeline.sh 2026-10` (pakai data yang sudah ada)
 (atau per tahap: `python scripts/<step>.py --period 2026-10`). Uji: `python -m unittest discover -s tests`.
@@ -72,14 +91,22 @@ Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
 1. **Jangan mengarang angka.** Data yang tidak tersedia = `NA` dan dicatat di `data_gaps.csv`
    (fund_id, field, alasan, sumber yang dicoba).
 2. **Setiap angka wajib punya `source_url` dan `as_of_date`** (di `sources.csv`; angka hasil hitung
-   merujuk ke sumber NAB-nya + nama script).
+   merujuk ke sumber NAB-nya + nama script). Fact sheet yang diunggah lewat dashboard memakai
+   `source_url = upload:<nama file>`, merujuk file asli di `data/raw/YYYY-MM/factsheet_uploads/`
+   (diperlakukan sebagai fact sheet MI; baris ditolak bila file-nya tidak ada).
 3. Prioritas sumber: **fund fact sheet MI → OJK / prospektus → Bareksa / Pasardana**.
    Jika sumber berbeda nilainya, pakai prioritas tertinggi dan catat selisihnya bila > 5%.
 4. Return, volatilitas, drawdown, downside deviation, Sharpe, Sortino, beta, konsistensi
    **dihitung oleh script dari NAB historis** — tidak disalin dari fact sheet.
    Angka fact sheet hanya dipakai untuk rekonsiliasi (selisih besar → data gap).
 5. Jika domain diblokir jaringan, **laporkan host-nya** di Data gaps; jangan beralih ke sumber
-   yang tidak jelas. Domain yang diizinkan: lihat `config/scoring.yaml → sources.allowed_domains`.
+   yang tidak jelas. Domain yang diizinkan: lihat `config/scoring.yaml → sources.allowed_domains`
+   (termasuk bank distributor/APERD untuk salinan fact sheet MI — disetujui tim WMA 2026-11-12).
+   Pengecualian (keputusan tim WMA, 2026-11-12): fact sheet unggahan (`upload:<nama file>`) tidak perlu URL/allowlist.
+   NAB historis dan data market tetap wajib dari domain allowlist.
+   `sources.crosscheck_only` (reksadana.risanb.com — menghimpun data Bibit/Bareksa/Kontan/Makmur tanpa izin sumber)
+   hanya untuk **rekonsiliasi** lewat `crosscheck_risanb.py`; angkanya tidak pernah dipakai untuk skor (keputusan
+   tim WMA 2026-11-12). API Bibit yang terenkripsi dan data di balik login tidak diakses.
 6. Data mentah disimpan apa adanya di `data/raw/` agar bisa diaudit ulang.
 7. NAB historis **tidak** diambil dari API data berbayar tanpa lisensi; diisi lewat `nav/*.csv`.
    Snapshot publik Pasardana hanya untuk screening universe, AUM/unit terkini, fee maksimum,
@@ -94,6 +121,8 @@ Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
 - Sharpe 3Y = (return 3Y disetahunkan − rf rata-rata 3Y) / volatilitas 3Y.
   Sortino 3Y = (return 3Y disetahunkan − rf) / downside deviation 3Y.
 - Risk-free: **IDR = yield SPN 3 bulan (SBN tenor pendek)**, **USD = US T-bill 3 bulan**.
+  RF_IDR bulanan = yield rata-rata tertimbang dimenangkan seri SPN03 pada lelang SUN terakhir s.d. akhir bulan
+  (pengumuman resmi DJPPR); bulan tanpa lelang SPN03 memakai nilai terakhir (dicatat di status fetch_market).
 - Net flow (estimasi) per bulan = AUM_t − AUM_{t−1} × (1 + r_t); dijumlah 12 bulan, dibagi AUM_{t−12}.
 - Unit penyertaan = AUM / NAB per unit; tren = perubahan 12 bulan.
 - Track record dihitung dari tanggal efektif/peluncuran produk.
@@ -111,6 +140,10 @@ Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
    top 10% = 5★, 22,5% berikutnya = 4★, 35% = 3★, 22,5% = 2★, bottom 10% = 1★.
 6. Track record < 36 bulan → **"Belum dirating"** (metrik tetap ditampilkan & diranking).
 7. **Quartile heatmap**: quartile per metrik ditampilkan agar alasan rating terlihat.
+8. **Cakupan data peer** (`na_policy`): percentile metrik penuh bila ≥ 50% peer pool punya datanya.
+   Sementara (keputusan tim WMA 2026-11-12) metrik dengan cakupan 5–50% tetap diranking dan produk yang
+   memakainya berstatus **"Dirating (indikatif – cakupan data peer < 50%)"** (`indicative_peer_coverage = Y`,
+   ditandai ⁱ di laporan dan badge "indikatif" di dashboard). Jangan sajikan rating indikatif sebagai rating penuh.
 
 ## Output bulanan
 1. `data/YYYY-MM/scores.csv` — satu baris per produk: peer group, flag (ocbc/syariah/index/
@@ -133,7 +166,12 @@ Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
 - Endpoint data internal Pasardana tidak diakses langsung oleh script (diblokir & berlisensi).
 
 ## Fact sheet
-- `config/factsheet_sources.csv`: satu URL PDF resmi per produk (domain wajib di allowlist).
+- `config/factsheet_sources.csv`: satu URL PDF per produk (domain wajib di allowlist). Utamakan URL tetap di situs
+  MI (Batavia, Schroders, Danareksa); bila tidak ada, salinan di bank distributor (BCA, URL tetap tetapi edisinya
+  tertinggal ±3 bulan). Salinan distributor = dokumen fact sheet MI yang sama (prioritas `fact_sheet_mi`).
+- `data/raw/<period>/factsheets/url_override.csv` (fund_id,factsheet_url,note): URL khusus periode yang
+  **menggantikan** URL default — untuk edisi lebih baru di distributor yang path-nya berubah tiap bulan (mis. SMBCI).
+  Isi tiap bulan setelah edisi terbit (cari lewat web), lalu jalankan `--download`.
   PDF yang diterima dari MI via email bisa ditaruh manual di `data/raw/<period>/factsheets/<fund_id>.pdf`
   + baris di `index.csv` (fund_id,file,source_url).
 - Fact sheet yang posisinya bukan bulan periode tidak dipakai. Setiap nilai punya potongan teks asli di
@@ -143,6 +181,13 @@ Periode `YYYY-MM` = posisi akhir bulan (as_of = hari bursa terakhir bulan itu).
   `benchmark_ret_3y_cum` dipakai untuk excess return bila seri benchmark tidak ada.
 - NAB/unit akhir bulan dari snapshot & fact sheet diarsip tiap bulan dan ikut membentuk riwayat NAB.
 - Fund fact sheet / data historis Pasardana di balik login/berlangganan **tidak** diakses.
+- PDF resmi hasil scan (tanpa teks, mis. Danareksa): `fetch_factsheets.py --download --ocr` membaca dengan LLM
+  (.env) dan menulis **usulan** ke `factsheets/ocr_pending.csv` — bukan ke `factsheet.csv`. Usulan muncul di
+  dashboard ("Menunggu cek"); setelah dicek & disimpan, baris masuk `factsheet.csv` dengan `source_url` = URL resmi.
+  Keluaran mentah LLM di `factsheets/<fund_id>.ocr.json`; file yang sama (sha256) tidak di-OCR ulang.
+  File yang ditolak (mis. masih edisi bulan lalu) diunduh ulang pada run `--download` berikutnya.
+- Jalur kedua: unggah gambar/PDF lewat dashboard (`factsheet_server.py`, OCR LLM + cek manual) —
+  untuk fact sheet yang tidak punya URL unduhan; baris memakai `source_url = upload:<nama file>`.
 
 ## Daftar produk OCBC
 - Sumber resmi: file internal WMA "Karakteristik Reksadana - Update <BULAN>.xls" (xls tidak di-commit).

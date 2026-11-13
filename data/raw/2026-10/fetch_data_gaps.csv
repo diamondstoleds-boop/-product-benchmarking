@@ -1,0 +1,45 @@
+fund_id,field,reason,sources_tried
+PD5628,nav_history,batavia: 1 baris NAB <= 0 dari situs dibuang (2026-06-24),https://bpam.co.id/nav/get_navs_json?code=BIPPB-A
+PD4929,nav_history,batavia: 1 baris NAB <= 0 dari situs dibuang (2023-05-02),https://bpam.co.id/nav/get_navs_json?code=BCSEU
+PD5448,nav_history,"batavia: 7 baris NAB <= 0 dari situs dibuang (2024-07-19, 2024-07-22, 2024-07-23…)",https://bpam.co.id/nav/get_navs_json?code=BISEU
+PD5743,nav_history,batavia: 1 baris NAB <= 0 dari situs dibuang (2026-02-09),https://bpam.co.id/nav/get_navs_json?code=BUFSEU
+PD5536,nav_history,batavia: tidak ditemukan di daftar produk ritel website MI,https://bpam.co.id/produk
+PD5839,nav_history,batavia: tidak ditemukan di daftar produk ritel website MI,https://bpam.co.id/produk
+PD2204,nav_history,batavia: tidak ditemukan di daftar produk ritel website MI,https://bpam.co.id/produk
+PD4445,nav_history,batavia: tidak ditemukan di daftar produk ritel website MI,https://bpam.co.id/produk
+PD246,nav_history,batavia: tidak ditemukan di daftar produk ritel website MI,https://bpam.co.id/produk
+PD3393,nav_history,batavia: tidak ditemukan di daftar produk ritel website MI,https://bpam.co.id/produk
+PD3232,nav_history,batavia: tidak ditemukan di daftar produk ritel website MI,https://bpam.co.id/produk
+PD266,nav_history,batavia: tidak ditemukan di daftar produk ritel website MI,https://bpam.co.id/produk
+PD2029,nav_history,batavia: tidak ditemukan di daftar produk ritel website MI,https://bpam.co.id/produk
+PD3337,nav_history,batavia: tidak ditemukan di daftar produk ritel website MI,https://bpam.co.id/produk
+PD3076,nav_history,batavia: tidak ditemukan di daftar produk ritel website MI,https://bpam.co.id/produk
+PD5787,nav_history,"syailendra: 'Syailendra Russell IdealRatings Top 200 Islamic Technology Index Sharia USD Kelas B' ditolak — NAB situs 1.018 (2026-11-10) vs snapshot 1.0264 (2026-11-10), selisih 0.82%",https://syailendracapital.com/product/reksa-dana-index/syailendra-russell-idealratings-top-200-islamic-technology-index-sharia-usd
+PD5300,nav_history,"syailendra: 'Syailendra Pendapatan Total Return Kelas B' ditolak — NAB situs 1003.5159 (2026-11-11) vs snapshot 1056.7722 (2026-11-11), selisih 5.04%",https://syailendracapital.com/product/reksa-dana-pendapatan-tetap/syailendra-pendapatan-total-return-sptr-kelas-b
+PD3423,nav_history,syailendra: tidak ditemukan di daftar produk ritel website MI,https://syailendracapital.com/produk
+PD2094,nav_history,syailendra: tidak ditemukan di daftar produk ritel website MI,https://syailendracapital.com/produk
+PD5740,nav_history,syailendra: tidak ditemukan di daftar produk ritel website MI,https://syailendracapital.com/produk
+PD4670,nav_history,syailendra: tidak ditemukan di daftar produk ritel website MI,https://syailendracapital.com/produk
+PD5730,nav_history,syailendra: tidak ditemukan di daftar produk ritel website MI,https://syailendracapital.com/produk
+PD4651,nav_history,syailendra: tidak ditemukan di daftar produk ritel website MI,https://syailendracapital.com/produk
+PD3461,nav_history,syailendra: tidak ditemukan di daftar produk ritel website MI,https://syailendracapital.com/produk
+PD4825,nav_history,syailendra: tidak ditemukan di daftar produk ritel website MI,https://syailendracapital.com/produk
+PD3284,nav_history,syailendra: tidak ditemukan di daftar produk ritel website MI,https://syailendracapital.com/produk
+PD3307,nav_history,syailendra: tidak ditemukan di daftar produk ritel website MI,https://syailendracapital.com/produk
+PD3460,nav_history,syailendra: tidak ditemukan di daftar produk ritel website MI,https://syailendracapital.com/produk
+PD2572,nav_history,syailendra: tidak ditemukan di daftar produk ritel website MI,https://syailendracapital.com/produk
+PD3147,nav_history,syailendra: tidak ditemukan di daftar produk ritel website MI,https://syailendracapital.com/produk
+PD4956,nav_history,syailendra: tidak ditemukan di daftar produk ritel website MI,https://syailendracapital.com/produk
+PD2093,nav_history,syailendra: tidak ditemukan di daftar produk ritel website MI,https://syailendracapital.com/produk
+PD3431,nav_history,syailendra: tidak ditemukan di daftar produk ritel website MI,https://syailendracapital.com/produk
+PD2408,nav_history,syailendra: tidak ditemukan di daftar produk ritel website MI,https://syailendracapital.com/produk
+PD2443,nav_history,syailendra: tidak ditemukan di daftar produk ritel website MI,https://syailendracapital.com/produk
+PD5349,nav_history,syailendra: tidak ditemukan di daftar produk ritel website MI,https://syailendracapital.com/produk
+PD5222,nav_history,syailendra: tidak ditemukan di daftar produk ritel website MI,https://syailendracapital.com/produk
+PD2695,nav_history,trimegah: tidak ditemukan di daftar produk ritel website MI,https://www.trimegah-am.com/produk
+PD2690,nav_history,trimegah: tidak ditemukan di daftar produk ritel website MI,https://www.trimegah-am.com/produk
+PD5766,nav_history,trimegah: tidak ditemukan di daftar produk ritel website MI,https://www.trimegah-am.com/produk
+PD2184,nav_history,trimegah: tidak ditemukan di daftar produk ritel website MI,https://www.trimegah-am.com/produk
+PD5450,nav_history,trimegah: tidak ditemukan di daftar produk ritel website MI,https://www.trimegah-am.com/produk
+PD3302,nav_history,trimegah: tidak ditemukan di daftar produk ritel website MI,https://www.trimegah-am.com/produk
+PD3303,nav_history,trimegah: tidak ditemukan di daftar produk ritel website MI,https://www.trimegah-am.com/produk

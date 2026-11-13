@@ -1,0 +1,6 @@
+fund_id,field,reason,sources_tried
+PD4121,nav_history,Pembanding risanb: 1 hari selisih NAB > 0.5% vs sumber resmi (maks -1.57% pada 2023-03-06); NAB resmi tetap dipakai,https://reksadana.risanb.com/csv/nav/RD3170.csv
+PD4748,nav_history,Pembanding risanb: 3 hari selisih NAB > 0.5% vs sumber resmi (maks +1.31% pada 2024-05-16); NAB resmi tetap dipakai,https://reksadana.risanb.com/csv/nav/RD3891.csv
+PD4988,nav_history,Pembanding risanb: 2 hari selisih NAB > 0.5% vs sumber resmi (maks -4.74% pada 2022-09-13); NAB resmi tetap dipakai,https://reksadana.risanb.com/csv/nav/RD4183.csv
+PD5448,nav_history,Pembanding risanb: 27 hari selisih NAB > 0.5% vs sumber resmi (maks -1.73% pada 2026-03-10); NAB resmi tetap dipakai,https://reksadana.risanb.com/csv/nav/RD6712.csv
+PD5628,nav_history,Pembanding risanb: 1 hari selisih NAB > 0.5% vs sumber resmi (maks +inf% pada 2026-06-24); NAB resmi tetap dipakai,https://reksadana.risanb.com/csv/nav/RD9353.csv

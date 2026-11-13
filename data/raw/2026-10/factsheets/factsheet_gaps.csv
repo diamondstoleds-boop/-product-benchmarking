@@ -1,1 +1,41 @@
 fund_id,field,reason,sources_tried
+PD488,factsheet,URL fact sheet belum diisi di config/factsheet_sources.csv,
+PD2488,factsheet,URL fact sheet belum diisi di config/factsheet_sources.csv,
+PD512,factsheet,URL fact sheet belum diisi di config/factsheet_sources.csv,
+PD1234,factsheet,URL fact sheet belum diisi di config/factsheet_sources.csv,
+PD2058,factsheet,URL fact sheet belum diisi di config/factsheet_sources.csv,
+PD1251,factsheet,URL fact sheet belum diisi di config/factsheet_sources.csv,
+PD1255,factsheet,URL fact sheet belum diisi di config/factsheet_sources.csv,
+PD4751,factsheet,URL fact sheet belum diisi di config/factsheet_sources.csv,
+PD4898,factsheet,URL fact sheet belum diisi di config/factsheet_sources.csv,
+PD490,factsheet,URL fact sheet belum diisi di config/factsheet_sources.csv,
+PD516,factsheet,URL fact sheet belum diisi di config/factsheet_sources.csv,
+PD1235,factsheet,URL fact sheet belum diisi di config/factsheet_sources.csv,
+PD1256,factsheet,URL fact sheet belum diisi di config/factsheet_sources.csv,
+PD2052,factsheet,URL fact sheet belum diisi di config/factsheet_sources.csv,
+PD5853,factsheet,URL fact sheet belum diisi di config/factsheet_sources.csv,
+PD4875,factsheet,URL fact sheet belum diisi di config/factsheet_sources.csv,
+PD1245,factsheet,URL fact sheet belum diisi di config/factsheet_sources.csv,
+PD4284,redemption_fee,Tidak ditemukan pola di fact sheet,https://www.bpam.co.id/userfiles/uploads/files/FFS-BSEI-ID.pdf
+PD1934,subscription_fee,Tidak ditemukan pola di fact sheet,https://api.schroders.com/document-store/PTISIMI-Reksa-Dana-Schroder-Dana-Likuid-Acc-FMR-IDEN.pdf
+PD1934,redemption_fee,Tidak ditemukan pola di fact sheet,https://api.schroders.com/document-store/PTISIMI-Reksa-Dana-Schroder-Dana-Likuid-Acc-FMR-IDEN.pdf
+PD1106,factsheet,"Fact sheet (scan) berposisi 2026-09-30, bukan 2026-10 — tidak dipakai",https://www.mandiri-investasi.co.id/ftp/ffs/id/MIPU-A.pdf
+PD75,factsheet,"Fact sheet berposisi 2026-07-31, bukan 2026-10 — tidak dipakai",https://www.bca.co.id/-/media/files/others/investasi/ffs/ashmore-dana-obligasi-nusantara.pdf
+PD3432,factsheet,"Fact sheet berposisi 2026-07-31, bukan 2026-10 — tidak dipakai",https://www.bca.co.id/-/media/files/others/investasi/ffs/ashmore-dana-obligasi-unggulan-nusantara.pdf
+PD507,factsheet,"Fact sheet berposisi 2026-07-31, bukan 2026-10 — tidak dipakai",https://www.bca.co.id/-/media/files/others/investasi/ffs/bnp-paribas-prima-ii-kelas-rk1.pdf
+PD1093,factsheet,"Fact sheet (scan) berposisi 2026-09-30, bukan 2026-10 — tidak dipakai",https://www.mandiri-investasi.co.id/ftp/ffs/id/MIDU-A.pdf
+PD80,factsheet,"Fact sheet berposisi 2026-07-31, bukan 2026-10 — tidak dipakai",https://www.bca.co.id/-/media/files/others/investasi/ffs/ashmore-dana-usd-nusantara.pdf
+PD508,factsheet,"Fact sheet berposisi 2026-07-31, bukan 2026-10 — tidak dipakai",https://www.bca.co.id/-/media/files/others/investasi/ffs/bnp-paribas-prima-usd-kelas-rk1.pdf
+PD934,factsheet,"Fact sheet (scan) berposisi 2026-09-30, bukan 2026-10 — tidak dipakai",https://www.mandiri-investasi.co.id/ftp/ffs/id/IDAMAN-A.pdf
+PD1261,factsheet,"Fact sheet berposisi 2026-07-31, bukan 2026-10 — tidak dipakai",https://www.bca.co.id/-/media/files/others/investasi/ffs/manulife-usd-fixed-income-kelas-a.pdf
+PD74,factsheet,"Fact sheet berposisi 2026-07-31, bukan 2026-10 — tidak dipakai",https://www.bca.co.id/-/media/files/others/investasi/ffs/ashmore-dana-ekuitas-nusantara.pdf
+PD76,factsheet,"Fact sheet berposisi 2026-07-31, bukan 2026-10 — tidak dipakai",https://www.bca.co.id/-/media/files/others/investasi/ffs/ashmore-dana-progresif-nusantara.pdf
+PD3784,factsheet,"Fact sheet berposisi 2026-07-31, bukan 2026-10 — tidak dipakai",https://www.bca.co.id/-/media/files/others/investasi/ffs/ashmore-saham-dinamis-nusantara.pdf
+PD487,factsheet,"Fact sheet berposisi 2026-07-31, bukan 2026-10 — tidak dipakai",https://www.bca.co.id/-/media/files/others/investasi/ffs/bnp-paribas-ekuitas.pdf
+PD505,factsheet,"Fact sheet berposisi 2026-07-31, bukan 2026-10 — tidak dipakai",https://www.bca.co.id/-/media/files/others/investasi/ffs/bnp-paribas-pesona.pdf
+PD2112,factsheet,"Fact sheet berposisi 2026-07-31, bukan 2026-10 — tidak dipakai",https://www.bca.co.id/-/media/files/others/investasi/ffs/bnp-paribas-pesona-syariah.pdf
+PD3946,factsheet,"Fact sheet berposisi 2026-07-31, bukan 2026-10 — tidak dipakai",https://www.bca.co.id/-/media/files/others/investasi/ffs/bnp-paribas-sri-kehati.pdf
+PD2231,factsheet,"Fact sheet berposisi 2026-07-31, bukan 2026-10 — tidak dipakai",https://www.bca.co.id/-/media/files/others/investasi/ffs/bnp-paribas-cakra-syariah-usd-kelas-rk1.pdf
+PD4446,factsheet,"Fact sheet berposisi 2026-07-31, bukan 2026-10 — tidak dipakai",https://www.bca.co.id/-/media/files/others/investasi/ffs/bnp-paribas-greater-china-equity-syariah-usd-kelas-rk1.pdf
+PD2351,factsheet,"Fact sheet (scan) berposisi 2026-09-30, bukan 2026-10 — tidak dipakai",https://www.mandiri-investasi.co.id/ftp/ffs/id/MGSED-A.pdf
+PD2269,factsheet,"Fact sheet berposisi 2026-07-31, bukan 2026-10 — tidak dipakai",https://www.bca.co.id/-/media/files/others/investasi/ffs/manulife-saham-syariah-asia-pasifik-dollar-as.pdf

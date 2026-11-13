@@ -1,0 +1,59 @@
+fund_id,risanb_id,fund_name,status,tanggal_sama,selisih_median_pct,selisih_maks_pct,hari_di_atas_toleransi
+PD1777,RD1365,TRIM Syariah Berimbang,dibandingkan,1200.0,0.0,0.0,0.0
+PD1778,RD1366,TRIM Syariah Saham Kelas A,dibandingkan,1194.0,0.0,0.0,0.0
+PD2080,RD1671,Syailendra Balanced Opportunity Fund Kelas A,dibandingkan,1200.0,0.0,0.0,0.0
+PD2095,RD1694,Syailendra Dana Kas,dibandingkan,1200.0,0.0,0.0,0.0
+PD2098,RD1698,Syailendra Equity Opportunity Fund Kelas A,dibandingkan,1200.0,0.0,0.0,0.0
+PD2099,RD1700,Syailendra Fixed Income Fund Kelas A,dibandingkan,1200.0,0.0,0.0174,0.0
+PD2103,RD1703,SYAILENDRA LIBERTY FUND,dibandingkan,1200.0,0.0,0.0,0.0
+PD2127,RD1754,TRAM ALPHA,dibandingkan,1200.0,0.0,0.0,0.0
+PD2129,RD1755,TRAM Consumption Plus Kelas A,dibandingkan,1199.0,0.0,0.0,0.0
+PD2135,RD3829,TRAM PUNDI KAS 2,dibandingkan,906.0,0.0,0.0,0.0
+PD2140,RD1761,TRAM Strategic Plus Kelas A,dibandingkan,1197.0,0.0,0.0,0.0
+PD2159,RD1763,TRIM Dana Tetap 2 Kelas A,dibandingkan,1194.0,0.0,0.0,0.0
+PD2161,RD1764,TRIM Kapital,dibandingkan,1197.0,0.0,0.0,0.0
+PD2162,RD1765,TRIM Kapital Plus,dibandingkan,1199.0,0.0,0.0,0.0
+PD2164,RD1766,TRIM Kas 2 Kelas A,dibandingkan,1197.0,0.0,0.0,0.0
+PD2166,RD1767,TRIM KOMBINASI 2,dibandingkan,1200.0,0.0,0.0,0.0
+PD2180,RD1770,TRIMEGAH BHAKTI BANGSA,dibandingkan,1200.0,0.0,0.0,0.0
+PD2399,BRK2226,TRIMEGAH DANA TETAP NUSANTARA,dibandingkan,1200.0,0.0,0.0,0.0
+PD241,RD205,Batavia Dana Kas Maxima,dibandingkan,1199.0,0.0,0.0,0.0
+PD244,RD206,BATAVIA DANA LIKUID,dibandingkan,1207.0,0.0,0.0,0.0
+PD252,RD214,Batavia Dana Obligasi Ultima,dibandingkan,1207.0,0.0,0.0,0.0
+PD253,RD216,Batavia Dana Saham,dibandingkan,1210.0,0.0,0.0001,0.0
+PD255,RD217,Batavia Dana Saham Optimal,dibandingkan,1207.0,0.0,0.0,0.0
+PD257,RD201,BATAVIA DANA DINAMIS,dibandingkan,1203.0,0.0,0.0,0.0
+PD2950,RD1710,Syailendra Pendapatan Tetap Premium Kelas A,dibandingkan,1200.0,0.0,0.0,0.0
+PD3222,BRK2708,Trimegah Dana Tetap Prima,dibandingkan,1200.0,0.0,0.0,0.0
+PD3334,RD1715,Syailendra Sharia Money Market Fund Kelas A,dibandingkan,1200.0,0.0,0.0027,0.0
+PD3338,BRK2885,Trimegah Saham Nusantara,dibandingkan,1200.0,0.0,0.0,0.0
+PD3342,RD223,Batavia Obligasi Negara Indonesia,dibandingkan,1174.0,0.0,0.0,0.0
+PD370,RD319,BATAVIA USD BALANCED ASIA,dibandingkan,1203.0,0.0,0.0,0.0
+PD3723,BRK3244,Syailendra MSCI Indonesia Value Index Fund Kelas A,dibandingkan,1200.0,0.0,0.0,0.0
+PD4094,RD2045,Batavia Sri Kehati ETF,dibandingkan,926.0,0.0,0.0001,0.0
+PD4121,RD3170,Trimegah Balanced Absolute Strategy Kelas A,dibandingkan,1199.0,0.0,1.5681,1.0
+PD4147,RD3195,Trimegah Fixed Income Plan,dibandingkan,1200.0,0.0,0.0439,0.0
+PD4284,RD3348,Batavia Saham ESG Impact,dibandingkan,1208.0,0.0,0.0,0.0
+PD4406,RD3480,Trimegah Dana Tetap Syariah Kelas A,dibandingkan,1200.0,0.0,0.0032,0.0
+PD4582,RD3692,Trimegah Dana Obligasi Nusantara,dibandingkan,1083.0,0.0,0.0,0.0
+PD4629,RD3738,Trimegah Obligasi Nusantara,dibandingkan,1200.0,0.0,0.0,0.0
+PD4748,RD3891,Batavia Global ESG Sharia Equity USD,dibandingkan,1201.0,0.0,1.3064,3.0
+PD4810,RD3952,Trimegah Pundi Kas 11,dibandingkan,1200.0,0.0,0.0,0.0
+PD4922,RD4057,Batavia Dana Kas Syariah Kelas A,dibandingkan,470.0,0.0,0.0,0.0
+PD4929,BRK4475,Batavia China Sharia Equity USD,dibandingkan,942.0,0.0,0.1767,0.0
+PD4947,RD4089,Batavia Disruptive Equity,dibandingkan,1175.0,0.0,0.0,0.0
+PD4988,RD4183,Batavia Technology Sharia Equity USD,dibandingkan,1118.0,0.0,4.7368,2.0
+PD5102,RD5673,Batavia USD Bond Fund,dibandingkan,819.0,0.0,0.0,0.0
+PD5121,RD5725,Trimegah Balanced Absolute Strategy Nusantara,dibandingkan,924.0,0.0,0.0,0.0
+PD5131,RD5747,Trimegah Balanced Absolute Strategy Low Volatility,dibandingkan,872.0,0.0,0.0,0.0
+PD5207,RD5995,Trimegah Fixed Income Plan Syariah Kelas A,dibandingkan,818.0,0.0,0.001,0.0
+PD5266,RD6170,Syailendra Alpha Focus Equity Fund Kelas A,dibandingkan,758.0,0.0,0.0,0.0
+PD5336,RD6323,Batavia Index PEFINDO I GRADE,dibandingkan,684.0,0.0,0.0,0.0
+PD5365,RD6414,Syailendra Sharia Fixed Income Fund Kelas A,dibandingkan,652.0,0.0,0.0004,0.0
+PD5442,RD6698,Batavia Pendapatan Tetap Optimal Syariah,dibandingkan,550.0,0.0,0.0,0.0
+PD5448,RD6712,Batavia India Sharia Equity USD,dibandingkan,260.0,0.0,1.7282,27.0
+PD5628,RD9353,Batavia Index IDX Pefindo Prime Bank Kelas A,dibandingkan,364.0,0.0,inf,1.0
+PD5743,,Batavia US Franchise Sharia Equity USD,tidak cocok di indeks risanb,,,,
+PD5779,RD10000,Batavia USD Money Market,dibandingkan,236.0,0.0,0.0,0.0
+PD5899,RD10476,TRIM Kas USD,dibandingkan,139.0,0.0,0.0199,0.0
+PD5996,RD11056,Batavia Gold Sharia Equity USD,dibandingkan,38.0,0.0,0.0,0.0

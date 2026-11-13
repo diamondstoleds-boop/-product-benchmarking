@@ -115,13 +115,15 @@ def annualize(total_return, years):
     return (1 + total_return) ** (1 / years) - 1
 
 
-def compute_metrics(D, row, ledger, r12_pct):
+def compute_metrics(D, row, ledger, r12_pct, configured):
     fid, ccy, cat = row["fund_id"], row["currency"], row["category"]
     m, why = {}, {}
     src = D.nav_src.get(fid, "")
     as_of = D.end.date().isoformat()
 
     def put(name, value, reason=None, url=None, asof=None):
+        if name not in configured:          # metrik tidak ada di scoring.yaml -> tidak dihitung/dicatat
+            return
         if value is None or (isinstance(value, float) and (math.isnan(value) or math.isinf(value))):
             m[name] = np.nan
             why[name] = reason or "tidak tersedia"
@@ -229,7 +231,7 @@ def compute_metrics(D, row, ledger, r12_pct):
     u12, _ = D.hist_num(fid, "units", shift_period(D.period, -12))
     put("unit_trend_1y", None if u0 is None or not u12 else u0 / u12 - 1, "Unit 12 bulan lalu tidak tersedia")
 
-    # F. Biaya
+    # Biaya (hanya bila metriknya terdaftar di scoring.yaml)
     for k in ("mgmt_fee", "subscription_fee", "redemption_fee", "total_expense"):
         v, r = D.num(fid, k)
         put(k, v, "Tidak tersedia di fact sheet/prospektus", r.source_url if r is not None else None,
@@ -372,9 +374,10 @@ def main():
     uni = D.uni.copy()
     r12_pct = rolling12_percentiles(D, uni, cfg)
 
+    configured = {m for cat in cfg["peer_groups"]["categories"] for ms in metric_spec(cfg, cat).values() for m in ms}
     recs, reasons = [], {}
     for _, row in uni.iterrows():
-        m, why = compute_metrics(D, row, ledger, r12_pct)
+        m, why = compute_metrics(D, row, ledger, r12_pct, configured)
         recs.append({"fund_id": row["fund_id"], **m})
         reasons[row["fund_id"]] = why
     met = pd.DataFrame(recs).set_index("fund_id")
@@ -397,6 +400,9 @@ def main():
     for p in pillars:
         df[p] = np.nan
 
+    full_cov = na_cfg.get("min_peer_metric_coverage", 0)
+    ind_cov = min(na_cfg.get("indicative_min_peer_metric_coverage", full_cov), full_cov)
+    indicative = pd.Series(False, index=df.index)   # produk yang skornya memakai metrik berstatus indikatif
     for pg, idx in df.groupby("peer_group").groups.items():
         g = df.loc[idx]
         cat = g["category"].iloc[0]
@@ -409,7 +415,17 @@ def main():
             for mname, s in metrics.items():
                 if s["direction"] == "info" or mname not in g:
                     continue
+                peer_cov = g.loc[ipool, mname].notna().mean() if ipool.any() else 0.0
+                if peer_cov < ind_cov:
+                    if peer_cov > 0:
+                        ledger.gap("*", mname, f"{pg}: hanya {peer_cov:.0%} peer pool punya data (< "
+                                   f"{ind_cov:.0%}); percentile tidak dihitung")
+                    continue
                 pct = pct_rank(g[mname].astype(float), ipool, s["direction"] == "higher")
+                if peer_cov < full_cov:
+                    ledger.gap("*", mname, f"{pg}: hanya {peer_cov:.0%} peer pool punya data (< {full_cov:.0%}); "
+                               f"percentile dihitung sebagai INDIKATIF")
+                    indicative.loc[idx] |= pct.notna()
                 df.loc[idx, f"{mname}_pct"] = pct.round(1)
                 df.loc[idx, f"{mname}_q"] = pct.map(quartile)
                 w = s.get("weight", 0)
@@ -451,11 +467,12 @@ def main():
                     df.loc[i, "stars"] = stars_for((better + eq / 2 + 0.5) / (n + 1), st["distribution"])
             else:
                 status = "Dirating"
-            if status != "Dirating" and not status.startswith("Indikatif"):
+            if status != "Tidak dirating (data tidak cukup)" and indicative[i] and not status.startswith(st["unrated_label"]):
+                status += " (indikatif – cakupan data peer < 50%)"
+            if not status.startswith(("Dirating", "Indikatif")):
                 df.loc[i, "stars"] = np.nan
             df.loc[i, "rating_status"] = status
-            if df.loc[i, "small_peer_group"] == "Y" and status in ("Dirating",) or (
-                    df.loc[i, "small_peer_group"] == "Y" and status.startswith("Indikatif")):
+            if df.loc[i, "small_peer_group"] == "Y" and status.startswith(("Dirating", "Indikatif")):
                 df.loc[i, "rating_status"] = status + " – " + cfg["peer_groups"]["small_group_label"]
 
     # gaps per metrik (hanya produk OCBC + peer pool)
@@ -463,12 +480,14 @@ def main():
         for mname, reason in why.items():
             ledger.gap(fid, mname, reason)
 
+    df["indicative_peer_coverage"] = np.where(indicative, "Y", "N")
     df["as_of_date"] = D.end.date().isoformat()
     df = df.rename(columns={"_track_months": "track_record_months", "_aum_change_6m": "aum_change_6m"})
     id_cols = ["fund_name", "mi", "peer_group", "category", "currency", "ocbc_distributed", "syariah",
                "index_flag", "etf_flag", "below_aum_threshold", "in_peer_pool", "share_class_role",
                "small_peer_group", "peer_pool_size", "launch_date", "track_record_months", "as_of_date"]
-    head = ["rating_status", "stars", "total_score", "total_coverage", "total_pct", "total_q"] + pillars
+    head = ["rating_status", "indicative_peer_coverage", "stars", "total_score", "total_coverage", "total_pct",
+            "total_q"] + pillars
     metric_cols = []
     for mname in all_metrics:
         metric_cols += [mname, f"{mname}_pct", f"{mname}_q"]
@@ -484,8 +503,10 @@ def main():
     srcs = pd.concat([x for x in [cs, pd.DataFrame(ledger.sources)] if x is not None and len(x)])
     srcs.drop_duplicates(["fund_id", "field"], keep="last").to_csv(od / "sources.csv", index=False)
     gaps = [read_csv_if(raw_dir(args.period) / "raw_data_gaps.csv"),
+            read_csv_if(raw_dir(args.period) / "fetch_data_gaps.csv"),
+            read_csv_if(raw_dir(args.period) / "crosscheck_gaps.csv"),
             read_csv_if(clean_dir(args.period) / "clean_data_gaps.csv"), pd.DataFrame(ledger.gaps)]
-    g = pd.concat([x.assign(stage=s) for x, s in zip(gaps, ["collect", "clean", "score"])
+    g = pd.concat([x.assign(stage=s) for x, s in zip(gaps, ["collect", "fetch_mi_nav", "clean", "score"])
                    if x is not None and len(x)])
     g.to_csv(od / "data_gaps.csv", index=False)
     print(f"scores.csv: {len(out)} baris | dirating: {(out['rating_status'].str.startswith('Dirating')).sum()} "

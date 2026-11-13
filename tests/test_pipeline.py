@@ -88,16 +88,22 @@ class PipelineTest(unittest.TestCase):
               ("PD3", "event_fee_change", "Y: fee turun dari 2% ke 1.5%", URL_MI, "2030-12-31"),
               ("PD20", "benchmark_series", "MSCI_TEST", URL_MI, "2030-12-31"),
               ("PD99", "mgmt_fee", "1.0", URL_MI, "2030-12-31"),                   # fund_id tak dikenal
-              ("PD4", "mgmt_fee", "1.0", "https://contoh-tidak-jelas.com/x", "2030-12-31")]  # domain ditolak
+              ("PD4", "mgmt_fee", "1.0", "https://contoh-tidak-jelas.com/x", "2030-12-31"),  # domain ditolak
+              ("PD5", "mgmt_fee", "1.25", "upload:FFS PD5 Des.pdf", "2030-12-31"),   # file unggahan dashboard
+              ("PD6", "mgmt_fee", "1.0", "upload:tidak-ada.pdf", "2030-12-31")]      # file unggahan tak ada -> ditolak
+        (raw / "factsheet_uploads").mkdir()
+        (raw / "factsheet_uploads" / "FFS PD5 Des.pdf").write_bytes(b"%PDF-1.4 test")
         pd.DataFrame(fs, columns=["fund_id", "field", "value", "source_url", "as_of_date"]).to_csv(
             raw / "factsheet.csv", index=False)
 
-        for step in ("build_universe.py", "collect.py", "clean.py", "score.py", "report.py"):
+        for step in ("build_universe.py", "collect.py", "clean.py", "score.py", "report.py", "dashboard.py"):
             run(step, root)
         cls.s = pd.read_csv(root / "data" / PERIOD / "scores.csv", dtype={"fund_id": str}).set_index("fund_id")
         cls.report = (root / "reports" / f"{PERIOD}.md").read_text()
+        cls.dashboard = (root / "reports" / f"{PERIOD}.html").read_text()
         cls.sources = pd.read_csv(root / "data" / PERIOD / "sources.csv")
         cls.gaps = pd.read_csv(root / "data" / PERIOD / "data_gaps.csv")
+        cls.fields = pd.read_csv(root / "data" / PERIOD / "clean" / "fields.csv", dtype={"fund_id": str})
         cls.funds = pd.read_csv(root / "config/funds.csv", dtype=str)
 
     @classmethod
@@ -134,6 +140,26 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(g.loc[best, "vol_3y_q"], 1)
         self.assertEqual(g.loc[g["ret_3y_ann"].idxmax(), "ret_3y_ann_pct"], 1.0)
 
+    def test_indicative_peer_coverage(self):
+        # cakupan penuh -> rating biasa (tanpa label indikatif)
+        self.assertEqual(set(self.s["indicative_peer_coverage"]), {"N"})
+        # cakupan di bawah ambang penuh (ambang dinaikkan ke 101%) -> metrik tetap diranking, status INDIKATIF
+        alt = Path(tempfile.mkdtemp())
+        try:
+            shutil.copytree(self.tmp, alt, dirs_exist_ok=True)
+            y = (alt / "config/scoring.yaml").read_text()
+            y = y.replace("min_peer_metric_coverage: 0.50", "min_peer_metric_coverage: 1.01", 1)
+            (alt / "config/scoring.yaml").write_text(y)
+            run("score.py", alt)
+            s2 = pd.read_csv(alt / "data" / PERIOD / "scores.csv", dtype={"fund_id": str}).set_index("fund_id")
+            rated = s2[s2["stars"].notna()]
+            self.assertGreater(len(rated), 0)
+            self.assertTrue(rated["rating_status"].str.contains("indikatif").all())
+            self.assertEqual(set(rated["indicative_peer_coverage"]), {"Y"})
+            self.assertTrue((s2["stars"].fillna(0) == self.s["stars"].fillna(0)).all())   # ranking sama, hanya label
+        finally:
+            shutil.rmtree(alt, ignore_errors=True)
+
     def test_star_distribution(self):
         g = self.s[(self.s["peer_group"] == "Saham-IDR") & (self.s["rating_status"] == "Dirating")]
         counts = g["stars"].value_counts().to_dict()
@@ -164,8 +190,11 @@ class PipelineTest(unittest.TestCase):
         self.assertFalse(pd.isna(row["beta"]))  # beta vs benchmark_series MSCI_TEST
 
     def test_factsheet_priority_and_rejection(self):
-        self.assertEqual(self.s.loc["PD3", "mgmt_fee"], 1.5)    # fact sheet MI mengalahkan Pasardana
-        self.assertEqual(self.s.loc["PD4", "mgmt_fee"], 2.0)    # domain tak jelas ditolak -> Pasardana
+        fee = self.fields[self.fields["field"] == "mgmt_fee"].set_index("fund_id")["value"].astype(float)
+        self.assertEqual(fee["PD3"], 1.5)    # fact sheet MI mengalahkan Pasardana
+        self.assertEqual(fee["PD4"], 2.0)    # domain tak jelas ditolak -> Pasardana
+        self.assertEqual(fee["PD5"], 1.25)   # fact sheet unggahan (upload:<nama file>) diterima & diprioritaskan
+        self.assertEqual(fee["PD6"], 2.0)    # rujukan unggahan tanpa file -> ditolak
         self.assertTrue((self.gaps["reason"].str.contains("di luar allowlist")).any())
 
     def test_every_number_has_source(self):
@@ -185,6 +214,20 @@ class PipelineTest(unittest.TestCase):
             self.assertIn(h, self.report)
         self.assertIn("🔷 **Saham Test 3**", self.report)
         self.assertIn("Perubahan fee", self.report)   # event watchlist dari fact sheet
+
+    def test_fee_not_scored(self):
+        self.assertNotIn("F_biaya", self.s.columns)
+        self.assertNotIn("mgmt_fee", self.s.columns)
+
+    def test_dashboard_embeds_scores(self):
+        self.assertNotIn("/*__DATA__*/null", self.dashboard)
+        start = self.dashboard.index("const D = ") + len("const D = ")
+        data = json.JSONDecoder().raw_decode(self.dashboard[start:])[0]
+        f = {x["id"]: x for x in data["funds"]}
+        self.assertEqual(len(f), len(self.s))
+        self.assertEqual(f["PD3"]["ocbc"], 2)
+        self.assertAlmostEqual(f["PD5"]["m"]["ret_3y_ann"][0], self.s.loc["PD5", "ret_3y_ann"], places=4)
+        self.assertIn("Internal use only", self.dashboard)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,17 @@
+{
+  "RF_USD": {
+    "2021": "251 baris",
+    "2022": "249 baris",
+    "2023": "250 baris",
+    "2024": "250 baris",
+    "2025": "249 baris",
+    "2026": "216 baris",
+    "rentang": "2021-01-04 s.d. 2026-10-30"
+  },
+  "RF_IDR": {
+    "lelang_spn03": 61,
+    "bulan": 69,
+    "bulan_dibawa_ke_depan": 27,
+    "rentang": "2021-02-28 s.d. 2026-10-31"
+  }
+}

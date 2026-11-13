@@ -6,5 +6,7 @@ Kolom `series,date,value,source_url`.
 - `IHSG`: level indeks akhir bulan (untuk beta Saham-IDR).
 - Benchmark resmi produk / MSCI: pakai nama seri bebas (mis. `MSCI_ACAXJ_USD`), lalu
   rujuk dari factsheet.csv field `benchmark_series`.
-- Catatan jaringan (2026-11-12): djppr.kemenkeu.go.id, bi.go.id, home.treasury.gov, msci.com
-  ditolak proxy. Isi dari sumber resmi yang diizinkan, atau tambahkan host ke allowlist.
+- `RF_USD` diisi otomatis oleh scripts/fetch_market.py ke market/rf_usd.csv (US Treasury, CSV resmi);
+  tidak perlu diisi di sini.
+- Catatan jaringan (2026-11-12): djppr.kemenkeu.go.id bisa diakses tetapi belum ada unduhan data resmi
+  yang terdokumentasi (RF_IDR diisi manual); idx.co.id HTTP 403; msci.com diblokir.

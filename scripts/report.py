@@ -40,6 +40,11 @@ def stars(v):
     return "★" * int(v) if pd.notna(v) else "–"
 
 
+def stars_cell(r):
+    """Bintang + penanda bila rating indikatif (cakupan data peer < ambang penuh)."""
+    return stars(r["stars"]) + (" ⁱ" if pd.notna(r["stars"]) and r.get("indicative_peer_coverage") == "Y" else "")
+
+
 def short_mi(mi):
     return str(mi).replace(", PT", "").replace("PT ", "").strip()
 
@@ -84,13 +89,13 @@ def peer_group_section(g, cfg, metrics_order):
     if not has_total:
         lines += ["*Skor total belum dapat dihitung (cakupan data < ambang); urutan berdasarkan AUM.*", ""]
     rank_map = {fid: i + 1 for i, fid in enumerate(pool["fund_id"])} if has_total else {}
-    pcols = list(PILLAR_LABEL)
-    hdr = ["#", "Produk", "MI", "AUM", "Skor", "★", "Q", "Status"] + [PILLAR_LABEL[p].split()[0] for p in pcols]
+    pcols = list(cfg["pillars"])
+    hdr = ["#", "Produk", "MI", "AUM", "Skor", "★", "Q", "Status"] + [PILLAR_LABEL.get(p, p).split()[0] for p in pcols]
     lines.append("| " + " | ".join(hdr) + " |")
     lines.append("|" + "---|" * len(hdr))
     for _, r in show.iterrows():
         cells = [str(rank_map.get(r["fund_id"], "–")), name_cell(r), short_mi(r["mi"]),
-                 fmt_aum(r["aum_latest"], r["currency"]), fmt(r["total_score"]), stars(r["stars"]),
+                 fmt_aum(r["aum_latest"], r["currency"]), fmt(r["total_score"]), stars_cell(r),
                  f"Q{int(r['total_q'])}" if pd.notna(r["total_q"]) else "–", r["rating_status"]]
         cells += [fmt(r[p], 0) for p in pcols]
         lines.append("| " + " | ".join(cells) + " |")
@@ -107,6 +112,36 @@ def peer_group_section(g, cfg, metrics_order):
         lines.append("| " + name_cell(r) + " | " + " | ".join(q(r[f"{m}_q"]) for m in mcols) + " |")
     lines.append("")
     return lines
+
+
+def compute_watchlist(P, cfg, oc, prev1, prev2):
+    """Pemicu watchlist produk OCBC (aturan di scoring.yaml) -> list (row, alasan, detail)."""
+    wl = []
+    wl_cfg = cfg["watchlist"]
+    can_q4 = prev1 is not None and prev2 is not None
+    can_star = prev1 is not None
+    for _, r in oc.iterrows():
+        fid = r["fund_id"]
+        if can_q4:
+            qs = [r["total_q"]] + [p.set_index("fund_id")["total_q"].get(fid, np.nan) for p in (prev1, prev2)]
+            if all(pd.notna(x) and int(x) == 4 for x in qs):
+                wl.append((r, "Q4 skor total 3 bulan berturut-turut", ""))
+        if can_star:
+            ps = prev1.set_index("fund_id")["stars"].get(fid, np.nan)
+            if pd.notna(ps) and pd.notna(r["stars"]) and ps - r["stars"] >= wl_cfg["star_drop_min"]:
+                wl.append((r, f"Turun {int(ps - r['stars'])} bintang", f"{stars(ps)} → {stars(r['stars'])}"))
+        if pd.notna(r["aum_change_6m"]) and r["aum_change_6m"] < -wl_cfg["aum_drop_pct_6m"] / 100:
+            wl.append((r, "AUM turun > 25% dalam 6 bulan", f"{r['aum_change_6m']:.1%}"))
+    fs = read_csv_if(raw_dir(P) / "factsheet.csv", dtype=str)
+    if fs is not None:
+        ev = fs[fs["field"].str.startswith("event_") & fs["value"].str.upper().str.startswith("Y")]
+        for _, e in ev.iterrows():
+            r = oc[oc["fund_id"] == e["fund_id"]]
+            if len(r):
+                wl.append((r.iloc[0], {"event_mi_change": "Perubahan MI", "event_fee_change": "Perubahan fee",
+                                       "event_policy_change": "Perubahan kebijakan"}.get(e["field"], e["field"]),
+                           f"{e['value']} ([sumber]({e['source_url']}), {e['as_of_date']})"))
+    return wl
 
 
 def main():
@@ -136,31 +171,11 @@ def main():
                     metrics_order.append(m)
 
     # ---------------- watchlist
-    wl = []
-    wl_cfg = cfg["watchlist"]
+    wl = compute_watchlist(P, cfg, oc, prev1, prev2)
     can_q4 = prev1 is not None and prev2 is not None
     can_star = prev1 is not None
-    for _, r in oc.iterrows():
-        fid = r["fund_id"]
-        if can_q4:
-            qs = [r["total_q"]] + [p.set_index("fund_id")["total_q"].get(fid, np.nan) for p in (prev1, prev2)]
-            if all(pd.notna(x) and int(x) == 4 for x in qs):
-                wl.append((r, "Q4 skor total 3 bulan berturut-turut", ""))
-        if can_star:
-            ps = prev1.set_index("fund_id")["stars"].get(fid, np.nan)
-            if pd.notna(ps) and pd.notna(r["stars"]) and ps - r["stars"] >= wl_cfg["star_drop_min"]:
-                wl.append((r, f"Turun {int(ps - r['stars'])} bintang", f"{stars(ps)} → {stars(r['stars'])}"))
-        if pd.notna(r["aum_change_6m"]) and r["aum_change_6m"] < -wl_cfg["aum_drop_pct_6m"] / 100:
-            wl.append((r, "AUM turun > 25% dalam 6 bulan", f"{r['aum_change_6m']:.1%}"))
+    wl_cfg = cfg["watchlist"]
     fs = read_csv_if(raw_dir(P) / "factsheet.csv", dtype=str)
-    if fs is not None:
-        ev = fs[fs["field"].str.startswith("event_") & fs["value"].str.upper().str.startswith("Y")]
-        for _, e in ev.iterrows():
-            r = oc[oc["fund_id"] == e["fund_id"]]
-            if len(r):
-                wl.append((r.iloc[0], {"event_mi_change": "Perubahan MI", "event_fee_change": "Perubahan fee",
-                                       "event_policy_change": "Perubahan kebijakan"}.get(e["field"], e["field"]),
-                           f"{e['value']} ([sumber]({e['source_url']}), {e['as_of_date']})"))
     aum6_ok = oc["aum_change_6m"].notna().sum()
 
     # ---------------- gap panel
@@ -198,8 +213,11 @@ def main():
     ]
     if len(oc_rated):
         dist = oc_rated["stars"].value_counts().sort_index(ascending=False)
+        n_ind = int((oc_rated.get("indicative_peer_coverage", pd.Series(dtype=str)) == "Y").sum())
         exec_pts.append("**Rating produk OCBC:** " + ", ".join(f"{int(k)}★ = {v}" for k, v in dist.items())
-                        + f" (dari {len(oc)} produk; sisanya belum/tidak dirating).")
+                        + f" (dari {len(oc)} produk; sisanya belum/tidak dirating)."
+                        + (f" **{n_ind} di antaranya INDIKATIF** (ⁱ) — cakupan data NAB peer < 50%, ranking hanya "
+                           f"terhadap peer yang datanya tersedia." if n_ind else ""))
     else:
         exec_pts.append(f"**Rating:** belum ada produk yang dapat dirating bulan ini — skor total butuh cakupan "
                         f"data ≥ {cfg['na_policy']['total_min_weight_coverage']:.0%} bobot pilar, sedangkan NAB "
@@ -209,9 +227,9 @@ def main():
         exec_pts.append(f"**Kekuatan:** {len(q1)} produk OCBC di Q1 skor total peer group-nya, mis. "
                         + ", ".join(q1.sort_values("total_score", ascending=False)["fund_name"].head(3)) + ".")
     else:
-        fee_q = oc["F_biaya"].notna().sum()
-        exec_pts.append(f"**Pilar yang sudah terbaca:** biaya (fee maksimum prospektus) untuk {fee_q} produk OCBC, "
-                        f"AUM & kualitas MI dari snapshot Pasardana; pilar kinerja/risiko/konsistensi menunggu NAB historis.")
+        read = [PILLAR_LABEL.get(k, k) for k in cfg["pillars"] if k in oc and oc[k].notna().any()]
+        exec_pts.append(f"**Pilar yang sudah terbaca:** {', '.join(read) or 'belum ada'} (dari snapshot Pasardana); "
+                        f"pilar kinerja/risiko/konsistensi menunggu NAB historis.")
     exec_pts.append(f"**Watchlist:** {len(wl)} pemicu pada produk OCBC"
                     + ("" if can_q4 else " (aturan Q4 3 bulan & turun bintang belum bisa dievaluasi: riwayat skor < 3 bulan)")
                     + ".")
@@ -229,8 +247,8 @@ def main():
 
     L += ["## 2. Ranking & quartile heatmap per peer group", "",
           f"Tabel menampilkan {TOP_N} teratas peer pool + semua produk OCBC. Flag: `S` syariah, `I` index fund, "
-          "`E` ETF. Kolom A–H = skor pilar (0–100, makin tinggi makin baik). "
-          "Singkatan metrik: " + ", ".join(f"{v}={k}" for k, v in METRIC_ABBR.items()) + ".", ""]
+          "`E` ETF. Kolom huruf = skor pilar (0–100, makin tinggi makin baik). "
+          "Singkatan metrik: " + ", ".join(f"{v}={k}" for k, v in METRIC_ABBR.items() if k in metrics_order) + ".", ""]
     for pg in order:
         g = s[s["peer_group"] == pg]
         if len(g):
